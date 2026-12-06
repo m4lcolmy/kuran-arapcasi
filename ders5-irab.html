@@ -270,8 +270,6 @@ kbd{font:500 .8rem/1 var(--f-body);border:1px solid var(--line);border-bottom-wi
 .lp-btns button:hover{border-color:var(--cobalt);color:var(--cobalt)}
 .lp-btns .primary{background:var(--cobalt);border-color:var(--cobalt);color:var(--bg)}
 .lp-btns .primary:hover{color:var(--bg);filter:brightness(1.08)}
-.kp-in{width:100%;font:500 1rem/1 var(--f-body);padding:.7rem .9rem;border-radius:.5rem;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
-.kp-in:focus{outline:2px solid var(--cobalt);outline-offset:1px}
 
 /* lesson 2 · gender: masculine follows cobalt, feminine follows turquoise */
 .tag.f{background:color-mix(in srgb,var(--tile) 16%,transparent);color:var(--tile)}
@@ -915,17 +913,9 @@ kbd{font:500 .8rem/1 var(--f-body);border:1px solid var(--line);border-bottom-wi
     <div class="lp-btns"><button class="primary" id="lp-close" type="button">Derse dön (Q)</button><button id="lp-end" type="button">Canlı yayını bitir</button></div>
   </div>
 </div>
-<div class="livepanel" id="keypanel" role="dialog" aria-modal="true" aria-labelledby="kp-h" hidden>
-  <form class="lp-card" id="kp-form">
-    <p class="eyebrow">Canlı sunum</p>
-    <h3 id="kp-h">Hoca anahtarı</h3>
-    <input class="kp-in" id="kp-in" type="password" autocomplete="off" spellcheck="false" aria-label="Hoca anahtarı">
-    <p class="small" id="kp-msg">Anahtar bu cihazda saklanır; bu cihaz canlı yayını yönetebilir.</p>
-    <div class="lp-btns"><button class="primary" type="submit">Kaydet</button><button id="kp-close" type="button">Vazgeç</button></div>
-  </form>
-</div>
 </div>
 
+<script src="canli/canli.js"></script>
 <script>
 (function(){
   // --- quizzes
@@ -1048,183 +1038,8 @@ kbd{font:500 .8rem/1 var(--f-body);border:1px solid var(--line);border-bottom-wi
   const h=/^#s(\d+)$/.exec(location.hash||''); if(h) i=Math.max(0,Math.min(slides.length-1,+h[1]-1));
   render();
 
-  // --- live follow: when the presenter turns it on, every phone with this page open moves with the presenter's screen.
-  // Relay: two public MQTT brokers (no account, no server of our own). The broker keeps the last position (retained),
-  // so a latecomer lands on the current slide. Positions are signed with a key kept only on the presenter's device,
-  // so nobody else can move the class. Without a connection the deck simply works on its own.
-  const LIVE={
-    lesson:'ders5',
-    room:'kgd-0w6t66682w',
-    link:'',     // the address students open; the QR code points here (empty: this page's own address)
-    brokers:['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'],
-    key:{kty:'EC',crv:'P-256',x:'',y:''},   // no presenter key yet: live follow stays off until a new key pair is made
-    fresh:6*3600e3     // a position older than this no longer counts as a live lesson
-  };
-  // minimal MQTT 3.1.1 over WebSocket: connect, subscribe (qos 0), publish (qos 0, retained), ping, reconnect
-  function mqttLink(url,onMsg,onState){
-    const enc=new TextEncoder(), dec=new TextDecoder(), subs=new Set();
-    let ws=null, up=false, ping=0, wait=1000, buf=new Uint8Array(0), stop=false, timer=0;
-    const str=s=>{const b=enc.encode(s); return [b.length>>8,b.length&255,...b];};
-    const pkt=(h,body)=>{let n=body.length; const len=[]; do{let d=n%128; n=Math.floor(n/128); if(n) d|=128; len.push(d);}while(n); return new Uint8Array([h,...len,...body]);};
-    const sendSub=t=>ws.send(pkt(0x82,[0,1,...str(t),0]));
-    function open(){
-      clearTimeout(timer); if(stop) return;
-      try{ ws=new WebSocket(url,'mqtt'); }catch(e){ retry(); return; }
-      ws.binaryType='arraybuffer'; buf=new Uint8Array(0);
-      ws.onopen=()=>ws.send(pkt(0x10,[...str('MQTT'),4,2,0,60,...str('kg'+Math.random().toString(36).slice(2,12))]));
-      ws.onmessage=e=>{const b=new Uint8Array(e.data), n=new Uint8Array(buf.length+b.length); n.set(buf); n.set(b,buf.length); buf=n; parse();};
-      ws.onclose=()=>{ clearInterval(ping); if(up){ up=false; onState(false); } retry(); };
-      ws.onerror=()=>{};
-    }
-    function retry(){ if(stop) return; clearTimeout(timer); timer=setTimeout(open,wait); wait=Math.min(wait*2,15000); }
-    function parse(){
-      while(buf.length>=2){
-        let k=1, len=0, m=1, d;
-        do{ if(k>=buf.length) return; d=buf[k++]; len+=(d&127)*m; m*=128; }while(d&128);
-        if(buf.length<k+len) return;
-        const h=buf[0], body=buf.subarray(k,k+len); buf=buf.slice(k+len);
-        if(h>>4===2){
-          if(body[1]!==0){ ws.close(); return; }
-          up=true; wait=1000; subs.forEach(sendSub);
-          ping=setInterval(()=>{ if(ws.readyState===1) ws.send(new Uint8Array([0xC0,0])); },30000);
-          onState(true);
-        } else if(h>>4===3){
-          const tl=(body[0]<<8)|body[1]; let p=2+tl; if((h>>1)&3) p+=2;
-          onMsg(dec.decode(body.subarray(2,2+tl)), dec.decode(body.subarray(p)));
-        }
-      }
-    }
-    open();
-    return {
-      get up(){ return up; },
-      sub(t){ subs.add(t); if(up) sendSub(t); },
-      pub(t,s,retain){ if(!up) return false; ws.send(pkt(0x30|(retain?1:0),[...str(t),...enc.encode(s)])); return true; },
-      wake(){ if(!up && !stop){ wait=1000; if(!ws || ws.readyState>1) open(); } },
-      close(){ stop=true; clearTimeout(timer); if(ws) ws.close(); }
-    };
-  }
-  live=(function(){
-    const subtle=window.crypto&&crypto.subtle; if(!subtle||!window.WebSocket) return null;
-    const topic=LIVE.room+'/'+LIVE.lesson, enc=new TextEncoder(), alg={name:'ECDSA',namedCurve:'P-256'}, sig={name:'ECDSA',hash:'SHA-256'};
-    const pill=document.getElementById('live'), pillTxt=pill.querySelector('span'), panel=document.getElementById('livepanel');
-    const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))), unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-    const store={get(){try{return localStorage.getItem('kg-sunucu');}catch(e){return null;}},
-                 set(v){try{v?localStorage.setItem('kg-sunucu',v):localStorage.removeItem('kg-sunucu');}catch(e){}}};
-
-    // presenter key: open the deck once with #sunucu=KEY; the device remembers it and the key leaves the address bar
-    let secret=store.get();
-    const hm=/sunucu=([\w-]+)/.exec(location.hash);
-    if(hm){ secret=hm[1]==='cik'?null:hm[1]; store.set(secret); try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){} }
-
-    let signKey=null, verifyKey=null, host=false, on=false, follow=true, last=null, lastT=0, here={i:0,step:0}, links=[], q=Promise.resolve();
-    const fresh=d=>d&&d.on&&Date.now()-d.t<LIVE.fresh;
-
-    function paint(){
-      const up=links.some(l=>l.up);
-      pill.className='live'+(up?' up':'')+(host?' host':'')+(on?' on':'');
-      if(host){
-        pill.hidden=false;
-        pillTxt.textContent=on?'Canlı':'Canlı başlat';
-        pill.title=on?(up?'Canlı yayında: QR kodu ve bitirme (Q)':'Bağlantı bekleniyor…'):'Öğrencilerin telefonları bu ekranı takip etsin (Q)';
-      } else if(fresh(last)){
-        pill.hidden=false;
-        if(follow){ pillTxt.textContent='Canlı'; pill.title='Hocanın ekranını takip ediyorsunuz. Serbest gezinmek için dokunun.'; }
-        else { pill.classList.add('back'); pillTxt.textContent='Hocaya dön · '+(last.s+1); pill.title='Hocanın şu anki slaytına dön'; }
-      } else pill.hidden=true;
-    }
-
-    async function send(){
-      const d=JSON.stringify({s:here.i,f:here.step,t:Date.now(),on:on?1:0});
-      const g=b64(await subtle.sign(sig,signKey,enc.encode(d)));
-      lastT=JSON.parse(d).t;
-      const m=JSON.stringify({d,g}); links.forEach(l=>l.pub(topic,m,true));
-    }
-    const push=()=>{ q=q.then(send).catch(()=>{}); };
-
-    async function hear(t,m){
-      let o, d;
-      try{ o=JSON.parse(m); d=JSON.parse(o.d); }catch(e){ return; }
-      if(!(d.t>lastT) || !await subtle.verify(sig,verifyKey,unb64(o.g),enc.encode(o.d)).catch(()=>false)) return;
-      if(d.t<=lastT) return;
-      lastT=d.t; last=d;
-      if(host){ if(on && fresh(d)) setPos(d.s,d.f); }          // the presenter's other device (e.g. a phone used as a clicker)
-      else if(fresh(d)){ if(follow) setPos(d.s,d.f); }
-      else follow=true;                                         // lesson over: the next live lesson starts in follow mode
-      paint();
-    }
-
-    function connect(){
-      if(links.length) return;
-      links=LIVE.brokers.map(u=>mqttLink(u,hear,up=>{ if(up && host && on) push(); paint(); }));
-      links.forEach(l=>l.sub(topic));
-      document.addEventListener('visibilitychange',()=>{ if(!document.hidden) links.forEach(l=>l.wake()); });
-    }
-
-    let qrDone=false;
-    function showPanel(open){
-      panel.hidden=!open;
-      if(!open){ pill.focus(); return; }
-      const link=LIVE.link||location.href.split('#')[0];
-      document.getElementById('lp-link').textContent=link.replace(/^https?:\/\//,'');
-      document.getElementById('lp-close').focus();
-      if(qrDone) return; qrDone=true;
-      const draw=()=>{ try{ const qr=qrcode(0,'M'); qr.addData(link); qr.make();
-        document.getElementById('lp-qr').innerHTML=qr.createSvgTag({cellSize:4,margin:2,scalable:true}).replace(/fill="black"/g,'fill="currentColor"'); }catch(e){} };
-      if(window.qrcode) draw();
-      else { const sc=document.createElement('script'); sc.src='https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js'; sc.onload=draw; document.head.appendChild(sc); }
-    }
-    function start(){ on=true; connect(); push(); paint(); showPanel(true); }
-    function end(){ on=false; push(); paint(); showPanel(false); }
-
-    pill.addEventListener('click',()=>{
-      if(host){ on?showPanel(true):start(); return; }
-      follow=!follow; if(follow&&last) setPos(last.s,last.f); paint();
-    });
-    document.getElementById('lp-close').addEventListener('click',()=>showPanel(false));
-    document.getElementById('lp-end').addEventListener('click',end);
-    // fallback when the address cannot carry #sunucu=: Shift+H asks for the key on this device
-    const kp=document.getElementById('keypanel'), kpIn=document.getElementById('kp-in'), kpMsg=document.getElementById('kp-msg');
-    function keyPanel(open){ kp.hidden=!open; if(open){ kpIn.value=''; kpIn.focus(); } }
-    document.getElementById('kp-form').addEventListener('submit',async e=>{
-      e.preventDefault(); const v=kpIn.value.trim();
-      if(verifyKey && await claim(v)){ store.set(v); keyPanel(false); }
-      else kpMsg.textContent='Anahtar doğru değil.';
-    });
-    document.getElementById('kp-close').addEventListener('click',()=>keyPanel(false));
-
-    document.addEventListener('keydown',e=>{
-      if(e.altKey||e.ctrlKey||e.metaKey) return;
-      if(!kp.hidden){ if(e.key==='Escape') keyPanel(false); return; }
-      if(!host){ if(e.key==='H'&&e.shiftKey){ e.preventDefault(); keyPanel(true); } return; }
-      if(e.key==='q'||e.key==='Q'){ e.preventDefault(); if(!on) start(); else showPanel(panel.hidden); }
-      else if(e.key==='Escape' && !panel.hidden) showPanel(false);
-    });
-
-    async function claim(d){
-      try{
-        const k=await subtle.importKey('jwk',{...LIVE.key,d,ext:true},alg,false,['sign']);
-        // a wrong key would only sign messages nobody accepts: check it against the public key before taking the presenter role
-        const probe=enc.encode('kg');
-        if(!await subtle.verify(sig,verifyKey,await subtle.sign(sig,k,probe),probe)) return false;
-        signKey=k; host=true; follow=true; paint(); return true;
-      }catch(e){ return false; }
-    }
-
-    (async()=>{
-      verifyKey=await subtle.importKey('jwk',{...LIVE.key,ext:true},alg,false,['verify']).catch(()=>null);
-      if(!verifyKey) return;
-      if(secret) await claim(secret);
-      connect(); paint();
-    })();
-
-    return {
-      moved(k,st,fromPresenter){
-        here={i:k,step:st};
-        if(host){ if(on) push(); }
-        else if(!fromPresenter && follow && fresh(last)){ follow=false; paint(); }
-      }
-    };
-  })();
+  // --- canlı takip: canli/canli.js (hoca paneli, sınıf kodu, imzalı slayt konumu). Sınıf kodu olmadan açılan deste kendi başına çalışır.
+  live=window.Canli?Canli.deste({lesson:'ders5',setPos}):null;
   if(live) live.moved(i,step,true);
 })();
 </script>

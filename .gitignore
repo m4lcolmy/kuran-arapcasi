@@ -14,3 +14,9 @@
 
 # Canlı sınav sistemi
 !/sinav/
+
+# Canlı sınıf: hoca paneli, öğrenci katılma sayfası, ortak katman, ders listesi
+!/hoca/
+!/katil/
+!/canli/
+!/dersler.json

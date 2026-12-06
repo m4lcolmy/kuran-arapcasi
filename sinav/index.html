@@ -66,6 +66,8 @@ kbd{font:500 .75rem/1 var(--f-body);border:1px solid var(--line);border-bottom-w
 .joinbox{display:flex;flex-direction:column;gap:.3rem;padding-top:1.3rem;border-top:1px solid var(--line)}
 .join{font-size:1.2rem;color:var(--muted)}
 .addr{font:700 2.1rem/1.2 var(--f-body);color:var(--cobalt);overflow-wrap:anywhere}
+.addr.long{font-size:1.45rem}
+.addr .nw{white-space:nowrap}
 /* QR: çini pano çerçevesi, kalın ve ince iki çizgi */
 .qrf{margin:0;padding:.55rem;border:1px solid var(--cobalt);border-radius:.35rem}
 .qr{width:min(27rem,48vh);aspect-ratio:1;background:#fff;border:.45rem solid var(--cobalt);border-radius:.2rem;padding:1rem;color:var(--ink)}
@@ -244,6 +246,7 @@ kbd{font:500 .75rem/1 var(--f-body);border:1px solid var(--line);border-bottom-w
     <div style="display:flex;gap:.6rem"><button class="btn" type="submit">Kaydet</button><button class="btn ghost" type="button" id="kp-close">Kapat</button></div>
   </form>
 </div>
+<script src="../canli/canli.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" async></script>
 <script>
 (function(){
@@ -261,9 +264,11 @@ const CFG={
 const qp=location.search.slice(1).split('&').filter(Boolean);
 const EX=(qp.find(p=>!p.includes('='))||CFG.def).replace(/[^\w-]/g,'');
 const ODA=(new URLSearchParams(location.search).get('oda')||'').replace(/[^\w-]/g,'');
-const ROOM=CFG.room+(ODA?'-'+ODA:'')+'/sinav'+EX;
+// hoca panelinden ya da katıl sayfasından gelince adres #sinif=KOD taşır: oda, anahtar ve kare kod o sınıfa bağlanır (canli/canli.js)
+const SINIF=window.Canli&&Canli.destek?Canli.hashSinif():null;
+const ROOM=SINIF?'kgo-'+SINIF+'/sinav'+EX:CFG.room+(ODA?'-'+ODA:'')+'/sinav'+EX;
 const T_STATE=ROOM+'/durum', T_JOIN=ROOM+'/katil', T_ANS=ROOM+'/cevap';
-const LINK=(()=>{ const u=location.origin+location.pathname.replace(/index\.html$/,''); const q=[EX!==CFG.def?EX:'',ODA?'oda='+ODA:''].filter(Boolean).join('&'); return u+(q?'?'+q:''); })();
+const LINK=SINIF?Canli.katilLink(SINIF):(()=>{ const u=location.origin+location.pathname.replace(/index\.html$/,''); const q=[EX!==CFG.def?EX:'',ODA?'oda='+ODA:''].filter(Boolean).join('&'); return u+(q?'?'+q:''); })();
 const SHORT=LINK.replace(/^https?:\/\//,'').replace(/\/(?=\?|$)/,'');
 // şık işaretleri: çini motifleri (hâtem yıldızı, altıgen, dört yaprak, sivri kemer); renksiz de ayırt edilir
 const STAR8='M12 1 15.22 4.22 19.78 4.22 19.78 8.78 23 12 19.78 15.22 19.78 19.78 15.22 19.78 12 23 8.78 19.78 4.22 19.78 4.22 15.22 1 12 4.22 8.78 4.22 4.22 8.78 4.22z';
@@ -346,12 +351,27 @@ function mqttLink(url,onMsg,onState){
     wake(){ if(!up && !stop){ wait=1000; if(!ws || ws.readyState>1) open(); } }
   };
 }
-let links=[];
+let links=[], room=null, HKEY=null;   // room: sınıf odası (yalnız #sinif= kipinde) · HKEY: bu bilgisayarın sınıf anahtarı
 const isUp=()=>links.some(l=>l.up);
 function connect(topics,onMsg,onUp){
+  if(SINIF){
+    room=Canli.sinif(SINIF,{key:HKEY,konular:topics,mesaj:onMsg,durum:up=>{ onUp&&onUp(up); paintConn(); }});
+    links=[room]; return;
+  }
   links=CFG.brokers.map(u=>mqttLink(u,onMsg,up=>{ onUp&&onUp(up); paintConn(); }));
   links.forEach(l=>topics.forEach(t=>l.sub(t)));
   document.addEventListener('visibilitychange',()=>{ if(!document.hidden) links.forEach(l=>l.wake()); });
+}
+// imzalı durum mesajı: sınıf kipinde sınıf anahtarıyla (açık yarı mesajda, sınıf koduna uymalı), eski kipte CFG.key ile
+async function packSigned(obj){
+  if(SINIF) return Canli.imzala(HKEY,obj);
+  const d=JSON.stringify(obj);
+  return JSON.stringify({d,g:b64(await crypto.subtle.sign(SIG,signKey,enc.encode(d)))});
+}
+async function openSigned(m){
+  if(SINIF) return Canli.coz(m,SINIF);
+  let o,d; try{ o=JSON.parse(m); d=JSON.parse(o.d); }catch(e){ return null; }
+  return await crypto.subtle.verify(SIG,verifyKey,unb64(o.g),enc.encode(o.d)).catch(()=>false)?d:null;
 }
 const pubAll=(t,s,retain)=>links.forEach(l=>l.pub(t,s,retain));
 function paintConn(){ document.querySelectorAll('.conn').forEach(e=>{ const up=isUp(); e.classList.toggle('up',up); e.textContent=up?'Bağlı':'Bağlanıyor…'; }); }
@@ -397,9 +417,20 @@ async function claim(d){
   catch(e){ app.innerHTML='<div class="center" style="padding:2rem"><h2>Sınav bulunamadı</h2><p class="muted">sinav'+esc(EX)+'.json yüklenemedi.</p></div>'; return; }
   document.title=D.baslik+' · Kur\'an Arapçası';
   verifyKey=await crypto.subtle.importKey('jwk',{...CFG.key,ext:true},ALG,false,['verify']);
-  // hoca anahtarı: sayfa bir kez #hoca=ANAHTAR ile açılır; cihaz hatırlar, anahtar adres çubuğundan silinir (#hoca=cik unutturur)
+  // sınıf kipi: hoca, sınıf anahtarı bu bilgisayarda olandır (hoca panelinde kendiliğinden oluşur)
+  if(SINIF){
+    const k=await Canli.anahtar(false).catch(()=>null);
+    if(k&&k.fp===SINIF){ HKEY=k; signKey=k.priv; Host(); } else Student();
+    return;
+  }
+  // eski kip. hoca anahtarı: sayfa bir kez #hoca=ANAHTAR ile açılır; cihaz hatırlar, anahtar adres çubuğundan silinir (#hoca=cik unutturur)
   let secret=store.get('kgs-hoca');
   const hm=/hoca=([\w-]+)/.exec(location.hash);
+  // sınıf kodu olmadan açıldı ama bu bilgisayarda sınıf anahtarı var: hocanın kendi sınıfında aç
+  if(!hm&&!secret&&window.Canli&&Canli.destek){
+    const k=await Canli.anahtar(false).catch(()=>null);
+    if(k){ location.replace(location.pathname+location.search+'#sinif='+k.fp); location.reload(); return; }
+  }
   if(hm){ secret=hm[1]==='cik'?null:hm[1]; try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){} }
   if(secret && await claim(secret)){ store.set('kgs-hoca',secret); Host(); }
   else { if(hm) store.set('kgs-hoca',null); Student(); }
@@ -422,9 +453,10 @@ function Host(){
     return;
   }
   const SAVE='kgs-oyun-'+ROOM;
-  let G=store.get(SAVE);          // {g, ph, set, i, t0, t1, pl:{id:{n,s,j,a,p}}, ans:{no:{id:[a,ms,p]}}, ban:{}}
+  let G=store.get(SAVE);          // {g, ph, set, i, t0, t1, pl:{id:{n,s,j,a,p}}, ans:{no:{id:[a,ms,p]}}, ban:{}, at}
+  if(G&&G.at&&Date.now()-G.at>CFG.fresh) G=null;   // geçen haftanın sınavı: yeni sınavla başla (sınıf odası her hafta aynı)
   let shownKey='', pubTimer=0, revealTimer=0, adopted=!!G;
-  const save=()=>store.set(SAVE,G);
+  const save=()=>{ G.at=Date.now(); store.set(SAVE,G); };
   const list=()=>qlist(G.set);
   const cur=()=>G.ph==='lobby'||G.ph==='end'?null:list()[G.i];
   const people=()=>Object.entries(G.pl).filter(([id])=>!G.ban[id]).map(([id,p])=>({id,...p}));
@@ -441,9 +473,7 @@ function Host(){
   }
   async function send(){
     pubTimer=0; if(!isUp()) return;
-    const d=JSON.stringify(snapshot());
-    const g=b64(await crypto.subtle.sign(SIG,signKey,enc.encode(d)));
-    pubAll(T_STATE,JSON.stringify({d,g}),true);
+    pubAll(T_STATE,await packSigned(snapshot()),true);
   }
   const pub=(now)=>{ if(now){ clearTimeout(pubTimer); send(); } else if(!pubTimer) pubTimer=setTimeout(send,150); };
   setInterval(()=>{ if(G) pub(true); },12000);   // düzenli tekrar: sunucuda bozulan ya da kaybolan son durum yenilenir
@@ -483,8 +513,7 @@ function Host(){
     if(t===T_STATE){
       // yerel kayıt yoksa (başka tarayıcı / temizlenmiş cihaz): sunucudaki son durumdan devam et, puanlar kaybolmaz
       if(adopted||!o||!o.d) return;
-      let d; try{ d=JSON.parse(o.d); }catch(e){ return; }
-      if(!await crypto.subtle.verify(SIG,verifyKey,unb64(o.g),enc.encode(o.d)).catch(()=>false)) return;
+      const d=await openSigned(m); if(!d) return;
       if(adopted||Date.now()-d.now>CFG.fresh) return;
       G={g:d.g,ph:d.ph,set:d.set,i:d.i,t0:d.t0,t1:d.t1,pl:{},ans:{},ban:{},seq:0};
       d.pl.forEach(([id,n,s,a,p])=>{ G.pl[id]={n,s,p,j:++G.seq}; if(d.ph==='q'&&a){ (G.ans[d.q]=G.ans[d.q]||{})[id]=[-1,0,0]; } });
@@ -506,6 +535,7 @@ function Host(){
   }
   let adoptTimer=0;
   connect([T_STATE,T_JOIN,T_ANS],onMsg,up=>{ if(up&&adopted) pub(true); });
+  if(room) room.modYayinla({v:'sinav',id:EX});      // sınıftaki telefonlar bu sınava geçer
   if(!G){ adoptTimer=setTimeout(()=>{ if(!adopted){ fresh(); pub(true); view(); } },3000); }
 
   // ----- zaman
@@ -541,7 +571,7 @@ function Host(){
           '<button class="set" data-set="tam" aria-pressed="'+(G.set==='tam')+'"><b>Tam sınav</b><span>'+full+' soru</span></button>'+
           (short<full?'<button class="set" data-set="kisa" aria-pressed="'+(G.set==='kisa')+'"><b>Kısa sınav</b><span>'+short+' soru</span></button>':'')+
         '</div>'+
-        '<div class="joinbox"><p class="join">Telefonunla katıl: QR kodu okut ya da bu adresi aç</p><div class="addr">'+esc(SHORT)+'</div></div>'+
+        '<div class="joinbox"><p class="join">Telefonunla katıl: QR kodu okut ya da bu adresi aç</p><div class="addr'+(SINIF?' long':'')+'">'+SHORT.split('#').map((x,k)=>k?'<wbr><span class="nw">#'+esc(x)+'</span>':esc(x)).join('')+'</div></div>'+
         '</div><figure class="qrf"><div class="qr" id="qr"></div></figure></div>'+
         '<div class="players" id="players"></div>';
       btns='<button class="btn" id="go">Sınavı başlat</button>';
@@ -572,12 +602,12 @@ function Host(){
       btns='';
     }
     app.innerHTML='<div class="host"><div class="top">'+top+'</div><div class="prog"><i style="width:'+prog+'%"></i></div><div class="stage">'+body+'</div>'+
-      '<div class="foot">'+keys+'<span class="conn"></span>'+(G.ph!=='lobby'?'<button class="btn ghost" id="again">Yeni sınav</button>':'')+btns+'<button class="btn ghost" id="fs" title="Tam ekran (F)">Tam ekran</button></div></div>';
+      '<div class="foot">'+keys+'<span class="conn"></span>'+(SINIF?'<button class="btn ghost" id="panel">Hoca paneli</button>':'')+(G.ph!=='lobby'?'<button class="btn ghost" id="again">Yeni sınav</button>':'')+btns+'<button class="btn ghost" id="fs" title="Tam ekran (F)">Tam ekran</button></div></div>';
     paintConn(); patch(); tick();
     if(G.ph==='rev') growBars();
     if(G.ph==='lobby') drawQR();
     const on=(id,f)=>{ const e=document.getElementById(id); if(e) e.addEventListener('click',f); };
-    on('go',start); on('rv',reveal); on('nx',next); on('fs',fullscreen);
+    on('go',start); on('rv',reveal); on('nx',next); on('fs',fullscreen); on('panel',()=>{ location.href=Canli.panelLink(); });
     on('again',()=>{ if(confirm(G.ph==='end'?'Yeni bir sınav başlasın mı? Bu sınavın sonuçları silinir.':'Sınav yarıda bırakılıp yeni bir sınav açılsın mı? Bu sınavın puanları silinir.')){ fresh(); pub(true); view(); } });
     document.querySelectorAll('.set').forEach(b=>b.addEventListener('click',()=>{ G.set=b.dataset.set; save(); pub(); shownKey=''; view(); }));
   }
@@ -631,9 +661,9 @@ function Student(){
 
   async function onMsg(t,m,retained){
     if(t!==T_STATE) return;
-    let o,d; try{ o=JSON.parse(m); d=JSON.parse(o.d); }catch(e){ return; }
-    if(!(d.now>lastNow)) return;
-    if(!await crypto.subtle.verify(SIG,verifyKey,unb64(o.g),enc.encode(o.d)).catch(()=>false)) return;   // imzasız / yanlış imzalı: yok say
+    let d; try{ d=JSON.parse(JSON.parse(m).d); }catch(e){ return; }
+    if(!d||!(d.now>lastNow)) return;
+    d=await openSigned(m); if(!d) return;                 // imzasız / yanlış imzalı: yok say
     if(!(d.now>lastNow)) return;
     lastNow=d.now;
     // saat farkı: canlı gelen mesajdan ölçülür; sunucuda bekleyen eski mesaj için saatlerin denk olduğu varsayılır
@@ -650,6 +680,11 @@ function Student(){
   setInterval(sync,1500);
   const sendAns=a=>pubAll(T_ANS,JSON.stringify({g:S.g,p:me.id,n:me.n,q:S.q,a}));
   connect([T_STATE],onMsg,up=>{ if(up){ joinAt=0; sync(); } });
+  if(room){
+    // hoca derse döndü, başka sınav açtı ya da dersi bitirdi: telefon oraya geçer
+    room.onMod(m=>{ if(Canli.canli(m)&&!(m.v==='sinav'&&m.id===EX)) location.replace(Canli.hedef(m,SINIF)); });
+    room.beat(me.id);
+  }
 
   function rankOf(){ const r=ranked(S.pl.map((p,k)=>({id:p[0],n:p[1],s:p[2],j:k}))); return {r,mine:r.find(p=>p.id===me.id)}; }
   function bar(){ const p=S&&live()&&meIn(); return '<div class="phbar"><span class="me">'+esc(me.n||D.baslik)+'</span>'+(p?'<span class="pts">'+fmt(p[2])+'<small>puan</small></span>':'')+'<span class="conn" title="Bağlantı"></span></div>'; }

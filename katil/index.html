@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F2F5F8">
+<title>Derse katıl · Kur'an Arapçası</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;1,500&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap">
+<style>
+/* Katıl sayfası · öğrencinin kare kodla açtığı tek kapı. Hoca bir şey başlatınca telefon kendiliğinden oraya geçer. */
+:root{
+  --bg:#F2F5F8; --surface:#FFFFFF; --ink:#15213B; --muted:#5A6680; --line:#D6DDE8;
+  --cobalt:#1F4FA6; --tile:#0B827A; --coral:#BF3E2B; --ok:#11795A;
+  --f-display:'Alegreya','Iowan Old Style',Georgia,serif;
+  --f-body:'Alegreya Sans','Segoe UI',system-ui,sans-serif;
+  color-scheme:light;
+}
+html{box-sizing:border-box;font-size:17px}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--ink);font:400 1rem/1.5 var(--f-body)}
+button,a.btn{font:inherit;cursor:pointer}
+[hidden]{display:none!important}
+h1,h2{font-family:var(--f-display);font-weight:700;line-height:1.1;margin:0}
+p{margin:0}
+.label{font:italic 500 1.05rem/1.25 var(--f-display);color:var(--tile)}
+.muted{color:var(--muted)}
+.btn{display:inline-flex;justify-content:center;align-items:center;border:0;border-radius:.45rem;padding:.8rem 1.4rem;font-weight:700;background:var(--cobalt);color:#fff;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);font-weight:500}
+.btn:focus-visible,.link:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.link{background:none;border:0;padding:0;color:var(--muted);text-decoration:underline;text-underline-offset:.2em}
+.ph{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.phbar{display:flex;align-items:center;gap:.6rem;padding:.8rem 1rem;border-bottom:1px solid var(--line);background:var(--surface)}
+.phbar .me{flex:1;font-weight:700}
+.conn{width:.65rem;height:.65rem;border-radius:50%;background:var(--line)}
+.conn.up{background:var(--ok)}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;gap:1rem;padding:1.5rem 1.2rem 2.5rem;max-width:30rem;width:100%;margin:0 auto}
+.wait{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.8rem}
+.wait h2{font-size:1.9rem}
+.star8{width:5.5rem;height:5.5rem;color:var(--cobalt);animation:spin 24s linear infinite}
+.star8.done{color:var(--tile);animation:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.dots::after{content:"";animation:dots 1.6s steps(4) infinite}
+@keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+.form{display:flex;flex-direction:column;gap:.8rem}
+.form h1{font-size:2rem}
+.form input{font:1.15rem var(--f-body);padding:.8rem .9rem;border:1px solid var(--line);border-radius:.45rem;background:var(--surface)}
+.pdf{display:flex;flex-direction:column;gap:.6rem;width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="../canli/canli.js"></script>
+<script>
+(function(){
+'use strict';
+const C=window.Canli, $=s=>document.querySelector(s), app=$('#app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const STAR8='M12 1 15.22 4.22 19.78 4.22 19.78 8.78 23 12 19.78 15.22 19.78 19.78 15.22 19.78 12 23 8.78 19.78 4.22 19.78 4.22 15.22 1 12 4.22 8.78 4.22 4.22 8.78 4.22z';
+const star=cls=>'<svg class="star8 '+(cls||'')+'" viewBox="0 0 24 24" aria-hidden="true"><path d="'+STAR8+'" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg>';
+
+if(!C||!C.destek){ app.innerHTML='<div class="ph"><main><div class="wait"><h2>Bu tarayıcı desteklenmiyor</h2><p class="muted">Güncel bir tarayıcıyla açın.</p></div></main></div>'; return; }
+
+// sınıf kodu: kare koddan (#KOD ya da #sinif=KOD); yoksa bu telefonun hatırladığı son sınıf
+const h=location.hash.replace(/^#/,'');
+let fp=C.hashSinif()||(C.KOD.test(h)?h:null)||C.store.get('kgs-sinif');
+if(fp&&!C.KOD.test(fp)) fp=null;
+if(fp){ C.store.set('kgs-sinif',fp); if(location.hash!=='#'+fp) try{ history.replaceState(null,'',location.pathname+location.search+'#'+fp); }catch(e){} }
+
+const me=C.ben();
+let editing=!me.n, room=null, L=null;
+C.liste().then(x=>{ L=x; view(); });
+
+function bar(){ return '<div class="phbar"><span class="me">'+esc(me.n||'Kur\'an Arapçası')+'</span><span class="conn'+(room&&room.up?' up':'')+'" title="Bağlantı"></span></div>'; }
+function view(){
+  let main='';
+  const m=room&&room.mod, live=C.canli(m);
+  if(!fp){
+    main='<div class="wait">'+star()+'<p class="label">Kur\'an Arapçası</p><h2>Sınıfa katıl</h2><p class="muted">Hocanın ekranındaki kare kodu telefonun kamerasıyla okut.</p></div>';
+  } else if(editing){
+    main='<form class="form" id="nf"><p class="label">Kur\'an Arapçası</p><h1>Takma adın</h1>'+
+      '<input id="nm" maxlength="16" autocomplete="off" autocapitalize="words" enterkeyhint="go" value="'+esc(me.n)+'" placeholder="ör. Yıldız" required>'+
+      '<p class="muted">Yalnızca bir takma ad yeter; başka bilgi istenmez. Ad, sınav sıralamasında herkese görünür.</p>'+
+      '<button class="btn" type="submit">Katıl</button></form>';
+  } else if(live&&m.v==='son'){
+    const d=L&&L.dersler.find(x=>x.id===m.id);
+    main='<div class="wait">'+star('done')+'<p class="label">Kur\'an Arapçası</p><h2>Ders bitti</h2>'+
+      (d?'<p class="muted">Ders '+d.no+': '+esc(d.baslik)+'</p><div class="pdf"><a class="btn" href="'+esc(C.BASE+d.pdf)+'">Dersin notlarını aç (PDF)</a></div>':'')+
+      '<div class="pdf"><a class="btn ghost" href="'+esc(C.BASE)+'">Bütün dersler</a></div>'+
+      '<p class="muted">Sonraki derste bu sayfayı açman yeter; hoca dersi başlatınca kendiliğinden geçer.</p></div>';
+  } else {
+    main='<div class="wait">'+star()+'<p class="label">Kur\'an Arapçası</p><h2>Hazırsın, '+esc(me.n)+'</h2>'+
+      '<p class="muted">'+(live?'Derse geçiliyor':'Hoca dersi başlatınca burada açılacak')+'<span class="dots"></span></p>'+
+      '<button class="link" id="ed">Adını değiştir</button></div>';
+  }
+  app.innerHTML='<div class="ph">'+bar()+'<main>'+main+'</main></div>';
+  const nf=$('#nf');
+  if(nf){ const inp=$('#nm'); inp.focus();
+    nf.addEventListener('submit',e=>{ e.preventDefault(); const n=inp.value.replace(/\s+/g,' ').trim().slice(0,16); if(!n) return;
+      me.n=n; C.store.set('kgs-ben',me); editing=false; go(); view(); }); }
+  const ed=$('#ed'); if(ed) ed.addEventListener('click',()=>{ editing=true; view(); });
+}
+// hoca bir ders ya da sınav açtıysa oraya geç
+function go(){ const m=room&&room.mod; if(!editing&&C.canli(m)&&(m.v==='ders'||m.v==='sinav')) location.replace(C.hedef(m,fp)); }
+
+if(fp){
+  room=C.sinif(fp,{});
+  room.onMod(()=>{ go(); view(); });
+  room.onState(()=>{ const c=document.querySelector('.conn'); if(c) c.classList.toggle('up',room.up); });
+  room.beat(me.id);
+  setInterval(()=>{ if(!editing) view(); },60000);   // eski "ders bitti" bilgisi zamanla düşer
+}
+view();
+})();
+</script>
+</body>
+</html>

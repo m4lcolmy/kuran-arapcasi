@@ -1,0 +1,14 @@
+{
+ "dersler": [
+  {"id": "ders1", "no": 1, "baslik": "İsim ve belirlilik", "dosya": "ders1-isim-belirlilik.html", "pdf": "ders1-isim-belirlilik.pdf"},
+  {"id": "ders2", "no": 2, "baslik": "İsim ve cinsiyet", "dosya": "ders2-isim-cinsiyet.html", "pdf": "ders2-isim-cinsiyet.pdf"},
+  {"id": "ders3", "no": 3, "baslik": "İsim ve sayı", "dosya": "ders3-isim-sayi.html", "pdf": "ders3-isim-sayi.pdf"},
+  {"id": "ders4", "no": 4, "baslik": "Çoğul işaret isimleri ve zamirler", "dosya": "ders4-cogul-zamirler.html", "pdf": "ders4-cogul-zamirler.pdf"},
+  {"id": "ders5", "no": 5, "baslik": "İ'râb: kelimenin sonu konuşur", "dosya": "ders5-irab.html", "pdf": "ders5-irab.pdf"},
+  {"id": "ders6", "no": 6, "baslik": "İsmi toparlıyoruz: tekrar, sıfat ve haber", "dosya": "ders6-tekrar-sifat.html", "pdf": "ders6-tekrar-sifat.pdf"},
+  {"id": "ders7", "no": 7, "baslik": "Fiile ilk adım: zamirler, kök, vezin, mâzî", "dosya": "ders7-fiil-mazi.html", "pdf": "ders7-fiil-mazi.pdf"}
+ ],
+ "sinavlar": [
+  {"id": "1", "baslik": "Tekrar sınavı 1", "alt": "Ders 1–7", "kapsam": [1, 7]}
+ ]
+}
