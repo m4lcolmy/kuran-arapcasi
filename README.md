@@ -29,6 +29,24 @@ Dersler arasında, öğrendiklerimizi telefonla cevaplanan canlı bir sınavla t
 
 - [Sınav 1 · Ders 1–7](https://m4lcolmy.github.io/kuran-arapcasi/sinav/)
 
+Sınav hoca panelinden başlatılır; öğrenciler sınava derste okuttukları kare kodla girer.
+
+## Canlı ders: hoca paneli
+
+Dersi ve sınavı tek bir sayfadan yönetmek için: **[Hoca paneli](https://m4lcolmy.github.io/kuran-arapcasi/hoca/)**
+
+**Hoca için:**
+
+1. Paneli açın. İlk açılışta o bilgisayara özel bir sınıf kodu kendiliğinden oluşur; anahtar kopyalamak ya da bir yere yazmak gerekmez.
+2. Ekrandaki kare kodu öğrencilere gösterin.
+3. Listeden **Dersi başlat** deyin. Sunum açılır; öğrencilerin telefonları sizin slaytınızı takip eder. Q tuşu kare kodu yeniden gösterir.
+4. Ders sonunda Q ile açılan panelden **Sınava geç** deyin; telefonlar da kendiliğinden sınava geçer.
+5. **Dersi bitir** deyince telefonlarda o dersin PDF notu açılır.
+
+**Öğrenci için:** Kare kodu bir kez okutup takma adınızı yazmanız yeter. Hoca ders ya da sınav açtıkça telefonunuz kendiliğinden oraya geçer. Sayfayı telefonun ana ekranına eklerseniz sonraki derslerde kod okutmadan girersiniz.
+
+Sınıf kodu her derste aynıdır. Yönetme yetkisi yalnız paneli açan bilgisayardadır: anahtar o bilgisayarın tarayıcısında saklanır ve dışarı çıkarılamaz. Başka bir bilgisayarda panel açılırsa orada ayrı bir sınıf kodu oluşur; bu dersleri kendi sınıfında kullanmak isteyen her hoca da paneli aynı şekilde kullanabilir.
+
 ## Kaynaklar
 
 Dersler aşağıdaki iki İngilizce video serisinden yararlanılarak Türkçe hazırlandı; anlatım, örnekler ve sıralama yer yer değiştirildi.
