@@ -1,0 +1,1043 @@
+<meta charset="utf-8">
+<title>Kur'an Grameri Ders 1</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;1,500&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Scheherazade+New:wght@400;700&display=swap">
+<style>
+/* Layout: one full-screen slide at a time; every size is in rem and the root font size follows the screen, so the slide fills a laptop or projector; İznik tile palette (cobalt, turquoise, coral) on cool white */
+:root{
+  --bg:#F2F5F8; --surface:#FFFFFF; --ink:#15213B; --muted:#5A6680; --line:#D6DDE8;
+  --cobalt:#1F4FA6; --tile:#0B827A; --coral:#BF3E2B;
+  --hl:#F8DCD3; --sun:#B85F12; --sun-bg:#FBE7D2; --moon:#2A4FB5; --moon-bg:#DDE6FA;
+  --ok:#11795A; --ok-bg:#D9F1E7; --bad:#B4332A; --bad-bg:#F8DEDA;
+  --brick:#E9EEF5; --mortar:#C9B99C;
+  --f-display:'Alegreya', 'Iowan Old Style', Georgia, serif;
+  --f-body:'Alegreya Sans', 'Segoe UI', system-ui, sans-serif;
+  --f-ar:'Scheherazade New', 'Amiri', 'Noto Naskh Arabic', 'Traditional Arabic', 'Geeza Pro', serif;
+  --t-hero:3.8rem; --t-h2:2.6rem; --t-lead:1.25rem; --t-small:.9rem;
+  --ar-l:3rem; --ar-m:2rem;
+  --barh:max(56px,3.4rem);
+  --qr-bg:#FFFFFF; --qr-ink:#15213B;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0D1424; --surface:#15203A; --ink:#E6EBF5; --muted:#9BA7C0; --line:#28344F;
+  --cobalt:#86A9F2; --tile:#4FC6B9; --coral:#F08B76;
+  --hl:#5A2E2A; --sun:#F2A75C; --sun-bg:#3D2A18; --moon:#97AEF7; --moon-bg:#1E2B52;
+  --ok:#5AD3A3; --ok-bg:#163A30; --bad:#F48E84; --bad-bg:#45201E;
+  --brick:#1C2846; --mortar:#6D604A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0D1424; --surface:#15203A; --ink:#E6EBF5; --muted:#9BA7C0; --line:#28344F;
+  --cobalt:#86A9F2; --tile:#4FC6B9; --coral:#F08B76;
+  --hl:#5A2E2A; --sun:#F2A75C; --sun-bg:#3D2A18; --moon:#97AEF7; --moon-bg:#1E2B52;
+  --ok:#5AD3A3; --ok-bg:#163A30; --bad:#F48E84; --bad-bg:#45201E;
+  --brick:#1C2846; --mortar:#6D604A; color-scheme:dark}
+
+/* the whole deck scales from this one value: about 25px on a 1920×1080 screen, 18px on a 1366×768 laptop */
+html{box-sizing:border-box;height:100%;font-size:clamp(15px,min(1.32vw,2.3vh),46px)}
+*,*::before,*::after{box-sizing:inherit}
+body{height:100%;background:var(--bg);color:var(--ink);font:400 1rem/1.5 var(--f-body);overflow:hidden}
+.deck{position:relative;height:100%;overflow:hidden;background:var(--bg)}
+
+/* slides */
+.slide{position:absolute;inset:0 0 var(--barh) 0;display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;
+  padding-block:3vh;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  opacity:0;visibility:hidden;transform:translateX(48px);transition:opacity .45s ease,transform .6s cubic-bezier(.2,.7,.2,1),visibility 0s .6s}
+.slide.past{transform:translateX(-48px)}
+.slide.active{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .6s cubic-bezier(.2,.7,.2,1),visibility 0s}
+.wrap{width:min(68rem,100%);margin:auto;padding-inline:clamp(0px,2vw,2rem);display:flex;flex-direction:column;gap:.9rem;min-width:0}
+
+.eyebrow{font:500 .85rem/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--tile)}
+h1,h2{font-family:var(--f-display);font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:var(--t-hero)}
+h2{font-size:var(--t-h2)}
+h3{font:700 1.25rem/1.2 var(--f-display);margin:0}
+p{margin:0;max-width:66ch}
+.lead{font-size:var(--t-lead);color:var(--muted)}
+.small{font-size:var(--t-small);color:var(--muted)}
+.ar{font-family:var(--f-ar);direction:rtl;unicode-bidi:isolate;font-weight:400;line-height:1.9}
+h2 .ar{font-size:1.15em;font-weight:700;line-height:1.6}
+.tr{font-style:italic;color:var(--muted)}
+b,strong{font-weight:700}
+
+/* fragments */
+.frag{opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .55s cubic-bezier(.2,.7,.2,1)}
+.frag.shown{opacity:1;transform:none}
+
+/* highlight sweep */
+mark{color:inherit;background-color:transparent;background-image:linear-gradient(var(--hl),var(--hl));background-repeat:no-repeat;background-size:0% 100%;background-position:left center;
+  border-radius:6px;padding:0 .12em;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .8s cubic-bezier(.3,.7,.2,1) .35s}
+.ar mark{background-position:right center}
+.slide.active mark{background-size:100% 100%}
+.slide.active .frag:not(.shown) mark{background-size:0% 100%}
+
+/* ayah cards */
+.ayahs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1rem}
+.ayah{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:.8rem;padding:1.2rem 1.4rem;display:flex;flex-direction:column;gap:.6rem;min-width:0}
+.ayah .ar{font-size:var(--ar-m);text-align:right;line-height:2.2}
+.ayah figcaption{display:flex;flex-direction:column;gap:.25rem}
+.ref{font:500 .8rem/1 var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--tile)}
+.meal{font-style:italic;font-size:1.1rem}
+
+.note{border-left:3px solid var(--coral);padding:.2rem 0 .2rem 1rem;max-width:70ch;font-size:1.05rem}
+.note.blue{border-color:var(--cobalt)}
+
+/* cover */
+.cover{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:3rem}
+.cover .copy{display:flex;flex-direction:column;gap:1rem;min-width:0}
+.star{position:relative;width:min(20rem,100%);aspect-ratio:1;max-width:100%;justify-self:center;display:grid;place-items:center}
+.star svg{position:absolute;inset:0;width:100%;height:100%}
+.star .spin{transform-origin:50% 50%;animation:spin 90s linear infinite}
+.star .ar{position:relative;font-size:5.6rem;font-weight:700;color:var(--cobalt);line-height:1.7}
+@keyframes spin{to{transform:rotate(360deg)}}
+.keys{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap}
+kbd{font:500 .8rem/1 var(--f-body);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:.3rem .45rem;background:var(--surface)}
+
+/* wall */
+.wall{display:flex;flex-direction:column;gap:.35rem;padding:.35rem;border-radius:.5rem;width:min(36rem,100%);align-self:center;background:transparent;transition:background-color .6s ease .7s}
+.wall.on{background:var(--mortar)}
+.row{display:flex;gap:.35rem}
+.brick{flex:2;min-width:0;height:3rem;display:grid;place-items:center;background:var(--brick);border:1px solid var(--line);border-radius:4px;
+  font-family:var(--f-ar);font-size:1.45rem;direction:rtl;color:var(--ink);
+  transform:translate(var(--dx),var(--dy)) rotate(var(--r));transition:transform .9s cubic-bezier(.2,.8,.2,1) var(--d)}
+.brick.half{flex:1}
+.wall.on .brick{transform:none}
+.meter{display:flex;flex-direction:column;gap:.6rem;max-width:36rem;width:100%;align-self:center}
+.track{position:relative;height:.75rem;border-radius:.4rem;background:var(--line);margin-top:1.6rem}
+.fill{position:absolute;inset:0 auto 0 0;width:0;border-radius:.4rem;background:var(--tile);transition:width 1.4s cubic-bezier(.3,.7,.2,1) .2s}
+.shown .fill{width:62%}
+.target{position:absolute;left:80%;top:-.35rem;bottom:-.35rem;width:3px;background:var(--coral)}
+.target span{position:absolute;bottom:calc(100% + .3rem);left:50%;transform:translateX(-50%);white-space:nowrap;font:700 .9rem/1 var(--f-body);color:var(--coral);font-variant-numeric:tabular-nums}
+
+/* cards */
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:.8rem;padding:1.1rem 1.3rem;display:flex;flex-direction:column;gap:.45rem;min-width:0}
+.card .ar.big{font-size:var(--ar-l);color:var(--cobalt);line-height:2;font-weight:700}
+.card.focus{border-color:var(--cobalt);box-shadow:0 0 0 3px color-mix(in srgb,var(--cobalt) 18%,transparent)}
+.num{font:700 1.05rem/1 var(--f-display);color:var(--coral);font-variant-numeric:tabular-nums}
+.pills{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.pill{border:1px solid var(--line);border-radius:999px;padding:.35rem .9rem;background:var(--surface);font-weight:500}
+.pill.now{background:var(--cobalt);color:var(--bg);border-color:var(--cobalt)}
+.tag{display:inline-block;align-self:flex-start;font:500 .75rem/1 var(--f-body);letter-spacing:.1em;text-transform:uppercase;padding:.3rem .5rem;border-radius:5px;background:var(--moon-bg);color:var(--moon)}
+
+/* two columns */
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.big-ex{font:500 italic 1.45rem/1.3 var(--f-display)}
+
+/* tanween */
+.tanween{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.tw{background:var(--surface);border:1px solid var(--line);border-radius:.8rem;padding:.8rem 1rem 1.1rem;display:flex;flex-direction:column;align-items:center;gap:.1rem;text-align:center;min-width:0;
+  opacity:0;transform:translateY(18px)}
+.slide.active .tw{animation:rise .6s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i)*180ms + 200ms)}
+@keyframes rise{to{opacity:1;transform:none}}
+.tw .ar.word{font-size:3.4rem;font-weight:700;line-height:2.1}
+/* the mark sits in its own roomy line box so an under-mark (esre) never reaches the word below */
+.tw .mark-glyph{font-family:var(--f-ar);font-size:2.6rem;line-height:1;color:var(--coral);direction:rtl;padding-block:.35em .55em;border-bottom:1px dashed var(--line);width:60%}
+.slide.active .tw .mark-glyph{animation:pulse 1.6s ease-in-out 2;animation-delay:calc(var(--i)*180ms + 900ms)}
+@keyframes pulse{50%{transform:scale(1.2)}}
+.tw .tr{font-size:1.1rem}
+.tw .tr em{font-style:normal;color:var(--coral);font-weight:700}
+
+/* transform demo */
+.xf{display:flex;flex-wrap:wrap;align-items:center;gap:1rem}
+.chip{display:flex;flex-direction:column;align-items:center;gap:.1rem;padding:.5rem 1.4rem .8rem;border:1px solid var(--line);border-radius:.7rem;background:var(--surface);min-width:0;text-align:center}
+.chip .ar{font-size:var(--ar-l);line-height:2.05;font-weight:700}
+.chip .gloss{font-size:.95rem}
+.chip.al .ar{color:var(--coral)}
+.chip.res{border-color:var(--cobalt);border-width:2px}
+.chip.res .ar{color:var(--cobalt)}
+.op{font:700 1.8rem/1 var(--f-display);color:var(--muted)}
+.xf.compact .chip{flex-direction:row;gap:.6rem;padding:.2rem 1rem}
+.xf.compact .chip .ar{font-size:var(--ar-m)}
+.xf .frag{transform:translateX(-14px)}
+.xf .frag.shown{transform:none}
+
+/* sun / moon */
+.sm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.side{border-radius:.9rem;padding:1.1rem 1.4rem;display:flex;flex-direction:column;gap:.55rem;min-width:0;border:1px solid var(--line);background:var(--surface)}
+.side.sun{border-top:6px solid var(--sun)}
+.side.moon{border-top:6px solid var(--moon)}
+.side header{display:flex;align-items:center;gap:.7rem}
+.side svg{width:2.2rem;height:2.2rem;flex:none}
+.sun-c{fill:var(--sun)} .sun-r{stroke:var(--sun)} .moon-c{fill:var(--moon)}
+.side.sun h3{color:var(--sun)} .side.moon h3{color:var(--moon)}
+.exs{display:flex;flex-wrap:wrap;gap:.4rem 1.3rem}
+.ex{display:flex;flex-direction:column;align-items:flex-start}
+.ex .ar{font-size:var(--ar-m);font-weight:700;line-height:1.95}
+.say{display:flex;gap:.8rem;align-items:baseline;flex-wrap:wrap;font-size:1.1rem}
+.say s{color:var(--bad);text-decoration-thickness:2px}
+.say .good{color:var(--ok);font-weight:700}
+.letters{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:.35rem;flex-wrap:wrap}
+.lt{display:flex;flex-direction:column;align-items:center;gap:.1rem;min-width:2.5rem}
+.lt .ar{font-size:1.9rem;line-height:1.95;width:2.5rem;text-align:center;border-radius:.45rem;background:var(--bg)}
+.lt small{font-size:.75rem;color:var(--muted);white-space:nowrap}
+.lt.ghost .ar{opacity:.28;text-decoration:line-through;text-decoration-color:var(--bad)}
+.lt.ghost small{color:var(--bad)}
+.lt.key .ar{background:var(--sun-bg);color:var(--sun)}
+.lt.keep .ar{background:var(--moon-bg);color:var(--moon)}
+
+/* letter grid */
+.lg{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:.35rem;direction:rtl}
+.lg span{font-family:var(--f-ar);font-size:2rem;text-align:center;line-height:2;border-radius:.45rem;background:var(--surface);border:1px solid var(--line);
+  transition:background-color .35s ease,color .35s ease,border-color .35s ease}
+.lgwrap.on .lg .k{background:var(--moon-bg);color:var(--moon);border-color:transparent;transition-delay:calc(var(--n)*90ms)}
+.lg.on .s{background:var(--sun-bg);color:var(--sun);border-color:transparent;transition-delay:calc(var(--n)*40ms)}
+.mnem{font-size:var(--ar-l);font-weight:700;color:var(--moon);line-height:2}
+.legend{display:flex;gap:1.1rem;flex-wrap:wrap;font-size:var(--t-small);color:var(--muted)}
+.legend i{display:inline-block;width:.75rem;height:.75rem;border-radius:3px;margin-right:.35rem;vertical-align:-1px}
+
+/* quiz */
+.quiz{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,12.5rem),1fr));gap:.7rem}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:.7rem;padding:.8rem;display:flex;flex-direction:column;gap:.55rem;min-width:0;transition:border-color .3s}
+.q .ar{font-size:var(--ar-m);font-weight:700;text-align:center;line-height:2}
+.q.right{border-color:var(--ok)} .q.wrong{border-color:var(--bad)}
+.opts{display:flex;flex-wrap:wrap;gap:.35rem;justify-content:center}
+.opt{font:500 .95rem/1 var(--f-body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:.45rem;padding:.5rem .7rem;cursor:pointer;transition:background-color .2s,border-color .2s}
+.opt:hover:not(:disabled){border-color:var(--cobalt)}
+.opt:focus-visible,.nav button:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px}
+.opt:disabled{cursor:default}
+.opt.is-right{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.opt.is-wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.why{font-size:.95rem;color:var(--muted);text-align:center}
+.why .ar{font-size:1.35rem;font-weight:700;line-height:1.9;color:var(--ink)}
+.score{font:700 1.1rem/1 var(--f-display);font-variant-numeric:tabular-nums;color:var(--tile)}
+.dot{display:inline-block;width:.55rem;height:.55rem;border-radius:50%;margin-right:.35rem}
+
+/* izafet labels */
+.iz{display:flex;direction:rtl;gap:1.2rem;flex-wrap:wrap;justify-content:center}
+.iz > div{display:flex;flex-direction:column;align-items:center;gap:.2rem;padding:.4rem 1.2rem .7rem;border-radius:.7rem;border:2px solid var(--cobalt);background:var(--surface);direction:ltr}
+.iz > div.ileyh{border-color:var(--tile)}
+.iz .ar{font-size:var(--ar-l);font-weight:700;line-height:2;color:var(--cobalt)}
+.iz .ileyh .ar{color:var(--tile)}
+.iz .role{font:700 1.05rem/1.2 var(--f-body);color:var(--cobalt);text-align:center}
+.iz .ileyh .role{color:var(--tile)}
+.iz small{font-size:.9rem;color:var(--muted);text-align:center}
+.iz small .ar{font-size:1.15rem;color:inherit;font-weight:700;line-height:1.8}
+.map{display:flex;gap:.6rem;flex-wrap:wrap;align-items:baseline;justify-content:center;font:500 1.35rem/1.3 var(--f-display)}
+.map .t1{color:var(--tile)} .map .t2{color:var(--cobalt)}
+.map small{font:400 .9rem/1 var(--f-body);color:var(--muted)}
+
+/* summary tree */
+.tree{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:1rem}
+.node{background:var(--surface);border:1px solid var(--line);border-radius:.7rem;padding:.8rem 1rem;display:flex;flex-direction:column;gap:.35rem;min-width:0}
+.node.root{align-self:center;border:2px solid var(--cobalt);padding:.5rem 1.6rem;align-items:center}
+.node.root .ar{font-size:var(--ar-m);font-weight:700;color:var(--cobalt);line-height:1.9}
+.node .ar{font-size:1.6rem;font-weight:700;line-height:1.9}
+.leaves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+.leaf{border:1px dashed var(--line);border-radius:.6rem;padding:.6rem .75rem;display:flex;flex-direction:column;gap:.1rem;min-width:0}
+.leaf .ar{font-size:1.5rem}
+
+.hw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;padding:0;margin:0;list-style:none}
+.hw li{background:var(--surface);border:1px solid var(--line);border-radius:.7rem;padding:.8rem 1rem;display:flex;gap:.7rem;align-items:flex-start;min-width:0;font-size:1.05rem}
+.hw .num{padding-top:.2rem}
+
+/* nav bar */
+.nav{position:absolute;left:0;right:0;bottom:0;height:var(--barh);display:flex;align-items:center;gap:.8rem;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));background:var(--bg);border-top:1px solid var(--line)}
+.prog{position:absolute;left:0;top:-1px;height:3px;background:var(--cobalt);width:0;transition:width .5s ease}
+.nav .lbl{font-size:.85rem;color:var(--muted);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav .cnt{font:500 .9rem/1 var(--f-body);font-variant-numeric:tabular-nums;color:var(--muted)}
+.nav button{width:max(40px,2.3rem);height:max(40px,2.3rem);border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.nav button:hover:not(:disabled){border-color:var(--cobalt);color:var(--cobalt)}
+.nav button:disabled{opacity:.35;cursor:default}
+.nav button svg{width:50%;height:50%}
+.nav .next{background:var(--cobalt);border-color:var(--cobalt);color:var(--bg)}
+.nav .next:hover:not(:disabled){color:var(--bg);filter:brightness(1.08)}
+.nav .steps{display:flex;gap:.25rem}
+.nav .steps i{width:.35rem;height:.35rem;border-radius:50%;background:var(--line)}
+.nav .steps i.on{background:var(--coral)}
+
+/* live follow: pill in the bar, QR panel for the presenter */
+.nav .live{width:auto;height:max(36px,2rem);border-radius:999px;padding:0 .85rem 0 .7rem;display:inline-flex;align-items:center;gap:.45rem;font:500 .85rem/1 var(--f-body);white-space:nowrap}
+.nav .live[hidden]{display:none}
+.nav .live i{width:.55rem;height:.55rem;border-radius:50%;background:var(--line);flex:none}
+.nav .live.up i{background:var(--tile)}
+.nav .live.host.on.up i{background:var(--coral);animation:blink 1.6s ease-in-out infinite}
+.nav .live.back{background:var(--tile);border-color:var(--tile);color:var(--bg)}
+.nav .live.back:hover:not(:disabled){color:var(--bg);filter:brightness(1.08)}
+.nav .live.back i{background:var(--bg)}
+@keyframes blink{50%{opacity:.3}}
+.livepanel{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:16px;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(6px)}
+.livepanel[hidden]{display:none}
+.lp-card{background:var(--surface);border:1px solid var(--line);border-radius:1rem;padding:1.6rem 1.8rem;display:flex;flex-direction:column;align-items:center;gap:.8rem;width:min(30rem,100%);max-height:100%;overflow:auto;text-align:center}
+.lp-qr{width:min(17rem,52vh,100%);aspect-ratio:1;background:var(--qr-bg);color:var(--qr-ink);border-radius:.6rem;padding:.5rem;display:grid;place-items:center}
+.lp-qr svg{width:100%;height:100%;display:block}
+.lp-link{font:500 1rem/1.3 var(--f-body);color:var(--cobalt);word-break:break-all;user-select:all}
+.lp-btns{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center}
+.lp-btns button{font:500 .95rem/1 var(--f-body);padding:.7rem 1.1rem;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.lp-btns button:hover{border-color:var(--cobalt);color:var(--cobalt)}
+.lp-btns .primary{background:var(--cobalt);border-color:var(--cobalt);color:var(--bg)}
+.lp-btns .primary:hover{color:var(--bg);filter:brightness(1.08)}
+.kp-in{width:100%;font:500 1rem/1 var(--f-body);padding:.7rem .9rem;border-radius:.5rem;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.kp-in:focus{outline:2px solid var(--cobalt);outline-offset:1px}
+
+@media (max-width:760px){
+  :root{--t-hero:2.4rem;--t-h2:1.75rem;--t-lead:1.05rem;--ar-l:2.2rem;--ar-m:1.55rem}
+  .cover{grid-template-columns:1fr}
+  .star{width:min(13rem,70%);order:-1}
+  .star .ar{font-size:4rem}
+  .trio,.tanween,.duo,.sm,.hw,.tree,.leaves{grid-template-columns:1fr}
+  .lg{grid-template-columns:repeat(7,minmax(0,1fr))}
+  .brick{font-size:1.1rem;height:2.6rem}
+  .nav .lbl{display:none}
+  .nav{justify-content:flex-end;gap:.55rem}
+  .nav .live{margin-right:auto}
+  .nav .steps{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .tw{opacity:1;transform:none}
+  .brick{transform:none}
+}
+</style>
+
+<div class="deck" id="deck">
+
+<!-- 1 · Kapak -->
+<section class="slide active" data-label="Kapak">
+  <div class="wrap">
+    <div class="cover">
+      <div class="copy">
+        <span class="eyebrow">Kur'an dilbilgisi · Ders 1</span>
+        <h1>İsim ve belirlilik</h1>
+        <p class="lead">Arapçada isim varsayılan olarak belirsizdir. Bu derste bir ismi belirli yapan üç yolu, Kur'an'dan ayetlerle öğreneceğiz: özel isim, <span class="ar">ال</span> takısı ve izafet.</p>
+        <div class="keys small"><kbd>→</kbd><kbd>Boşluk</kbd> ilerle <kbd>←</kbd> geri <kbd>F</kbd> tam ekran</div>
+      </div>
+      <div class="star" aria-hidden="true">
+        <svg viewBox="-50 -50 100 100">
+          <g class="spin">
+            <rect x="-34" y="-34" width="68" height="68" rx="2" fill="none" stroke="var(--line)" stroke-width="1.4"/>
+            <rect x="-34" y="-34" width="68" height="68" rx="2" fill="none" stroke="var(--line)" stroke-width="1.4" transform="rotate(45)"/>
+            <rect x="-24" y="-24" width="48" height="48" fill="none" stroke="var(--tile)" stroke-width=".8" opacity=".6"/>
+            <rect x="-24" y="-24" width="48" height="48" fill="none" stroke="var(--tile)" stroke-width=".8" opacity=".6" transform="rotate(45)"/>
+          </g>
+          <circle r="27" fill="var(--surface)" stroke="var(--coral)" stroke-width=".8"/>
+        </svg>
+        <span class="ar">اِسْمٌ</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · Tuğla ve harç -->
+<section class="slide" data-label="Giriş">
+  <div class="wrap">
+    <span class="eyebrow">Giriş</span>
+    <h2>Kelime tuğladır, dilbilgisi harçtır</h2>
+    <p class="lead">Sağlam bir duvar için ikisi de lazım, hem de doğru oranda. Yalnızca kelime bilen biraz yol alır ama uzağa gidemez. Tuğlası olmayan harçla da hiçbir şey inşa edilmez.</p>
+    <div class="wall" id="wall" data-on="1" aria-label="Arapça kelimelerden örülen bir tuğla duvar"></div>
+    <p class="small frag" data-step="1" style="align-self:center;text-align:center">Harç (dilbilgisi) tuğlaları (kelimeleri) bir arada tutar.</p>
+    <div class="meter frag" data-step="2">
+      <p>Daha önce <b>Kısasu'n-Nebiyyîn</b> kitabında birçok Arapça kelime öğrendik. Şimdi sıra, bu kelimelerle cümlelerin nasıl kurulduğunda.</p>
+      <div class="track"><div class="fill"></div><div class="target"><span>hedef %80</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · Üç kelime türü -->
+<section class="slide" data-label="Kelime türleri">
+  <div class="wrap">
+    <span class="eyebrow">Kelime türleri</span>
+    <h2>Arapçada her kelime üç türden biridir</h2>
+    <div class="trio">
+      <div class="card focus"><span class="ar big">اِسْم</span><h3>İsim</h3><p class="small">Kişi, yer, nesne ya da kavram bildiren ad. Kelime anlamı da “ad”dır.</p></div>
+      <div class="card"><span class="ar big">فِعْل</span><h3>Fiil</h3><p class="small">Bir iş, oluş ya da hareket bildiren eylem.</p></div>
+      <div class="card"><span class="ar big">حَرْف</span><h3>Harf</h3><p class="small">Edat: tek başına tam anlam taşımayan bağlayıcı kelimeler, örneğin <span class="ar" style="font-size:1.2em">فِي، مِنْ، إِلَى</span>.</p></div>
+    </div>
+    <div class="frag" data-step="1" style="display:flex;flex-direction:column;gap:.6rem">
+      <p>İsim konusunun üç başlığı var. Bugün ilkiyle başlıyoruz:</p>
+      <div class="pills"><span class="pill now">1 · Belirlilik</span><span class="pill">2 · Cinsiyet</span><span class="pill">3 · Sayı</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · Belirli / belirsiz kavramı -->
+<section class="slide" data-label="Belirlilik">
+  <div class="wrap">
+    <span class="eyebrow">Belirlilik</span>
+    <h2>Belirli mi, belirsiz mi?</h2>
+    <div class="duo">
+      <div class="card"><span class="tag">Belirsiz</span><p>Herhangi biri; hangisi olduğu bilinmeyen.</p><p class="big-ex">“<mark>Bir</mark> elma yedim.”</p><p class="small">İngilizce: I ate <b>an</b> apple.</p></div>
+      <div class="card"><span class="tag" style="background:var(--sun-bg);color:var(--sun)">Belirli</span><p>Belli bir tanesi; kimden ya da neden söz edildiği bilinen.</p><p class="big-ex">“<mark>Elma</mark> kırmızıydı.” · “<mark>Elmayı</mark> yedim.”</p><p class="small">İngilizce: <b>The</b> apple was red.</p></div>
+    </div>
+    <p class="small">Türkçede “the” yoktur. Belirsizliği “bir” kelimesi, belirliliği çoğu zaman bağlam ya da <b>-ı</b> eki (elma<b>yı</b>) taşır.</p>
+    <div class="note frag" data-step="1">
+      <p style="font:700 1.45rem/1.3 var(--f-display)">Arapçada her isim varsayılan olarak <b>belirsizdir</b>.</p>
+      <p>Belirli olması için üç şarttan birini taşıması gerekir.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · Tenvin -->
+<section class="slide" data-label="Belirsiz isim">
+  <div class="wrap">
+    <span class="eyebrow">Belirsiz isim</span>
+    <h2>Belirsizliğin işareti: tenvin</h2>
+    <p class="lead">Belirsiz ismin son harfinin üstünde ya da altında <b>çift hareke</b> bulunur. Buna tenvin denir ve okunuşa bir <b>-n</b> sesi ekler.</p>
+    <div class="tanween">
+      <div class="tw" style="--i:0"><span class="mark-glyph">ـٌ</span><span class="ar word">رَجُلٌ</span><span class="tr">racul<em>-un</em></span><span class="small">ötre tenvin</span></div>
+      <div class="tw" style="--i:1"><span class="mark-glyph">ـً</span><span class="ar word">رَجُلًا</span><span class="tr">racul<em>-en</em></span><span class="small">üstün tenvin</span></div>
+      <div class="tw" style="--i:2"><span class="mark-glyph">ـٍ</span><span class="ar word">رَجُلٍ</span><span class="tr">racul<em>-in</em></span><span class="small">esre tenvin</span></div>
+    </div>
+    <p class="small" style="text-align:center;align-self:center">Üçü de aynı anlama gelir: <b>bir adam</b>. Hangi tenvinin geleceğini kelimenin cümledeki görevi belirler.</p>
+  </div>
+</section>
+
+<!-- 6 · رجل ayetleri -->
+<section class="slide" data-label="Belirsiz isim · Kur'an'da">
+  <div class="wrap">
+    <span class="eyebrow">Belirsiz isim · Kur'an'da</span>
+    <h2><span class="ar">رَجُل</span>: bir adam</h2>
+    <div class="ayahs">
+      <figure class="ayah">
+        <p class="ar" lang="ar">أَكَانَ لِلنَّاسِ عَجَبًا أَنْ أَوْحَيْنَا إِلَىٰ <mark>رَجُلٍ</mark> مِّنْهُمْ</p>
+        <figcaption><span class="ref">Yûnus, 2</span><span class="meal">“İçlerinden <mark>bir adama</mark> vahyetmemiz insanlar için şaşılacak bir şey mi oldu?”</span></figcaption>
+      </figure>
+      <figure class="ayah frag" data-step="1">
+        <p class="ar" lang="ar">وَقَالَ الظَّالِمُونَ إِن تَتَّبِعُونَ إِلَّا <mark>رَجُلًا</mark> مَّسْحُورًا</p>
+        <figcaption><span class="ref">Furkân, 8</span><span class="meal">“Zalimler de: Siz ancak büyülenmiş <mark>bir adama</mark> uyuyorsunuz, dediler.”</span></figcaption>
+      </figure>
+    </div>
+    <p class="note frag" data-step="2">İki ayette de kelime <b>“bir adam”</b> diye çevrilmiş ve sonunda tenvin var: <span class="ar" style="font-size:1.3em">رَجُلٍ</span> altta, <span class="ar" style="font-size:1.3em">رَجُلًا</span> üstte.</p>
+  </div>
+</section>
+
+<!-- 7 · رسول ve قرية ayetleri -->
+<section class="slide" data-label="Belirsiz isim · Kur'an'da">
+  <div class="wrap">
+    <span class="eyebrow">Belirsiz isim · Kur'an'da</span>
+    <h2><span class="ar">رَسُولٌ</span> bir elçi, <span class="ar">قَرْيَةٌ</span> bir kasaba</h2>
+    <div class="ayahs">
+      <figure class="ayah">
+        <p class="ar" lang="ar">وَمَا مُحَمَّدٌ إِلَّا <mark>رَسُولٌ</mark></p>
+        <figcaption><span class="ref">Âl-i İmrân, 144</span><span class="meal">“Muhammed ancak <mark>bir elçidir</mark>.”</span></figcaption>
+      </figure>
+      <figure class="ayah frag" data-step="1">
+        <p class="ar" lang="ar">أَوْ كَالَّذِي مَرَّ عَلَىٰ <mark>قَرْيَةٍ</mark> وَهِيَ خَاوِيَةٌ عَلَىٰ عُرُوشِهَا</p>
+        <figcaption><span class="ref">Bakara, 259</span><span class="meal">“Yahut duvarları çatılarının üstüne çökmüş <mark>bir kasabaya</mark> uğrayan kimseyi (görmedin mi)?”</span></figcaption>
+      </figure>
+    </div>
+    <p class="note frag" data-step="2">Sonuç: Arapça isim kendiliğinden belirsizdir ve tenvin alır. <span class="ar" style="font-size:1.3em">رَسُولٌ</span> ötre tenvinli, <span class="ar" style="font-size:1.3em">قَرْيَةٍ</span> esre tenvinli.</p>
+  </div>
+</section>
+
+<!-- 8 · Üç yol -->
+<section class="slide" data-label="Belirli olmanın yolları">
+  <div class="wrap">
+    <span class="eyebrow">Belirli isim</span>
+    <h2>Bir isim üç yoldan biriyle belirli olur</h2>
+    <div class="trio">
+      <div class="card frag" data-step="1"><span class="num">1</span><h3>Özel isim</h3><span class="ar big">يُوسُف</span><p class="small">Tek bir varlığa ait isim.</p></div>
+      <div class="card frag" data-step="2"><span class="num">2</span><h3><span class="ar">ال</span> takısı</h3><span class="ar big">الرَّسُول</span><p class="small">Başına “el” eklenen isim.</p></div>
+      <div class="card frag" data-step="3"><span class="num">3</span><h3>İzafet (tamlama)</h3><span class="ar big">رَسُولُ اللَّهِ</span><p class="small">Belirli bir isme bağlanan isim.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 · Özel isim -->
+<section class="slide" data-label="Belirli · 1 Özel isim">
+  <div class="wrap">
+    <span class="eyebrow">Belirli isim · Yol 1</span>
+    <h2>Özel isim</h2>
+    <p class="lead">Peygamber isimleri gibi tek bir varlığa ait isimler, söylendiği anda kimden söz edildiği bilindiği için belirlidir.</p>
+    <div class="xf compact">
+      <div class="chip"><span class="ar">يُوسُف</span><span class="tr">Yûsuf</span></div>
+      <div class="chip"><span class="ar">عِيسَى</span><span class="tr">Îsâ</span></div>
+      <div class="chip"><span class="ar">مُحَمَّد</span><span class="tr">Muhammed</span></div>
+    </div>
+    <div class="ayahs frag" data-step="1">
+      <figure class="ayah">
+        <p class="ar" lang="ar">إِنَّ اللَّهَ قَدْ بَعَثَ لَكُمْ <mark>طَالُوتَ</mark> مَلِكًا</p>
+        <figcaption><span class="ref">Bakara, 247</span><span class="meal">“Allah size <mark>Tâlût</mark>'u hükümdar olarak gönderdi.”</span></figcaption>
+      </figure>
+      <figure class="ayah">
+        <p class="ar" lang="ar">قَالُوا لَئِن لَّمْ تَنتَهِ يَا <mark>نُوحُ</mark> لَتَكُونَنَّ مِنَ الْمَرْجُومِينَ</p>
+        <figcaption><span class="ref">Şuarâ, 116</span><span class="meal">“Dediler ki: Ey <mark>Nûh</mark>! Vazgeçmezsen mutlaka taşlananlardan olacaksın.”</span></figcaption>
+      </figure>
+    </div>
+    <p class="note blue frag" data-step="2">Dikkat: <span class="ar" style="font-size:1.3em">وَمَا مُحَمَّدٌ</span> ayetinde <span class="ar" style="font-size:1.3em">مُحَمَّدٌ</span> tenvin aldığı hâlde belirlidir. Özel isimlerde tenvin belirsizlik bildirmez.</p>
+  </div>
+</section>
+
+<!-- 10 · ال takısı -->
+<section class="slide" data-label="Belirli · 2 ال takısı">
+  <div class="wrap">
+    <span class="eyebrow">Belirli isim · Yol 2</span>
+    <h2><span class="ar">ال</span> takısı</h2>
+    <p class="lead"><span class="ar" style="font-size:1.3em">ال</span> (el), İngilizcedeki <i>the</i> gibi çalışır: ismin bilinen, belli bir şey olduğunu gösterir.</p>
+    <div class="xf">
+      <div class="chip"><span class="ar">رَسُولٌ</span><span class="tr">resûlun</span><span class="gloss">bir elçi</span></div>
+      <span class="op frag" data-step="1">+</span>
+      <div class="chip al frag" data-step="1"><span class="ar">ال</span><span class="tr">el</span><span class="gloss">belirlilik takısı</span></div>
+      <span class="op frag" data-step="2">→</span>
+      <div class="chip res frag" data-step="2"><span class="ar">الرَّسُولُ</span><span class="tr">er-resûlu</span><span class="gloss">elçi (bilinen elçi)</span></div>
+    </div>
+    <div class="xf compact frag" data-step="3">
+      <div class="chip"><span class="ar">قَرْيَةٌ</span><span class="tr">karyetun</span><span class="gloss">bir kasaba</span></div>
+      <span class="op">+</span>
+      <div class="chip al"><span class="ar">ال</span><span class="tr">el</span></div>
+      <span class="op">→</span>
+      <div class="chip res"><span class="ar">الْقَرْيَةُ</span><span class="tr">el-karyetu</span><span class="gloss">kasaba (o kasaba)</span></div>
+    </div>
+    <p class="note frag" data-step="4"><span class="ar" style="font-size:1.2em">ال</span> gelince <b>tenvin düşer</b>. Bir isim aynı anda hem <span class="ar" style="font-size:1.2em">ال</span> hem tenvin almaz.</p>
+  </div>
+</section>
+
+<!-- 11 · ال Kur'an'da -->
+<section class="slide" data-label="Belirli · 2 ال takısı · Kur'an'da">
+  <div class="wrap">
+    <span class="eyebrow">Belirli isim · Yol 2 · Kur'an'da</span>
+    <h2>Bilinen elçi, bilinen kasaba</h2>
+    <div class="ayahs">
+      <figure class="ayah">
+        <p class="ar" lang="ar">وَمَا آتَاكُمُ <mark>الرَّسُولُ</mark> فَخُذُوهُ</p>
+        <figcaption><span class="ref">Haşr, 7</span><span class="meal">“<mark>Elçi</mark> size ne verdiyse onu alın.”</span></figcaption>
+      </figure>
+      <figure class="ayah frag" data-step="1">
+        <p class="ar" lang="ar">وَاسْأَلْهُمْ عَنِ <mark>الْقَرْيَةِ</mark> الَّتِي كَانَتْ حَاضِرَةَ الْبَحْرِ</p>
+        <figcaption><span class="ref">A'râf, 163</span><span class="meal">“Onlara deniz kıyısındaki <mark>kasabayı</mark> sor.”</span></figcaption>
+      </figure>
+    </div>
+    <p class="small frag" data-step="1">Ayet belli bir elçiden söz ediyor; bağlamdan bunun Hz. Muhammed (s.a.v.) olduğu anlaşılıyor. Kelime sonundaki harekenin <span class="ar" style="font-size:1.2em">ـُ / ـِ</span> değişmesi ismin cümledeki görevinden gelir; bunu ilerideki derslerde göreceğiz.</p>
+    <p class="note frag" data-step="2">Fark ettiniz mi? <b>er</b>-resûl dedik ama <b>el</b>-karye. <span class="ar" style="font-size:1.2em">ال</span> iki farklı şekilde okunuyor.</p>
+  </div>
+</section>
+
+<!-- 12 · Şemsi / Kameri -->
+<section class="slide" data-label="ال · Şemsi ve kameri">
+  <div class="wrap">
+    <span class="eyebrow">Belirli isim · Yol 2 · Okunuş</span>
+    <h2>İki çeşit <span class="ar">ال</span>: güneş ve ay</h2>
+    <div class="sm">
+      <div class="side sun">
+        <header>
+          <svg viewBox="-20 -20 40 40" aria-hidden="true"><circle class="sun-c" r="8"/><g class="sun-r" stroke-width="2.6" stroke-linecap="round"><line x1="0" y1="-13" x2="0" y2="-17"/><line x1="0" y1="13" x2="0" y2="17"/><line x1="-13" y1="0" x2="-17" y2="0"/><line x1="13" y1="0" x2="17" y2="0"/><line x1="9.2" y1="9.2" x2="12" y2="12"/><line x1="-9.2" y1="-9.2" x2="-12" y2="-12"/><line x1="9.2" y1="-9.2" x2="12" y2="-12"/><line x1="-9.2" y1="9.2" x2="-12" y2="12"/></g></svg>
+          <div><h3>Şemsi <span class="ar">ال</span></h3><span class="small">kaynaşan · <span class="ar">الشَّمْس</span> = güneş</span></div>
+        </header>
+        <p>Lam okunmaz; sonraki harfe katılır ve o harf <b>şeddeli</b> okunur.</p>
+        <div class="exs">
+          <div class="ex"><span class="ar">السَّمَاء</span><span class="tr">es-semâ · gök</span></div>
+          <div class="ex"><span class="ar">الشَّمْس</span><span class="tr">eş-şems · güneş</span></div>
+          <div class="ex"><span class="ar">الرَّسُول</span><span class="tr">er-resûl · elçi</span></div>
+        </div>
+        <div class="say"><s>el-şems</s><span class="good">eş-şems</span><s>el-resûl</s><span class="good">er-resûl</span></div>
+      </div>
+      <div class="side moon">
+        <header>
+          <svg viewBox="-20 -20 40 40" aria-hidden="true"><path class="moon-c" d="M4 -15 A15 15 0 1 0 15 6 A12 12 0 1 1 4 -15 Z"/></svg>
+          <div><h3>Kameri <span class="ar">ال</span></h3><span class="small">kaynaşmayan · <span class="ar">الْقَمَر</span> = ay</span></div>
+        </header>
+        <p>Lam olduğu gibi, <b>sükûnlu</b> okunur; hiçbir harf kaynaşmaz.</p>
+        <div class="exs">
+          <div class="ex"><span class="ar">الْقَمَر</span><span class="tr">el-kamer · ay</span></div>
+          <div class="ex"><span class="ar">الْبَقَرَة</span><span class="tr">el-bakara · inek</span></div>
+          <div class="ex"><span class="ar">الْقَرْيَة</span><span class="tr">el-karye · kasaba</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="duo frag" data-step="1">
+      <div class="card">
+        <span class="small">Harf harf <span class="ar" style="font-size:1.3em">الرَّسُول</span></span>
+        <div class="letters">
+          <div class="lt"><span class="ar">ا</span><small>e</small></div>
+          <div class="lt ghost"><span class="ar">ل</span><small>okunmaz</small></div>
+          <div class="lt key"><span class="ar">رّ</span><small>şeddeli: rr</small></div>
+          <div class="lt"><span class="ar">س</span><small>s</small></div>
+          <div class="lt"><span class="ar">و</span><small>û</small></div>
+          <div class="lt"><span class="ar">ل</span><small>l</small></div>
+        </div>
+      </div>
+      <div class="card">
+        <span class="small">Harf harf <span class="ar" style="font-size:1.3em">الْقَمَر</span></span>
+        <div class="letters">
+          <div class="lt"><span class="ar">ا</span><small>e</small></div>
+          <div class="lt keep"><span class="ar">لْ</span><small>okunur: l</small></div>
+          <div class="lt"><span class="ar">ق</span><small>k</small></div>
+          <div class="lt"><span class="ar">م</span><small>m</small></div>
+          <div class="lt"><span class="ar">ر</span><small>r</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 · Harf tablosu -->
+<section class="slide" data-label="ال · Harf tablosu">
+  <div class="wrap">
+    <span class="eyebrow">Belirli isim · Yol 2 · Okunuş</span>
+    <h2>Hangisi olduğunu ismin ilk harfi belirler</h2>
+    <div class="lgwrap" data-on="1"><div class="lg" id="lg" data-on="2" aria-label="Arap alfabesinin 28 harfi"></div></div>
+    <div class="legend"><span><i style="background:var(--moon-bg);border:1px solid var(--moon)"></i>Kameri harfler (14)</span><span><i style="background:var(--sun-bg);border:1px solid var(--sun)"></i>Şemsi harfler (14)</span></div>
+    <div class="frag" data-step="1" style="display:flex;flex-direction:column;gap:.35rem">
+      <p>Kameri harflerin hepsini tek cümlede toplayan ezber kalıbı:</p>
+      <span class="ar mnem" style="align-self:flex-start">اِبْغِ حَجَّكَ وَخَفْ عَقِيمَهُ</span>
+      <p class="small">“İbğı haccake ve haf akîmeh.” İsim bu harflerden biriyle başlıyorsa <span class="ar" style="font-size:1.2em">ال</span> kameridir; her şey olduğu gibi okunur.</p>
+    </div>
+    <p class="note frag" data-step="2">Geri kalan 14 harf <b>şemsidir</b>: <span class="ar" style="font-size:1.2em">ت ث د ذ ر ز س ش ص ض ط ظ ل ن</span>. Bunlarla başlayan isimde lam okunmaz, harf şeddelenir.</p>
+  </div>
+</section>
+
+<!-- 14 · Alıştırma: şemsi mi kameri mi -->
+<section class="slide" data-label="Alıştırma · Şemsi mi, kameri mi?">
+  <div class="wrap">
+    <span class="eyebrow">Alıştırma</span>
+    <h2>Şemsi mi, kameri mi?</h2>
+    <p class="lead">Kelimeye <span class="ar" style="font-size:1.3em">ال</span> ekleyince nasıl okunur? İlk harfe bakın ve seçin. <span class="score" data-score="q1"></span></p>
+    <div class="quiz" id="q1"></div>
+  </div>
+</section>
+
+<!-- 15 · İzafet رسول الله -->
+<section class="slide" data-label="Belirli · 3 İzafet">
+  <div class="wrap">
+    <span class="eyebrow">Belirli isim · Yol 3</span>
+    <h2>İzafet: belirli bir isme bağlanmak</h2>
+    <p class="lead">Belirsiz bir isim, belirli bir isme eklenince o da belirli olur.</p>
+    <div class="xf">
+      <div class="chip"><span class="ar">رَسُولٌ</span><span class="tr">resûlun</span><span class="gloss">bir elçi</span></div>
+      <span class="op">+</span>
+      <div class="chip"><span class="ar">اللَّه</span><span class="tr">Allah</span><span class="gloss">özel isim, belirli</span></div>
+      <span class="op frag" data-step="1">→</span>
+      <div class="iz frag" data-step="1">
+        <div><span class="ar">رَسُولُ</span><span class="role">muzâf (tamlanan)</span><small><span class="ar">مُضَاف</span></small></div>
+        <div class="ileyh"><span class="ar">اللَّهِ</span><span class="role">muzâfun ileyh (tamlayan)</span><small><span class="ar">مُضَافٌ إِلَيْهِ</span></small></div>
+      </div>
+    </div>
+    <div class="frag" data-step="2" style="display:flex;flex-direction:column;gap:.5rem">
+      <div class="map"><span class="tr">resûlullah:</span><span>Türkçede sıra tersine döner:</span><span class="t1">Allah'ın <small>(tamlayan)</small></span><span class="t2">elçisi <small>(tamlanan)</small></span></div>
+      <p class="small" style="text-align:center;align-self:center">Arapçada önce tamlanan, sonra tamlayan gelir (sağdan sola). Muzâf <b>tenvin ve <span class="ar">ال</span> almaz</b>: <span class="ar" style="font-size:1.2em">رَسُولٌ ← رَسُولُ</span></p>
+    </div>
+    <figure class="ayah frag" data-step="3">
+      <p class="ar" lang="ar">وَاعْلَمُوا أَنَّ فِيكُمْ <mark>رَسُولَ اللَّهِ</mark></p>
+      <figcaption><span class="ref">Hucurât, 7</span><span class="meal">“Bilin ki içinizde <mark>Allah'ın Elçisi</mark> var.”</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 16 · ريح يوسف -->
+<section class="slide" data-label="Belirli · 3 İzafet · Kur'an'da">
+  <div class="wrap">
+    <span class="eyebrow">Belirli isim · Yol 3 · Kur'an'da</span>
+    <h2>Bir koku mu, Yûsuf'un kokusu mu?</h2>
+    <div class="xf">
+      <div class="chip"><span class="ar">رِيحٌ</span><span class="tr">rîhun</span><span class="gloss">bir koku</span></div>
+      <span class="op">+</span>
+      <div class="chip"><span class="ar">يُوسُف</span><span class="tr">Yûsuf</span><span class="gloss">özel isim (yol 1)</span></div>
+      <span class="op frag" data-step="1">→</span>
+      <div class="iz frag" data-step="1">
+        <div><span class="ar">رِيحَ</span><span class="role">muzâf (tamlanan)</span><small>koku<b>su</b></small></div>
+        <div class="ileyh"><span class="ar">يُوسُفَ</span><span class="role">muzâfun ileyh (tamlayan)</span><small>Yûsuf'<b>un</b></small></div>
+      </div>
+    </div>
+    <p class="map frag" data-step="1"><span class="tr">rîha Yûsufe:</span><span class="t1">Yûsuf'un <small>(tamlayan)</small></span><span class="t2">kokusu <small>(tamlanan)</small></span></p>
+    <figure class="ayah frag" data-step="2">
+      <p class="ar" lang="ar">قَالَ أَبُوهُمْ إِنِّي لَأَجِدُ <mark>رِيحَ يُوسُفَ</mark></p>
+      <figcaption><span class="ref">Yûsuf, 94</span><span class="meal">“Babaları: Ben gerçekten <mark>Yûsuf'un kokusunu</mark> alıyorum, dedi.”</span></figcaption>
+    </figure>
+    <p class="note blue frag" data-step="3">Yollar birbirine bağlanır: <span class="ar" style="font-size:1.2em">يُوسُف</span> özel isim olduğu için belirli; ona eklenen <span class="ar" style="font-size:1.2em">رِيح</span> da bu sayede belirli olur.</p>
+  </div>
+</section>
+
+<!-- 17 · Özet -->
+<section class="slide" data-label="Özet">
+  <div class="wrap">
+    <span class="eyebrow">Özet</span>
+    <h2>Bugün öğrendiklerimiz</h2>
+    <div class="node root"><span class="ar">اِسْم</span><span class="small">İsim · belirlilik</span></div>
+    <div class="tree">
+      <div class="node frag" data-step="1"><span class="tag">Belirsiz · varsayılan</span><span class="ar">رَجُلٌ · رَسُولٌ · قَرْيَةٌ</span><span class="small">İşareti tenvindir: <span class="ar">ـٌ ـً ـٍ</span></span></div>
+      <div class="node frag" data-step="2"><span class="tag" style="background:var(--sun-bg);color:var(--sun)">Belirli · üç yoldan biri</span>
+        <div class="leaves">
+          <div class="leaf"><span class="num">1</span><b>Özel isim</b><span class="ar">يُوسُف · نُوح</span></div>
+          <div class="leaf"><span class="num">2</span><b><span class="ar">ال</span> takısı</b><span class="ar">الرَّسُول · الْقَمَر</span><span class="small">şemsi ya da kameri</span></div>
+          <div class="leaf"><span class="num">3</span><b>İzafet</b><span class="ar">رَسُولُ اللَّهِ</span><span class="small">muzâf (tamlanan) + muzâfun ileyh (tamlayan)</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 18 · Alıştırma: belirli mi -->
+<section class="slide" data-label="Alıştırma · Belirli mi, belirsiz mi?">
+  <div class="wrap">
+    <span class="eyebrow">Alıştırma</span>
+    <h2>Belirli mi, belirsiz mi? Neden?</h2>
+    <p class="lead">Her ifadenin ilk kelimesine bakın: belirsiz mi, yoksa hangi yolla belirli olmuş? <span class="score" data-score="q2"></span></p>
+    <div class="quiz" id="q2"></div>
+  </div>
+</section>
+
+<!-- 19 · Ödev -->
+<section class="slide" data-label="Ödev">
+  <div class="wrap">
+    <span class="eyebrow">Ödev · Ders 2'den önce</span>
+    <h2>Ustalığın anahtarı pratik</h2>
+    <p class="lead">Kur'an'dan bir sayfa açın, okuyun ve deftere not alın. Gördüğünüz terimleri ve yeni bilgileri yazın.</p>
+    <ol class="hw">
+      <li><span class="num">1</span><span>Tenvinli <b>5 belirsiz isim</b> bulun; tenvinin üstün, ötre mi esre mi olduğunu yazın.</span></li>
+      <li><span class="num">2</span><span><span class="ar" style="font-size:1.2em">ال</span> almış <b>5 isim</b> bulun; her birinin şemsi mi kameri mi olduğunu ilk harfinden çıkarın.</span></li>
+      <li><span class="num">3</span><span><b>2 özel isim</b> bulun ve ayetteki anlamını not edin.</span></li>
+      <li><span class="num">4</span><span><b>2 izafet</b> bulun; muzâfı (tamlanan) ve muzâfun ileyhi (tamlayan) ayırın, Türkçe tamlama olarak çevirin.</span></li>
+    </ol>
+    <p class="small">Sıradaki ders: isimde <b>cinsiyet</b> ve <b>sayı</b>.</p>
+  </div>
+</section>
+
+<nav class="nav" aria-label="Sunum gezinmesi">
+  <div class="prog" id="prog"></div>
+  <span class="lbl" id="lbl">Ders 1 · İsim ve belirlilik</span>
+  <span class="steps" id="steps" aria-hidden="true"></span>
+  <button class="live" id="live" type="button" hidden><i></i><span></span></button>
+  <span class="cnt" id="cnt" aria-live="polite">1 / 19</span>
+  <button class="fs" id="fs" type="button" aria-label="Tam ekran" title="Tam ekran (F)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <button class="prev" id="prev" type="button" aria-label="Önceki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="next" id="next" type="button" aria-label="Sonraki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+</nav>
+<div class="livepanel" id="livepanel" role="dialog" aria-modal="true" aria-labelledby="lp-h" hidden>
+  <div class="lp-card">
+    <p class="eyebrow">Canlı sunum</p>
+    <h3 id="lp-h">Telefonla katılın</h3>
+    <div class="lp-qr" id="lp-qr"></div>
+    <p class="lp-link" id="lp-link"></p>
+    <p class="small">Kodu telefon kamerasıyla okutun. Slaytlar hocanın ekranıyla birlikte ilerler; geri dönüp bakmak serbesttir.</p>
+    <div class="lp-btns"><button class="primary" id="lp-close" type="button">Derse dön (Q)</button><button id="lp-end" type="button">Canlı yayını bitir</button></div>
+  </div>
+</div>
+<div class="livepanel" id="keypanel" role="dialog" aria-modal="true" aria-labelledby="kp-h" hidden>
+  <form class="lp-card" id="kp-form">
+    <p class="eyebrow">Canlı sunum</p>
+    <h3 id="kp-h">Hoca anahtarı</h3>
+    <input class="kp-in" id="kp-in" type="password" autocomplete="off" spellcheck="false" aria-label="Hoca anahtarı">
+    <p class="small" id="kp-msg">Anahtar bu cihazda saklanır; bu cihaz canlı yayını yönetebilir.</p>
+    <div class="lp-btns"><button class="primary" type="submit">Kaydet</button><button id="kp-close" type="button">Vazgeç</button></div>
+  </form>
+</div>
+</div>
+
+<script>
+(function(){
+  // --- wall bricks
+  const words=['كِتَاب','رَسُول','قَرْيَة','رَجُل','يَوْم','نَاس','أَرْض','سَمَاء','قَلْب','نُور','عِلْم','رَبّ','حَقّ','دِين'];
+  const rows=[[2,2,2,2],[1,2,2,2,1],[2,2,2,2],[1,2,2,2,1]];
+  const wall=document.getElementById('wall');
+  let w=0, n=0;
+  rows.forEach(r=>{
+    const row=document.createElement('div'); row.className='row';
+    r.forEach(size=>{
+      const b=document.createElement('div');
+      b.className='brick'+(size===1?' half':'');
+      if(size===2){ b.textContent=words[w++]||''; }
+      const rnd=(a)=> (Math.random()*2-1)*a;
+      b.style.setProperty('--dx',rnd(140)+'px');
+      b.style.setProperty('--dy',(rnd(60)+40)+'px');
+      b.style.setProperty('--r',rnd(25)+'deg');
+      b.style.setProperty('--d',(n++*45)+'ms');
+      row.appendChild(b);
+    });
+    wall.appendChild(row);
+  });
+
+  // --- letter grid
+  const abc='ابتثجحخدذرزسشصضطظعغفقكلمنهوي';
+  const kam='ابغحجكوخفعقيمه';
+  const lg=document.getElementById('lg'); let si=0;
+  [...abc].forEach(ch=>{
+    const s=document.createElement('span'); s.textContent=ch;
+    const k=kam.indexOf(ch);
+    if(k>=0){ s.className='k'; s.style.setProperty('--n',k); }
+    else { s.className='s'; s.style.setProperty('--n',si++); }
+    lg.appendChild(s);
+  });
+
+  // --- quizzes
+  const q1=[
+    ['نَاس','ş','النَّاس','en-nâs'],['كِتَاب','k','الْكِتَاب','el-kitâb'],
+    ['نُور','ş','النُّور','en-nûr'],['أَرْض','k','الْأَرْض','el-arz'],
+    ['ظَالِمُون','ş','الظَّالِمُون','ez-zâlimûn'],['بَحْر','k','الْبَحْر','el-bahr'],
+    ['صَلَاة','ş','الصَّلَاة','es-salât'],['يَوْم','k','الْيَوْم','el-yevm']
+  ];
+  const q1opts=[['ş','Şemsi','var(--sun)'],['k','Kameri','var(--moon)']];
+  const q2=[
+    ['كِتَابٌ','b','bir kitap · tenvinli'],['الْكِتَابُ','a','kitap · kameri ال'],
+    ['مُوسَى','o','Mûsâ · özel isim'],['بَيْتُ اللَّهِ','i',"Allah'ın evi · izafet"],
+    ['نُورٌ','b','bir nur · tenvinli'],['النَّاسُ','a','insanlar · şemsi ال'],
+    ['رَبُّ الْعَالَمِينَ','i',"âlemlerin Rabbi · izafet"],['نُوحٌ','o','Nûh · özel isim, tenvinli olsa da belirli']
+  ];
+  const q2opts=[['b','Belirsiz'],['o','Özel isim'],['a','ال takısı'],['i','İzafet']];
+
+  function buildQuiz(id,items,opts,render){
+    const box=document.getElementById(id); const score=document.querySelector('[data-score="'+id+'"]');
+    let done=0, right=0;
+    const upd=()=>{ score.textContent = done ? `${right} / ${items.length} doğru` : `0 / ${items.length}`; };
+    items.forEach((it,idx)=>{
+      const q=document.createElement('div'); q.className='q';
+      q.innerHTML=render.prompt(it);
+      const o=document.createElement('div'); o.className='opts';
+      const why=document.createElement('div'); why.className='why'; why.hidden=true; why.innerHTML=render.why(it);
+      opts.forEach(([v,label,color])=>{
+        const b=document.createElement('button'); b.type='button'; b.className='opt'; b.id=`${id}-${idx}-${v}`;
+        b.innerHTML=(color?`<span class="dot" style="background:${color}"></span>`:'')+label.replace('ال','<span class="ar" style="font-size:1.15em">ال</span>');
+        b.addEventListener('click',()=>{
+          const ok=v===it[1];
+          o.querySelectorAll('button').forEach(x=>{x.disabled=true; if(x.id.endsWith('-'+it[1])) x.classList.add('is-right');});
+          if(!ok) b.classList.add('is-wrong');
+          q.classList.add(ok?'right':'wrong'); why.hidden=false;
+          done++; if(ok) right++; upd();
+        });
+        o.appendChild(b);
+      });
+      q.append(o,why); box.appendChild(q);
+    });
+    upd();
+  }
+  buildQuiz('q1',q1,q1opts,{
+    prompt:it=>`<span class="ar">ال + ${it[0]}</span>`,
+    why:it=>`<span class="ar">${it[2]}</span><br>${it[3]}`
+  });
+  buildQuiz('q2',q2,q2opts,{
+    prompt:it=>`<span class="ar">${it[0]}</span>`,
+    why:it=>it[2]
+  });
+
+  // --- deck engine
+  const slides=[...document.querySelectorAll('.slide')];
+  const prevB=document.getElementById('prev'), nextB=document.getElementById('next'), fsB=document.getElementById('fs');
+  const cnt=document.getElementById('cnt'), prog=document.getElementById('prog'), lbl=document.getElementById('lbl'), stepsEl=document.getElementById('steps');
+  let i=0, step=0, remote=false, live=null;
+  const maxStep=s=>Math.max(0,...[...s.querySelectorAll('[data-step],[data-on]')].map(e=>+(e.dataset.step||e.dataset.on)));
+
+  function render(){
+    slides.forEach((s,k)=>{
+      s.classList.toggle('active',k===i); s.classList.toggle('past',k<i);
+      s.setAttribute('aria-hidden',k===i?'false':'true'); s.inert = k!==i;
+    });
+    const s=slides[i];
+    s.querySelectorAll('[data-step]').forEach(e=>e.classList.toggle('shown',+e.dataset.step<=step));
+    s.querySelectorAll('[data-on]').forEach(e=>e.classList.toggle('on',+e.dataset.on<=step));
+    const m=maxStep(s);
+    stepsEl.innerHTML = m ? Array.from({length:m+1},(_,k)=>`<i class="${k<=step?'on':''}"></i>`).join('') : '';
+    cnt.textContent=`${i+1} / ${slides.length}`;
+    prog.style.width=((i+ (m? step/(m+1):0) +1)/slides.length*100)+'%';
+    lbl.textContent='Ders 1 · '+(s.dataset.label||'');
+    prevB.disabled = i===0 && step===0;
+    nextB.disabled = i===slides.length-1 && step>=m;
+    if(live) live.moved(i,step,remote);
+  }
+  function next(){ const m=maxStep(slides[i]); if(step<m) step++; else if(i<slides.length-1){ i++; step=0; slides[i].scrollTop=0; } render(); }
+  function prev(){ if(step>0) step--; else if(i>0){ i--; step=maxStep(slides[i]); } render(); }
+  function go(k){ i=Math.max(0,Math.min(slides.length-1,k)); step=0; render(); }
+  // a position that came from the presenter: applied without counting as the viewer's own move
+  function setPos(k,st){
+    const n=Math.max(0,Math.min(slides.length-1,k|0));
+    if(n!==i) slides[n].scrollTop=0;
+    i=n; step=Math.max(0,Math.min(maxStep(slides[i]),st|0));
+    remote=true; render(); remote=false;
+  }
+  function fullscreen(){
+    try{
+      const d=document;
+      if(d.fullscreenElement){ d.exitFullscreen().catch(()=>{}); }
+      else { const p=d.documentElement.requestFullscreen && d.documentElement.requestFullscreen(); if(p&&p.catch) p.catch(()=>{}); }
+    }catch(e){}
+  }
+
+  nextB.addEventListener('click',next); prevB.addEventListener('click',prev); fsB.addEventListener('click',fullscreen);
+  document.addEventListener('keydown',e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey) return;
+    if(e.target.closest && e.target.closest('input,textarea')) return;
+    const onBtn = e.target.closest && e.target.closest('button');
+    if(['ArrowRight','PageDown'].includes(e.key) || (!onBtn && (e.key===' '||e.key==='Enter'))){ e.preventDefault(); next(); }
+    else if(['ArrowLeft','PageUp'].includes(e.key)){ e.preventDefault(); prev(); }
+    else if(e.key==='Home'){ go(0); } else if(e.key==='End'){ go(slides.length-1); }
+    else if(e.key==='f'||e.key==='F'){ fullscreen(); }
+  });
+  let tx=null, ty=null;
+  document.addEventListener('touchstart',e=>{tx=e.touches[0].clientX; ty=e.touches[0].clientY;},{passive:true});
+  document.addEventListener('touchend',e=>{
+    if(tx===null) return; const dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty;
+    if(Math.abs(dx)>60 && Math.abs(dx)>Math.abs(dy)*1.5){ dx<0?next():prev(); } tx=null;
+  },{passive:true});
+
+  const h=/^#s(\d+)$/.exec(location.hash||''); if(h) i=Math.max(0,Math.min(slides.length-1,+h[1]-1));
+  render();
+
+  // --- live follow: when the presenter turns it on, every phone with this page open moves with the presenter's screen.
+  // Relay: two public MQTT brokers (no account, no server of our own). The broker keeps the last position (retained),
+  // so a latecomer lands on the current slide. Positions are signed with a key kept only on the presenter's device,
+  // so nobody else can move the class. Without a connection the deck simply works on its own.
+  const LIVE={
+    lesson:'ders1',
+    room:'kgd-0w6t66682w',
+    link:'',     // the address students open; the QR code points here (empty: this page's own address)
+    brokers:['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'],
+    key:{kty:'EC',crv:'P-256',x:'',y:''},   // no presenter key yet: live follow stays off until a new key pair is made
+    fresh:6*3600e3     // a position older than this no longer counts as a live lesson
+  };
+  // minimal MQTT 3.1.1 over WebSocket: connect, subscribe (qos 0), publish (qos 0, retained), ping, reconnect
+  function mqttLink(url,onMsg,onState){
+    const enc=new TextEncoder(), dec=new TextDecoder(), subs=new Set();
+    let ws=null, up=false, ping=0, wait=1000, buf=new Uint8Array(0), stop=false, timer=0;
+    const str=s=>{const b=enc.encode(s); return [b.length>>8,b.length&255,...b];};
+    const pkt=(h,body)=>{let n=body.length; const len=[]; do{let d=n%128; n=Math.floor(n/128); if(n) d|=128; len.push(d);}while(n); return new Uint8Array([h,...len,...body]);};
+    const sendSub=t=>ws.send(pkt(0x82,[0,1,...str(t),0]));
+    function open(){
+      clearTimeout(timer); if(stop) return;
+      try{ ws=new WebSocket(url,'mqtt'); }catch(e){ retry(); return; }
+      ws.binaryType='arraybuffer'; buf=new Uint8Array(0);
+      ws.onopen=()=>ws.send(pkt(0x10,[...str('MQTT'),4,2,0,60,...str('kg'+Math.random().toString(36).slice(2,12))]));
+      ws.onmessage=e=>{const b=new Uint8Array(e.data), n=new Uint8Array(buf.length+b.length); n.set(buf); n.set(b,buf.length); buf=n; parse();};
+      ws.onclose=()=>{ clearInterval(ping); if(up){ up=false; onState(false); } retry(); };
+      ws.onerror=()=>{};
+    }
+    function retry(){ if(stop) return; clearTimeout(timer); timer=setTimeout(open,wait); wait=Math.min(wait*2,15000); }
+    function parse(){
+      while(buf.length>=2){
+        let k=1, len=0, m=1, d;
+        do{ if(k>=buf.length) return; d=buf[k++]; len+=(d&127)*m; m*=128; }while(d&128);
+        if(buf.length<k+len) return;
+        const h=buf[0], body=buf.subarray(k,k+len); buf=buf.slice(k+len);
+        if(h>>4===2){
+          if(body[1]!==0){ ws.close(); return; }
+          up=true; wait=1000; subs.forEach(sendSub);
+          ping=setInterval(()=>{ if(ws.readyState===1) ws.send(new Uint8Array([0xC0,0])); },30000);
+          onState(true);
+        } else if(h>>4===3){
+          const tl=(body[0]<<8)|body[1]; let p=2+tl; if((h>>1)&3) p+=2;
+          onMsg(dec.decode(body.subarray(2,2+tl)), dec.decode(body.subarray(p)));
+        }
+      }
+    }
+    open();
+    return {
+      get up(){ return up; },
+      sub(t){ subs.add(t); if(up) sendSub(t); },
+      pub(t,s,retain){ if(!up) return false; ws.send(pkt(0x30|(retain?1:0),[...str(t),...enc.encode(s)])); return true; },
+      wake(){ if(!up && !stop){ wait=1000; if(!ws || ws.readyState>1) open(); } },
+      close(){ stop=true; clearTimeout(timer); if(ws) ws.close(); }
+    };
+  }
+  live=(function(){
+    const subtle=window.crypto&&crypto.subtle; if(!subtle||!window.WebSocket) return null;
+    const topic=LIVE.room+'/'+LIVE.lesson, enc=new TextEncoder(), alg={name:'ECDSA',namedCurve:'P-256'}, sig={name:'ECDSA',hash:'SHA-256'};
+    const pill=document.getElementById('live'), pillTxt=pill.querySelector('span'), panel=document.getElementById('livepanel');
+    const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))), unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+    const store={get(){try{return localStorage.getItem('kg-sunucu');}catch(e){return null;}},
+                 set(v){try{v?localStorage.setItem('kg-sunucu',v):localStorage.removeItem('kg-sunucu');}catch(e){}}};
+
+    // presenter key: open the deck once with #sunucu=KEY; the device remembers it and the key leaves the address bar
+    let secret=store.get();
+    const hm=/sunucu=([\w-]+)/.exec(location.hash);
+    if(hm){ secret=hm[1]==='cik'?null:hm[1]; store.set(secret); try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){} }
+
+    let signKey=null, verifyKey=null, host=false, on=false, follow=true, last=null, lastT=0, here={i:0,step:0}, links=[], q=Promise.resolve();
+    const fresh=d=>d&&d.on&&Date.now()-d.t<LIVE.fresh;
+
+    function paint(){
+      const up=links.some(l=>l.up);
+      pill.className='live'+(up?' up':'')+(host?' host':'')+(on?' on':'');
+      if(host){
+        pill.hidden=false;
+        pillTxt.textContent=on?'Canlı':'Canlı başlat';
+        pill.title=on?(up?'Canlı yayında: QR kodu ve bitirme (Q)':'Bağlantı bekleniyor…'):'Öğrencilerin telefonları bu ekranı takip etsin (Q)';
+      } else if(fresh(last)){
+        pill.hidden=false;
+        if(follow){ pillTxt.textContent='Canlı'; pill.title='Hocanın ekranını takip ediyorsunuz. Serbest gezinmek için dokunun.'; }
+        else { pill.classList.add('back'); pillTxt.textContent='Hocaya dön · '+(last.s+1); pill.title='Hocanın şu anki slaytına dön'; }
+      } else pill.hidden=true;
+    }
+
+    async function send(){
+      const d=JSON.stringify({s:here.i,f:here.step,t:Date.now(),on:on?1:0});
+      const g=b64(await subtle.sign(sig,signKey,enc.encode(d)));
+      lastT=JSON.parse(d).t;
+      const m=JSON.stringify({d,g}); links.forEach(l=>l.pub(topic,m,true));
+    }
+    const push=()=>{ q=q.then(send).catch(()=>{}); };
+
+    async function hear(t,m){
+      let o, d;
+      try{ o=JSON.parse(m); d=JSON.parse(o.d); }catch(e){ return; }
+      if(!(d.t>lastT) || !await subtle.verify(sig,verifyKey,unb64(o.g),enc.encode(o.d)).catch(()=>false)) return;
+      if(d.t<=lastT) return;
+      lastT=d.t; last=d;
+      if(host){ if(on && fresh(d)) setPos(d.s,d.f); }          // the presenter's other device (e.g. a phone used as a clicker)
+      else if(fresh(d)){ if(follow) setPos(d.s,d.f); }
+      else follow=true;                                         // lesson over: the next live lesson starts in follow mode
+      paint();
+    }
+
+    function connect(){
+      if(links.length) return;
+      links=LIVE.brokers.map(u=>mqttLink(u,hear,up=>{ if(up && host && on) push(); paint(); }));
+      links.forEach(l=>l.sub(topic));
+      document.addEventListener('visibilitychange',()=>{ if(!document.hidden) links.forEach(l=>l.wake()); });
+    }
+
+    let qrDone=false;
+    function showPanel(open){
+      panel.hidden=!open;
+      if(!open){ pill.focus(); return; }
+      const link=LIVE.link||location.href.split('#')[0];
+      document.getElementById('lp-link').textContent=link.replace(/^https?:\/\//,'');
+      document.getElementById('lp-close').focus();
+      if(qrDone) return; qrDone=true;
+      const draw=()=>{ try{ const qr=qrcode(0,'M'); qr.addData(link); qr.make();
+        document.getElementById('lp-qr').innerHTML=qr.createSvgTag({cellSize:4,margin:2,scalable:true}).replace(/fill="black"/g,'fill="currentColor"'); }catch(e){} };
+      if(window.qrcode) draw();
+      else { const sc=document.createElement('script'); sc.src='https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js'; sc.onload=draw; document.head.appendChild(sc); }
+    }
+    function start(){ on=true; connect(); push(); paint(); showPanel(true); }
+    function end(){ on=false; push(); paint(); showPanel(false); }
+
+    pill.addEventListener('click',()=>{
+      if(host){ on?showPanel(true):start(); return; }
+      follow=!follow; if(follow&&last) setPos(last.s,last.f); paint();
+    });
+    document.getElementById('lp-close').addEventListener('click',()=>showPanel(false));
+    document.getElementById('lp-end').addEventListener('click',end);
+    // fallback when the address cannot carry #sunucu=: Shift+H asks for the key on this device
+    const kp=document.getElementById('keypanel'), kpIn=document.getElementById('kp-in'), kpMsg=document.getElementById('kp-msg');
+    function keyPanel(open){ kp.hidden=!open; if(open){ kpIn.value=''; kpIn.focus(); } }
+    document.getElementById('kp-form').addEventListener('submit',async e=>{
+      e.preventDefault(); const v=kpIn.value.trim();
+      if(verifyKey && await claim(v)){ store.set(v); keyPanel(false); }
+      else kpMsg.textContent='Anahtar doğru değil.';
+    });
+    document.getElementById('kp-close').addEventListener('click',()=>keyPanel(false));
+
+    document.addEventListener('keydown',e=>{
+      if(e.altKey||e.ctrlKey||e.metaKey) return;
+      if(!kp.hidden){ if(e.key==='Escape') keyPanel(false); return; }
+      if(!host){ if(e.key==='H'&&e.shiftKey){ e.preventDefault(); keyPanel(true); } return; }
+      if(e.key==='q'||e.key==='Q'){ e.preventDefault(); if(!on) start(); else showPanel(panel.hidden); }
+      else if(e.key==='Escape' && !panel.hidden) showPanel(false);
+    });
+
+    async function claim(d){
+      try{
+        const k=await subtle.importKey('jwk',{...LIVE.key,d,ext:true},alg,false,['sign']);
+        // a wrong key would only sign messages nobody accepts: check it against the public key before taking the presenter role
+        const probe=enc.encode('kg');
+        if(!await subtle.verify(sig,verifyKey,await subtle.sign(sig,k,probe),probe)) return false;
+        signKey=k; host=true; follow=true; paint(); return true;
+      }catch(e){ return false; }
+    }
+
+    (async()=>{
+      verifyKey=await subtle.importKey('jwk',{...LIVE.key,ext:true},alg,false,['verify']).catch(()=>null);
+      if(!verifyKey) return;
+      if(secret) await claim(secret);
+      connect(); paint();
+    })();
+
+    return {
+      moved(k,st,fromPresenter){
+        here={i:k,step:st};
+        if(host){ if(on) push(); }
+        else if(!fromPresenter && follow && fresh(last)){ follow=false; paint(); }
+      }
+    };
+  })();
+  if(live) live.moved(i,step,true);
+})();
+</script>

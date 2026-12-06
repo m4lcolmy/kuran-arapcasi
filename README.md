@@ -1,0 +1,49 @@
+# Kur'an Arapçası
+
+Kur'an'ı Arapçasından anlamaya yönelik, Türkçe dilbilgisi dersleri. Her ders Kur'an ayetleriyle anlatılır. Her dersin iki biçimi var:
+
+- **Sunum:** sınıfta projeksiyonda kullanılan, adım adım açılan slaytlar.
+- **PDF:** telefonda okumaya uygun ders notu; sonunda alıştırmaların cevap anahtarı var.
+
+Sunumu açmak için bağlantıya tıklamanız yeterli. Boşluk tuşu ilerletir, ← geri alır, F tam ekran yapar.
+
+## Dersler
+
+| Ders | Konu | Sunum | PDF |
+|---|---|---|---|
+| 1 | İsim ve belirlilik | [Aç](https://m4lcolmy.github.io/kuran-arapcasi/ders1-isim-belirlilik.html) | [PDF](ders1-isim-belirlilik.pdf) |
+| 2 | İsim ve cinsiyet | [Aç](https://m4lcolmy.github.io/kuran-arapcasi/ders2-isim-cinsiyet.html) | [PDF](ders2-isim-cinsiyet.pdf) |
+| 3 | İsim ve sayı | [Aç](https://m4lcolmy.github.io/kuran-arapcasi/ders3-isim-sayi.html) | [PDF](ders3-isim-sayi.pdf) |
+| 4 | Çoğul işaret isimleri ve zamirler | [Aç](https://m4lcolmy.github.io/kuran-arapcasi/ders4-cogul-zamirler.html) | [PDF](ders4-cogul-zamirler.pdf) |
+| 5 | İ'râb: kelimenin sonu konuşur | [Aç](https://m4lcolmy.github.io/kuran-arapcasi/ders5-irab.html) | [PDF](ders5-irab.pdf) |
+| 6 | İsmi toparlıyoruz: tekrar, sıfat ve haber | [Aç](https://m4lcolmy.github.io/kuran-arapcasi/ders6-tekrar-sifat.html) | [PDF](ders6-tekrar-sifat.pdf) |
+| 7 | Fiile ilk adım: zamirler, kök, vezin, mâzî | [Aç](https://m4lcolmy.github.io/kuran-arapcasi/ders7-fiil-mazi.html) | [PDF](ders7-fiil-mazi.pdf) |
+
+## Kelime listesi
+
+[Kur'an'ın %85'ini Anlamak](Kuran_85_Kelime_Listesi.pdf): Kur'an'da en sık geçen 506 kelime; Türkçe anlamları ve kökleriyle, kolaydan zora üç aşamada. Liste, Arabic101'in “85% Quranic vocabulary” kelime listesine dayanır; Türkçe anlamlar ve kökler bu PDF için eklenmiştir.
+
+## Tekrar sınavları
+
+Dersler arasında, öğrendiklerimizi telefonla cevaplanan canlı bir sınavla tekrar ediyoruz. Her sorudan sonra o noktayı yeniden anlatan bir açıklama kartı gelir.
+
+- Sınav 1 · Ders 1–7 *(hazırlanıyor)*
+
+## Kaynaklar
+
+Dersler aşağıdaki iki İngilizce video serisinden yararlanılarak Türkçe hazırlandı; anlatım, örnekler ve sıralama yer yer değiştirildi.
+
+- **Arabic101 · Quranic Grammar MADE EASY:** Ders 1–5
+  https://www.youtube.com/playlist?list=PL6TlMIZ5ylgrIX1jOhl5a67QAb4AQvTIa
+- **Learn Arabic · Arabic Grammar for Understanding the Quran:** Ders 6'dan itibaren
+  https://www.youtube.com/playlist?list=PLYgFjYnZL7-Vl-zntPTAi8A6GFGD4Y7B2
+- **Arabic101 · 85% Quranic vocabulary:** kelime listesi
+  https://www.youtube.com/@Arabic101
+
+Ayet metinleri [Tanzil](https://tanzil.net) ile karşılaştırılmıştır.
+
+## Lisans
+
+Bu dersler [Creative Commons Atıf 4.0 Uluslararası (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.tr) lisansıyla paylaşılmıştır. İsteyen herkes kullanabilir, çoğaltabilir, paylaşabilir ve kendi derslerine uyarlayabilir; tek şart kaynak göstermektir. Lisans metni: [LICENSE](LICENSE).
+
+Kaynak video serileri ve Arabic101 kelime listesi kendi sahiplerine aittir; bu lisans yalnızca buradaki Türkçe çalışmayı kapsar.

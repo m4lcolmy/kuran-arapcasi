@@ -1,0 +1,16 @@
+# İzin listesi: önce her şey dışarıda, sonra yalnızca yayımlanacaklar.
+/*
+
+!/.gitignore
+!/README.md
+!/LICENSE
+
+# Ders sunumları ve PDF'leri
+!/ders[0-9]*-*.html
+!/ders[0-9]*-*.pdf
+
+# Kelime listesi
+!/Kuran_85_Kelime_Listesi.pdf
+
+# Canlı sınav sistemi
+!/sinav/

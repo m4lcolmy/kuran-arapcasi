@@ -1,0 +1,1347 @@
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kur'an Grameri Ders 6</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;1,500&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Scheherazade+New:wght@400;700&display=swap">
+<style>
+/* Layout: one full-screen slide at a time; every size is in rem and the root font size follows the screen, so the slide fills a laptop or projector; İznik tile palette (cobalt, turquoise, coral) on cool white */
+:root{
+  --bg:#F2F5F8; --surface:#FFFFFF; --ink:#15213B; --muted:#5A6680; --line:#D6DDE8;
+  --cobalt:#1F4FA6; --tile:#0B827A; --coral:#BF3E2B;
+  --hl:#F8DCD3; --sun:#B85F12; --sun-bg:#FBE7D2; --moon:#2A4FB5; --moon-bg:#DDE6FA;
+  --ok:#11795A; --ok-bg:#D9F1E7; --bad:#B4332A; --bad-bg:#F8DEDA;
+  --brick:#E9EEF5; --mortar:#C9B99C;
+  --f-display:'Alegreya', 'Iowan Old Style', Georgia, serif;
+  --f-body:'Alegreya Sans', 'Segoe UI', system-ui, sans-serif;
+  --f-ar:'Scheherazade New', 'Amiri', 'Noto Naskh Arabic', 'Traditional Arabic', 'Geeza Pro', serif;
+  --t-hero:3.8rem; --t-h2:2.6rem; --t-lead:1.25rem; --t-small:.9rem;
+  --ar-l:3rem; --ar-m:2rem;
+  --barh:max(56px,3.4rem);
+  --qr-bg:#FFFFFF; --qr-ink:#15213B;
+  color-scheme:light;
+}
+
+/* the whole deck scales from this one value: about 25px on a 1920×1080 screen, 18px on a 1366×768 laptop */
+html{box-sizing:border-box;height:100%;font-size:clamp(15px,min(1.32vw,2.3vh),46px)}
+*,*::before,*::after{box-sizing:inherit}
+body{height:100%;background:var(--bg);color:var(--ink);font:400 1rem/1.5 var(--f-body);overflow:hidden}
+.deck{position:relative;height:100%;overflow:hidden;background:var(--bg)}
+
+/* slides */
+.slide{position:absolute;inset:0 0 var(--barh) 0;display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;
+  padding-block:3vh;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  opacity:0;visibility:hidden;transform:translateX(48px);transition:opacity .45s ease,transform .6s cubic-bezier(.2,.7,.2,1),visibility 0s .6s}
+.slide.past{transform:translateX(-48px)}
+.slide.active{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .6s cubic-bezier(.2,.7,.2,1),visibility 0s}
+.wrap{width:min(68rem,100%);margin:auto;padding-inline:clamp(0px,2vw,2rem);display:flex;flex-direction:column;gap:.9rem;min-width:0}
+
+.eyebrow{font:500 .85rem/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--tile)}
+h1,h2{font-family:var(--f-display);font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:var(--t-hero)}
+h2{font-size:var(--t-h2)}
+h3{font:700 1.25rem/1.2 var(--f-display);margin:0}
+p{margin:0;max-width:66ch}
+.lead{font-size:var(--t-lead);color:var(--muted)}
+.small{font-size:var(--t-small);color:var(--muted)}
+.ar{font-family:var(--f-ar);direction:rtl;unicode-bidi:isolate;font-weight:400;line-height:1.9}
+h2 .ar{font-size:1.15em;font-weight:700;line-height:1.6}
+.tr{font-style:italic;color:var(--muted)}
+b,strong{font-weight:700}
+
+/* fragments */
+.frag{opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .55s cubic-bezier(.2,.7,.2,1)}
+.frag.shown{opacity:1;transform:none}
+
+/* highlight sweep */
+mark{color:inherit;background-color:transparent;background-image:linear-gradient(var(--hl),var(--hl));background-repeat:no-repeat;background-size:0% 100%;background-position:left center;
+  border-radius:6px;padding:0 .12em;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .8s cubic-bezier(.3,.7,.2,1) .35s}
+.ar mark{background-position:right center}
+.slide.active mark{background-size:100% 100%}
+.slide.active .frag:not(.shown) mark{background-size:0% 100%}
+
+/* ayah cards */
+.ayahs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1rem}
+.ayah{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:.8rem;padding:1.2rem 1.4rem;display:flex;flex-direction:column;gap:.6rem;min-width:0}
+.ayah .ar{font-size:var(--ar-m);text-align:right;line-height:2.2}
+.ayah figcaption{display:flex;flex-direction:column;gap:.25rem}
+.ref{font:500 .8rem/1 var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--tile)}
+.meal{font-style:italic;font-size:1.1rem}
+
+.note{border-left:3px solid var(--coral);padding:.2rem 0 .2rem 1rem;max-width:70ch;font-size:1.05rem}
+.note.blue{border-color:var(--cobalt)}
+
+/* cover */
+.cover{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:3rem}
+.cover .copy{display:flex;flex-direction:column;gap:1rem;min-width:0}
+.star{position:relative;width:min(20rem,100%);aspect-ratio:1;max-width:100%;justify-self:center;display:grid;place-items:center}
+.star svg{position:absolute;inset:0;width:100%;height:100%}
+.star .spin{transform-origin:50% 50%;animation:spin 90s linear infinite}
+.star .ar{position:relative;font-size:5.6rem;font-weight:700;color:var(--cobalt);line-height:1.7}
+@keyframes spin{to{transform:rotate(360deg)}}
+.keys{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap}
+kbd{font:500 .8rem/1 var(--f-body);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:.3rem .45rem;background:var(--surface)}
+
+/* wall */
+.wall{display:flex;flex-direction:column;gap:.35rem;padding:.35rem;border-radius:.5rem;width:min(36rem,100%);align-self:center;background:transparent;transition:background-color .6s ease .7s}
+.wall.on{background:var(--mortar)}
+.row{display:flex;gap:.35rem}
+.brick{flex:2;min-width:0;height:3rem;display:grid;place-items:center;background:var(--brick);border:1px solid var(--line);border-radius:4px;
+  font-family:var(--f-ar);font-size:1.45rem;direction:rtl;color:var(--ink);
+  transform:translate(var(--dx),var(--dy)) rotate(var(--r));transition:transform .9s cubic-bezier(.2,.8,.2,1) var(--d)}
+.brick.half{flex:1}
+.wall.on .brick{transform:none}
+.meter{display:flex;flex-direction:column;gap:.6rem;max-width:36rem;width:100%;align-self:center}
+.track{position:relative;height:.75rem;border-radius:.4rem;background:var(--line);margin-top:1.6rem}
+.fill{position:absolute;inset:0 auto 0 0;width:0;border-radius:.4rem;background:var(--tile);transition:width 1.4s cubic-bezier(.3,.7,.2,1) .2s}
+.shown .fill{width:62%}
+.target{position:absolute;left:80%;top:-.35rem;bottom:-.35rem;width:3px;background:var(--coral)}
+.target span{position:absolute;bottom:calc(100% + .3rem);left:50%;transform:translateX(-50%);white-space:nowrap;font:700 .9rem/1 var(--f-body);color:var(--coral);font-variant-numeric:tabular-nums}
+
+/* cards */
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:.8rem;padding:1.1rem 1.3rem;display:flex;flex-direction:column;gap:.45rem;min-width:0}
+.card .ar.big{font-size:var(--ar-l);color:var(--cobalt);line-height:2;font-weight:700}
+.card.focus{border-color:var(--cobalt);box-shadow:0 0 0 3px color-mix(in srgb,var(--cobalt) 18%,transparent)}
+.num{font:700 1.05rem/1 var(--f-display);color:var(--coral);font-variant-numeric:tabular-nums}
+.pills{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.pill{border:1px solid var(--line);border-radius:999px;padding:.35rem .9rem;background:var(--surface);font-weight:500}
+.pill.now{background:var(--cobalt);color:var(--bg);border-color:var(--cobalt)}
+.tag{display:inline-block;align-self:flex-start;font:500 .75rem/1 var(--f-body);letter-spacing:.1em;text-transform:uppercase;padding:.3rem .5rem;border-radius:5px;background:var(--moon-bg);color:var(--moon)}
+
+/* two columns */
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.big-ex{font:500 italic 1.45rem/1.3 var(--f-display)}
+
+/* tanween */
+.tanween{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.tw{background:var(--surface);border:1px solid var(--line);border-radius:.8rem;padding:.8rem 1rem 1.1rem;display:flex;flex-direction:column;align-items:center;gap:.1rem;text-align:center;min-width:0;
+  opacity:0;transform:translateY(18px)}
+.slide.active .tw{animation:rise .6s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i)*180ms + 200ms)}
+@keyframes rise{to{opacity:1;transform:none}}
+.tw .ar.word{font-size:3.4rem;font-weight:700;line-height:2.1}
+/* the mark sits in its own roomy line box so an under-mark (esre) never reaches the word below */
+.tw .mark-glyph{font-family:var(--f-ar);font-size:2.6rem;line-height:1;color:var(--coral);direction:rtl;padding-block:.35em .55em;border-bottom:1px dashed var(--line);width:60%}
+.slide.active .tw .mark-glyph{animation:pulse 1.6s ease-in-out 2;animation-delay:calc(var(--i)*180ms + 900ms)}
+@keyframes pulse{50%{transform:scale(1.2)}}
+.tw .tr{font-size:1.1rem}
+.tw .tr em{font-style:normal;color:var(--coral);font-weight:700}
+
+/* transform demo */
+.xf{display:flex;flex-wrap:wrap;align-items:center;gap:1rem}
+.chip{display:flex;flex-direction:column;align-items:center;gap:.1rem;padding:.5rem 1.4rem .8rem;border:1px solid var(--line);border-radius:.7rem;background:var(--surface);min-width:0;text-align:center}
+.chip .ar{font-size:var(--ar-l);line-height:2.05;font-weight:700}
+.chip .gloss{font-size:.95rem}
+.chip.al .ar{color:var(--coral)}
+.chip.res{border-color:var(--cobalt);border-width:2px}
+.chip.res .ar{color:var(--cobalt)}
+.op{font:700 1.8rem/1 var(--f-display);color:var(--muted)}
+.xf.compact .chip{flex-direction:row;gap:.6rem;padding:.2rem 1rem}
+.xf.compact .chip .ar{font-size:var(--ar-m)}
+.xf .frag{transform:translateX(-14px)}
+.xf .frag.shown{transform:none}
+
+/* sun / moon */
+.sm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.side{border-radius:.9rem;padding:1.1rem 1.4rem;display:flex;flex-direction:column;gap:.55rem;min-width:0;border:1px solid var(--line);background:var(--surface)}
+.side.sun{border-top:6px solid var(--sun)}
+.side.moon{border-top:6px solid var(--moon)}
+.side header{display:flex;align-items:center;gap:.7rem}
+.side svg{width:2.2rem;height:2.2rem;flex:none}
+.sun-c{fill:var(--sun)} .sun-r{stroke:var(--sun)} .moon-c{fill:var(--moon)}
+.side.sun h3{color:var(--sun)} .side.moon h3{color:var(--moon)}
+.exs{display:flex;flex-wrap:wrap;gap:.4rem 1.3rem}
+.ex{display:flex;flex-direction:column;align-items:flex-start}
+.ex .ar{font-size:var(--ar-m);font-weight:700;line-height:1.95}
+.say{display:flex;gap:.8rem;align-items:baseline;flex-wrap:wrap;font-size:1.1rem}
+.say s{color:var(--bad);text-decoration-thickness:2px}
+.say .good{color:var(--ok);font-weight:700}
+.letters{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:.35rem;flex-wrap:wrap}
+.lt{display:flex;flex-direction:column;align-items:center;gap:.1rem;min-width:2.5rem}
+.lt .ar{font-size:1.9rem;line-height:1.95;width:2.5rem;text-align:center;border-radius:.45rem;background:var(--bg)}
+.lt small{font-size:.75rem;color:var(--muted);white-space:nowrap}
+.lt.ghost .ar{opacity:.28;text-decoration:line-through;text-decoration-color:var(--bad)}
+.lt.ghost small{color:var(--bad)}
+.lt.key .ar{background:var(--sun-bg);color:var(--sun)}
+.lt.keep .ar{background:var(--moon-bg);color:var(--moon)}
+
+/* letter grid */
+.lg{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:.35rem;direction:rtl}
+.lg span{font-family:var(--f-ar);font-size:2rem;text-align:center;line-height:2;border-radius:.45rem;background:var(--surface);border:1px solid var(--line);
+  transition:background-color .35s ease,color .35s ease,border-color .35s ease}
+.lgwrap.on .lg .k{background:var(--moon-bg);color:var(--moon);border-color:transparent;transition-delay:calc(var(--n)*90ms)}
+.lg.on .s{background:var(--sun-bg);color:var(--sun);border-color:transparent;transition-delay:calc(var(--n)*40ms)}
+.mnem{font-size:var(--ar-l);font-weight:700;color:var(--moon);line-height:2}
+.legend{display:flex;gap:1.1rem;flex-wrap:wrap;font-size:var(--t-small);color:var(--muted)}
+.legend i{display:inline-block;width:.75rem;height:.75rem;border-radius:3px;margin-right:.35rem;vertical-align:-1px}
+
+/* quiz */
+.quiz{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,12.5rem),1fr));gap:.7rem}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:.7rem;padding:.8rem;display:flex;flex-direction:column;gap:.55rem;min-width:0;transition:border-color .3s}
+.q .ar{font-size:var(--ar-m);font-weight:700;text-align:center;line-height:2}
+.q.right{border-color:var(--ok)} .q.wrong{border-color:var(--bad)}
+.opts{display:flex;flex-wrap:wrap;gap:.35rem;justify-content:center}
+.opt{font:500 .95rem/1 var(--f-body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:.45rem;padding:.5rem .7rem;cursor:pointer;transition:background-color .2s,border-color .2s}
+.opt:hover:not(:disabled){border-color:var(--cobalt)}
+.opt:focus-visible,.nav button:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px}
+.opt:disabled{cursor:default}
+.opt.is-right{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.opt.is-wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.why{font-size:.95rem;color:var(--muted);text-align:center}
+.why .ar{font-size:1.35rem;font-weight:700;line-height:1.9;color:var(--ink)}
+.score{font:700 1.1rem/1 var(--f-display);font-variant-numeric:tabular-nums;color:var(--tile)}
+.dot{display:inline-block;width:.55rem;height:.55rem;border-radius:50%;margin-right:.35rem}
+
+/* izafet labels */
+.iz{display:flex;direction:rtl;gap:1.2rem;flex-wrap:wrap;justify-content:center}
+.iz > div{display:flex;flex-direction:column;align-items:center;gap:.2rem;padding:.4rem 1.2rem .7rem;border-radius:.7rem;border:2px solid var(--cobalt);background:var(--surface);direction:ltr}
+.iz > div.ileyh{border-color:var(--tile)}
+.iz .ar{font-size:var(--ar-l);font-weight:700;line-height:2;color:var(--cobalt)}
+.iz .ileyh .ar{color:var(--tile)}
+.iz .role{font:700 1.05rem/1.2 var(--f-body);color:var(--cobalt);text-align:center}
+.iz .ileyh .role{color:var(--tile)}
+.iz small{font-size:.9rem;color:var(--muted);text-align:center}
+.iz small .ar{font-size:1.15rem;color:inherit;font-weight:700;line-height:1.8}
+.map{display:flex;gap:.6rem;flex-wrap:wrap;align-items:baseline;justify-content:center;font:500 1.35rem/1.3 var(--f-display)}
+.map .t1{color:var(--tile)} .map .t2{color:var(--cobalt)}
+.map small{font:400 .9rem/1 var(--f-body);color:var(--muted)}
+
+/* summary tree */
+.tree{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:1rem}
+.node{background:var(--surface);border:1px solid var(--line);border-radius:.7rem;padding:.8rem 1rem;display:flex;flex-direction:column;gap:.35rem;min-width:0}
+.node.root{align-self:center;border:2px solid var(--cobalt);padding:.5rem 1.6rem;align-items:center}
+.node.root .ar{font-size:var(--ar-m);font-weight:700;color:var(--cobalt);line-height:1.9}
+.node .ar{font-size:1.6rem;font-weight:700;line-height:1.9}
+.leaves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+.leaf{border:1px dashed var(--line);border-radius:.6rem;padding:.6rem .75rem;display:flex;flex-direction:column;gap:.1rem;min-width:0}
+.leaf .ar{font-size:1.5rem}
+
+.hw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;padding:0;margin:0;list-style:none}
+.hw li{background:var(--surface);border:1px solid var(--line);border-radius:.7rem;padding:.8rem 1rem;display:flex;gap:.7rem;align-items:flex-start;min-width:0;font-size:1.05rem}
+.hw .num{padding-top:.2rem}
+
+/* nav bar */
+.nav{position:absolute;left:0;right:0;bottom:0;height:var(--barh);display:flex;align-items:center;gap:.8rem;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));background:var(--bg);border-top:1px solid var(--line)}
+.prog{position:absolute;left:0;top:-1px;height:3px;background:var(--cobalt);width:0;transition:width .5s ease}
+.nav .lbl{font-size:.85rem;color:var(--muted);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav .cnt{font:500 .9rem/1 var(--f-body);font-variant-numeric:tabular-nums;color:var(--muted)}
+.nav button{width:max(40px,2.3rem);height:max(40px,2.3rem);border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.nav button:hover:not(:disabled){border-color:var(--cobalt);color:var(--cobalt)}
+.nav button:disabled{opacity:.35;cursor:default}
+.nav button svg{width:50%;height:50%}
+.nav .next{background:var(--cobalt);border-color:var(--cobalt);color:var(--bg)}
+.nav .next:hover:not(:disabled){color:var(--bg);filter:brightness(1.08)}
+.nav .steps{display:flex;gap:.25rem}
+.nav .steps i{width:.35rem;height:.35rem;border-radius:50%;background:var(--line)}
+.nav .steps i.on{background:var(--coral)}
+
+/* live follow: pill in the bar, QR panel for the presenter */
+.nav .live{width:auto;height:max(36px,2rem);border-radius:999px;padding:0 .85rem 0 .7rem;display:inline-flex;align-items:center;gap:.45rem;font:500 .85rem/1 var(--f-body);white-space:nowrap}
+.nav .live[hidden]{display:none}
+.nav .live i{width:.55rem;height:.55rem;border-radius:50%;background:var(--line);flex:none}
+.nav .live.up i{background:var(--tile)}
+.nav .live.host.on.up i{background:var(--coral);animation:blink 1.6s ease-in-out infinite}
+.nav .live.back{background:var(--tile);border-color:var(--tile);color:var(--bg)}
+.nav .live.back:hover:not(:disabled){color:var(--bg);filter:brightness(1.08)}
+.nav .live.back i{background:var(--bg)}
+@keyframes blink{50%{opacity:.3}}
+.livepanel{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:16px;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(6px)}
+.livepanel[hidden]{display:none}
+.lp-card{background:var(--surface);border:1px solid var(--line);border-radius:1rem;padding:1.6rem 1.8rem;display:flex;flex-direction:column;align-items:center;gap:.8rem;width:min(30rem,100%);max-height:100%;overflow:auto;text-align:center}
+.lp-qr{width:min(17rem,52vh,100%);aspect-ratio:1;background:var(--qr-bg);color:var(--qr-ink);border-radius:.6rem;padding:.5rem;display:grid;place-items:center}
+.lp-qr svg{width:100%;height:100%;display:block}
+.lp-link{font:500 1rem/1.3 var(--f-body);color:var(--cobalt);word-break:break-all;user-select:all}
+.lp-btns{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center}
+.lp-btns button{font:500 .95rem/1 var(--f-body);padding:.7rem 1.1rem;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.lp-btns button:hover{border-color:var(--cobalt);color:var(--cobalt)}
+.lp-btns .primary{background:var(--cobalt);border-color:var(--cobalt);color:var(--bg)}
+.lp-btns .primary:hover{color:var(--bg);filter:brightness(1.08)}
+.kp-in{width:100%;font:500 1rem/1 var(--f-body);padding:.7rem .9rem;border-radius:.5rem;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.kp-in:focus{outline:2px solid var(--cobalt);outline-offset:1px}
+
+/* lesson 2 · gender: masculine follows cobalt, feminine follows turquoise */
+.tag.f{background:color-mix(in srgb,var(--tile) 16%,transparent);color:var(--tile)}
+.card.m .ar.big,.card.m .ex .ar{color:var(--cobalt)}
+.card.f .ar.big,.card.f .ex .ar{color:var(--tile)}
+.card.f.focus{border-color:var(--tile)}
+.pill.done{color:var(--muted)}
+.pill.done::after{content:" ✓";color:var(--ok);font-weight:700}
+.lt.fem .ar{background:color-mix(in srgb,var(--tile) 16%,transparent);color:var(--tile);font-weight:700}
+.lt.fem small{color:var(--tile);font-weight:700}
+.opt .ar{font-size:1.35em;line-height:1.2;font-weight:700}
+#q1 .why .ar{font-size:1.2rem;line-height:1.6}
+.q .dem{display:inline-block;color:var(--cobalt);animation:dem-in .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes dem-in{from{opacity:0;transform:translateY(-.5em)}}
+.q .dem.f{color:var(--tile)}
+.ar.sum{font-size:1.6rem;font-weight:700;line-height:1.9}
+.leaves.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+
+/* the noun a pronoun stands for: dashed underline, so it reads apart from the highlighted pronoun */
+.ant{text-decoration-line:underline;text-decoration-style:dashed;text-decoration-color:var(--tile);text-decoration-thickness:2px;text-underline-offset:.3em}
+.ar .ant{text-underline-offset:.55em}
+/* a highlight that waits for its own step (data-on) */
+.slide.active mark.late:not(.on){background-size:0% 100%}
+
+/* exceptions: three checks fail, yet the word is feminine */
+.chk{display:flex;flex-direction:column;gap:.35rem}
+.crow{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr)) minmax(0,1fr);gap:.5rem;align-items:center;
+  background:var(--surface);border:1px solid var(--line);border-radius:.6rem;padding:.05rem 1rem}
+.crow.head{background:none;border-color:transparent;padding-block:0;font:500 .78rem/1.2 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:center}
+.crow.head > span:first-child{text-align:left}
+.crow.head .ar{font-size:1.3rem;line-height:1;text-transform:none}
+.crow .w{display:flex;align-items:baseline;gap:.8rem;min-width:0}
+.crow .w .ar{font-size:var(--ar-m);font-weight:700;line-height:1.9;color:var(--tile)}
+.crow .no{justify-self:center;width:1.8rem;height:1.8rem;border-radius:50%;display:grid;place-items:center;background:var(--bad-bg);color:var(--bad);
+  font:700 1.2rem/1 var(--f-body);opacity:0;transform:scale(.4);transition:opacity .3s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
+.crow .no:nth-child(3){--j:1} .crow .no:nth-child(4){--j:2}
+.chk.on .no{opacity:1;transform:none;transition-delay:calc(var(--i)*150ms + var(--j,0)*70ms)}
+.crow .res{justify-self:center;opacity:0;transform:scale(.7);transition:opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i)*110ms)}
+.crow .res.on{opacity:1;transform:none}
+.crow .res .tag{font-size:.85rem}
+
+/* what changes with the noun: demonstrative before, adjective after, pronoun instead (Arabic order, right to left) */
+.gx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 1.2rem minmax(0,1fr);gap:.6rem .7rem;direction:rtl;align-items:stretch}
+.gx .gh{direction:ltr;text-align:center;font:500 .78rem/1.2 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);align-self:end}
+.gx .sp{border-inline-start:2px dashed var(--line);justify-self:center;width:0}
+.gw{direction:ltr;display:flex;flex-direction:column;align-items:center;padding:.15rem .6rem .6rem;border-radius:.7rem;border:2px solid var(--line);background:var(--surface);min-width:0;text-align:center}
+.gw .ar{font-size:var(--ar-m);font-weight:700;line-height:2}
+.gw.noun{border-style:dashed}
+.gw.m{border-color:var(--cobalt)} .gw.m .ar{color:var(--cobalt)}
+.gw.f{border-color:var(--tile)} .gw.f .ar{color:var(--tile)}
+
+/* pronoun table */
+.pr{display:flex;flex-direction:column;gap:.4rem}
+.prow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem 1rem;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:.6rem;padding:0 1.1rem;font-size:1.1rem}
+.prow.head{background:none;border-color:transparent;font:500 .78rem/1.2 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.prow.head .ar{font-size:1.3rem;line-height:1;text-transform:none}
+.prow .cell{display:flex;align-items:baseline;gap:.6rem;min-width:0}
+.prow .cell .ar{font-size:var(--ar-m);font-weight:700;line-height:1.95}
+.prow .cell .tr{font-size:.95rem}
+.prow .sfx{color:var(--coral)}
+.prow .res{color:var(--cobalt)}
+.prow .frag,.prow.frag{transform:translateY(10px)}
+.prow.frag.shown{transform:none}
+
+/* lesson 3 · number: singular in ink, dual in amber (sun), masculine plural cobalt, feminine plural turquoise, broken plural coral */
+.ar.aw{font-size:1.3em}
+.tag.one{background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.tag.d{background:var(--sun-bg);color:var(--sun)}
+.tag.k{background:var(--bad-bg);color:var(--coral)}
+.card.one .ar.big{color:var(--ink)}
+.card.d .ar.big,.card.d .ex .ar,.node.d .ar{color:var(--sun)}
+.card.k .ar.big,.card.k .ex .ar{color:var(--coral)}
+.card .ar.sum{color:var(--cobalt)}
+.card.f .ar.sum{color:var(--tile)}
+.card.k.focus{border-color:var(--coral);box-shadow:0 0 0 3px color-mix(in srgb,var(--coral) 18%,transparent)}
+/* how many: one, two, three dots above the example */
+.pips{display:flex;gap:.4rem;height:1rem;align-items:center}
+.pips i{width:.9rem;height:.9rem;border-radius:50%;background:var(--coral)}
+.pips i:nth-child(2){--i:1} .pips i:nth-child(3){--i:2}
+.slide.active .pips i{animation:pip .45s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i,0)*140ms + 350ms)}
+@keyframes pip{from{transform:scale(0)}}
+/* a form that is not used: struck through when its step comes (data-on) */
+.chip.drop.on{border-style:dashed}
+.chip.drop.on .ar{text-decoration:line-through;text-decoration-color:var(--bad);text-decoration-thickness:3px;opacity:.55}
+.chip.drop.on .tr{color:var(--bad)}
+.lt.out.on .ar{opacity:.28;text-decoration:line-through;text-decoration-color:var(--bad)}
+.lt.out.on small{color:var(--bad)}
+.lt.key small,.lt.keep small{font-weight:700}
+.lt.key small{color:var(--sun)} .lt.keep small{color:var(--cobalt)}
+.say .ar{font-size:1.3em;line-height:1.6}
+.say s .ar{text-decoration:line-through;text-decoration-color:var(--bad)}
+/* summary tree: the left column holds two nodes */
+.tree .col{display:flex;flex-direction:column;gap:1rem;min-width:0}
+.leaf.m .ar{color:var(--cobalt)} .leaf.f .ar{color:var(--tile)} .leaf.k .ar{color:var(--coral)}
+.leaf .ar.ex2{font-size:1.25rem;font-weight:700;color:var(--ink)}
+
+@media (max-width:760px){
+  :root{--t-hero:2.4rem;--t-h2:1.75rem;--t-lead:1.05rem;--ar-l:2.2rem;--ar-m:1.55rem}
+  .cover{grid-template-columns:1fr}
+  .star{width:min(13rem,70%);order:-1}
+  .star .ar{font-size:4rem}
+  .trio,.tanween,.duo,.sm,.hw,.tree,.leaves{grid-template-columns:1fr}
+  .lg{grid-template-columns:repeat(7,minmax(0,1fr))}
+  .brick{font-size:1.1rem;height:2.6rem}
+  .nav .lbl{display:none}
+  .nav{justify-content:flex-end;gap:.55rem}
+  .nav .live{margin-right:auto}
+  .nav .steps{display:none}
+  .leaves.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .crow{gap:.3rem;padding:.1rem .55rem;grid-template-columns:minmax(0,1.5fr) repeat(4,minmax(0,1fr))}
+  .crow .w{flex-direction:column;align-items:flex-start;gap:0}
+  .crow .w .tr{font-size:.8rem}
+  .crow.head{font-size:.6rem;letter-spacing:.02em}
+  .crow .no{width:1.5rem;height:1.5rem;font-size:1rem}
+  .crow .res .tag{font-size:.65rem;padding:.25rem .3rem}
+  .gx{gap:.4rem .3rem;grid-template-columns:repeat(3,minmax(0,1fr)) .5rem minmax(0,1fr)}
+  .gx .gh{font-size:.6rem;letter-spacing:.02em}
+  .gw{padding:.1rem .2rem .4rem}
+  .gw .ar{font-size:1.3rem}
+  .gw .tr{font-size:.8rem}
+  .prow{grid-template-columns:repeat(2,minmax(0,1fr));padding:.25rem .7rem;row-gap:0;font-size:1rem}
+  .prow.head{display:none}
+  .tree .col{gap:.6rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .tw{opacity:1;transform:none}
+  .brick{transform:none}
+}
+/* lesson 4 · plural demonstratives and pronouns: masculine cobalt, feminine turquoise, attached suffix coral */
+.gx.two{grid-template-columns:repeat(2,minmax(0,1fr)) 1.2rem minmax(0,1fr)}
+.gw .sub{font-size:.8rem;color:var(--muted)}
+.chip .ar .sfx,.ar .sfx{color:var(--coral)}
+.card .ar.big.k{color:var(--coral)}
+.pair{display:flex;gap:.5rem 1.4rem;flex-wrap:wrap;align-items:baseline;direction:rtl}
+.pair .ar{font-size:var(--ar-m);font-weight:700;line-height:1.95}
+.pair .ar.m{color:var(--cobalt)} .pair .ar.f{color:var(--tile)}
+.ayahs.three{grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr))}
+.ayahs.three .ayah{padding:1rem 1.1rem}
+.prow.sing{background:none;border-style:dashed}
+.prow.sing .cell .ar{font-size:1.45rem}
+.prow.sing .cell,.prow.sing .tr{color:var(--muted)}
+#q1 .opt .ar,#q2 .opt .ar{font-size:1.5em}
+/* demonstrative table: number and gender down, near and far across */
+.dt{display:flex;flex-direction:column;gap:.35rem}
+.drow{display:grid;grid-template-columns:minmax(0,.8fr) repeat(2,minmax(0,1fr));gap:1rem;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:.6rem;padding:0 1.1rem;min-height:3.2rem}
+.drow.head{background:none;border-color:transparent;min-height:0;font:500 .78rem/1.2 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.drow .dl{font-weight:700;line-height:1.2}
+.drow .dl small{display:block;font-weight:400;font-size:.85rem;color:var(--muted)}
+.drow .dc{display:flex;align-items:baseline;gap:.7rem;min-width:0}
+.drow .dc .ar{font-size:var(--ar-m);font-weight:700;line-height:1.85;color:var(--cobalt)}
+.drow .dc .ar.f{color:var(--tile)}
+.drow .dc .tr{font-size:.95rem}
+.drow.rare{background:none;border-style:dashed}
+.drow.rare .dc .ar{font-size:1.55rem;color:var(--sun)}
+.drow .none{font-size:.9rem;font-style:italic;color:var(--muted)}
+.drow.frag{transform:translateY(10px)} .drow.frag.shown{transform:none}
+.star .ar.long{font-size:4.4rem}
+@media (max-width:760px){
+  .gx.two{grid-template-columns:repeat(2,minmax(0,1fr)) .5rem minmax(0,1fr)}
+  .star .ar.long{font-size:3rem}
+  .drow{gap:.2rem .6rem;padding:.15rem .7rem}
+  .drow.head{font-size:.6rem;letter-spacing:.02em}
+  .drow .dc{flex-direction:column;align-items:flex-start;gap:0}
+  .drow .dc .tr{font-size:.8rem}
+}
+/* lesson 5 · i'rab: the doer (fâil) in cobalt, the one acted on (mef'ûl) in turquoise, the verb neutral; wrong reading in the error colour */
+.iz > div.v{border-color:var(--line)}
+.iz .v .ar{color:var(--ink)} .iz .v .role{color:var(--muted)}
+.iz.mid .ar{font-size:var(--ar-m)}
+.iz.mid > div{padding:.1rem 1rem .5rem}
+.sent{display:flex;flex-direction:column;gap:.35rem;align-items:center}
+.sent .say{justify-content:center}
+.lr{border:2px dashed var(--bad);border-radius:.8rem;padding:.7rem 1.4rem;background:var(--bad-bg);display:flex;flex-direction:column;gap:.3rem}
+.lr .ar{font-size:var(--ar-m);text-align:right;line-height:2.1;color:var(--bad)}
+.lr .meal{color:var(--bad)}
+.tag.ok{background:var(--ok-bg);color:var(--ok)}
+.tag.bad{background:var(--bad-bg);color:var(--bad)}
+.lr .tag.bad{background:var(--surface)}
+.card .ar.mid{font-size:var(--ar-m);font-weight:700;line-height:1.95;color:var(--cobalt)}
+.card .ar.mid .sep{color:var(--muted);font-weight:400}
+/* fill-in table: word, then state, gender, number, ending */
+.ft{display:flex;flex-direction:column;gap:.35rem}
+.frow{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(4,minmax(0,1fr));gap:.6rem;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:.6rem;padding:0 1.1rem;min-height:3.3rem}
+.frow.head{background:none;border-color:transparent;min-height:0;font:500 .78rem/1.2 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.frow .w{display:flex;align-items:baseline;gap:.7rem;min-width:0}
+.frow .w .ar{font-size:var(--ar-m);font-weight:700;line-height:1.9;color:var(--cobalt)}
+.frow .w .tr{font-size:.95rem}
+.frow .v{font-weight:500;min-width:0}
+.frow .v .ar{font-size:1.4rem;line-height:1.5;color:var(--coral);font-weight:700}
+.frow .v.frag{transform:translateY(8px)} .frow .v.frag.shown{transform:none}
+.frow.done{background:none;border-style:dashed}
+.frow.done .w .ar{color:var(--muted)}
+#q2 .q > .ar{font-size:1.7rem}
+#q1 .why .ar,#q2 .why .ar{font-size:1.2rem;line-height:1.6}
+/* harakat in their own colour: ötre cobalt, üstün turquoise, esre coral, cezm amber; the long letters follow the same families (و ا ي).
+   Chrome paints a mark in its base letter's colour, so a coloured mark is drawn as two layers: the whole word in the mark's colour
+   underneath, the same word without that mark on top (marks take no width, so the layers line up exactly). */
+/* bright, saturated hues so a mark stands apart from the dark ink and from each other */
+:root{--h-u:#0A7CFF;--h-f:#00A63E;--h-k:#E8182C;--h-s:#F28C00}
+.hv{position:relative;display:inline-block}
+.hv>.hl{position:absolute;inset:0;white-space:nowrap}
+.hv>.ht{position:relative;color:var(--ink);-webkit-text-stroke:.01em currentColor}
+.hl.u,.lv.u,.hg.u,.hkey .u{color:var(--h-u)} .hl.f,.lv.f,.hg.f,.hkey .f{color:var(--h-f)}
+.hl.k,.lv.k,.hg.k,.hkey .k{color:var(--h-k)} .hl.s,.lv.s,.hg.s,.hkey .s{color:var(--h-s)}
+.hkey{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;align-items:center;font-weight:500}
+.hkey > span{display:inline-flex;align-items:center;gap:.4rem}
+.hkey i{width:.9rem;height:.9rem;border-radius:50%;background:currentColor}
+.hkey .ar{font-size:1.3rem;line-height:1.4}
+.hkey .small{font-weight:400}
+.ar.hn{font-weight:700;line-height:1.5;margin-inline:.2em}
+.ar.hn.u{color:var(--h-u)} .ar.hn.f{color:var(--h-f)} .ar.hn.k{color:var(--h-k)} .ar.hn.s{color:var(--h-s)}
+.iz small .ar.hn,.chip .tr .ar.hn{font-size:1.15rem}
+.hkey .ar.hn{font-size:1.25rem}
+.hnames{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.1rem .8rem}
+.hrow{display:flex;align-items:baseline;gap:.45rem;min-width:0}
+.hrow .ar.g{font-size:1.6rem;line-height:1.6;width:1.4rem;text-align:center}
+.hrow.u .g{color:var(--h-u)} .hrow.f .g{color:var(--h-f)} .hrow.k .g{color:var(--h-k)} .hrow.s .g{color:var(--h-s)}
+.hrow .ar.hn{font-size:1.35rem}
+.hrow .tr{font-size:.85rem;white-space:nowrap}
+.lr .ar{color:var(--ink)}
+.frow.done .w .ar .ht,.frow.done .w .ar .hink{color:var(--muted)}
+.hink{color:var(--ink)}
+@media (max-width:760px){
+  .frow{gap:.3rem;padding:.15rem .6rem;font-size:.85rem}
+  .frow.head{font-size:.58rem;letter-spacing:.02em}
+  .frow .w{flex-direction:column;align-items:flex-start;gap:0}
+  .frow .w .ar{font-size:1.3rem}
+  .frow .w .tr{font-size:.75rem}
+  .frow .v .ar{font-size:1.1rem}
+  .lr{padding:.6rem .9rem}
+  #q2 .q > .ar{font-size:1.3rem;white-space:nowrap}
+  .dt.an .drow{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);row-gap:0;padding:.3rem .8rem}
+  .dt.an .drow > :nth-child(3){grid-column:1/-1;font-size:.9rem;color:var(--muted)}
+  .dt.an .drow.head{display:none}
+  .dt.an .drow .dc{display:block}
+  .dt.an .drow .dc .ar{font-size:1.3rem;line-height:1.7;white-space:nowrap}
+}
+/* lesson 6 · review: a slide whose table rows sit a little closer (row height only, text size unchanged) */
+.slide.tight .frow{min-height:2.75rem}
+.slide.tight .drow{min-height:2.6rem}
+.slide.tight .drow .dc .ar{font-size:1.5rem;line-height:1.9}
+.slide.tight .ayah{padding-block:.8rem}
+.leaf .num{font-size:.95rem}
+.hw .ar{white-space:nowrap}
+@media (max-width:760px){
+  .card .xf.compact{gap:.4rem}
+  .card .xf.compact .chip{padding:.15rem .55rem}
+  .card .xf.compact .chip .tr{font-size:.8rem}
+  .dt.an .drow .dl .ar{white-space:nowrap;font-size:1.3rem!important}
+}
+</style>
+
+<div class="deck" id="deck">
+
+
+<!-- 1 · Kapak -->
+<section class="slide active" data-label="Kapak">
+  <div class="wrap">
+    <div class="cover">
+      <div class="copy">
+        <span class="eyebrow">Kur'an dilbilgisi · Ders 6</span>
+        <h1>İsmi toparlıyoruz</h1>
+        <p class="lead">Fiile geçmeden önce ismin dört özelliğini tekrar ediyoruz. Yanına üç yeni bilgi ekliyoruz: belirli isimlerin bütün türleri, sıfatın dört yönlü uyumu ve sıfatı haberden ayırmak.</p>
+        <div class="keys small"><kbd>→</kbd><kbd>Boşluk</kbd> ilerle <kbd>←</kbd> geri <kbd>F</kbd> tam ekran</div>
+      </div>
+      <div class="star" aria-hidden="true">
+        <svg viewBox="-50 -50 100 100">
+          <g class="spin">
+            <rect x="-34" y="-34" width="68" height="68" rx="2" fill="none" stroke="var(--line)" stroke-width="1.4"/>
+            <rect x="-34" y="-34" width="68" height="68" rx="2" fill="none" stroke="var(--line)" stroke-width="1.4" transform="rotate(45)"/>
+            <rect x="-24" y="-24" width="48" height="48" fill="none" stroke="var(--tile)" stroke-width=".8" opacity=".6"/>
+            <rect x="-24" y="-24" width="48" height="48" fill="none" stroke="var(--tile)" stroke-width=".8" opacity=".6" transform="rotate(45)"/>
+          </g>
+          <circle r="27" fill="var(--surface)" stroke="var(--coral)" stroke-width=".8"/>
+        </svg>
+        <span class="ar">صِفَةٌ</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · Giriş -->
+<section class="slide" data-label="Giriş">
+  <div class="wrap">
+    <span class="eyebrow">Giriş · Ders 1–5</span>
+    <h2>Temeli sağlamlaştırıyoruz</h2>
+    <p class="lead">Beş derste ismi tanıdık. Gelecek dersten itibaren fiillere geçiyoruz. Bina yükselmeden önce temelin her taşına bir kez daha bakalım.</p>
+    <div class="duo">
+      <div class="card"><span class="tag one">Tekrar</span><h3>Ders 1–5</h3>
+        <p>Kelime türleri · belirlilik · cinsiyet · sayı ve çoğul türleri · i'râb</p>
+        <p class="small">Her konuda kısa bir hatırlatma ve bir Kur'an örneği.</p>
+      </div>
+      <div class="card focus frag" data-step="1"><span class="tag ok">Yeni</span><h3>Üç yeni bilgi</h3>
+        <p>1 · Belirli isimlerin bütün türleri<br>2 · Sıfatın dört yönden uyumu<br>3 · Sıfat mı, haber mi?</p>
+        <p class="small">Bir de fiilin de i'râbı olduğunu göreceğiz.</p>
+      </div>
+    </div>
+    <p class="note frag" data-step="2">Bugünkü ayetlerin her isminde aynı dört soruyu soracağız. Bu alışkanlık fiillerde de işimize yarayacak.</p>
+  </div>
+</section>
+
+<!-- 3 · Kelime türleri -->
+<section class="slide" data-label="Kelime türleri">
+  <div class="wrap">
+    <span class="eyebrow">Tekrar · Ders 1</span>
+    <h2>Her kelime üç türden biridir</h2>
+    <div class="trio">
+      <div class="card focus"><span class="tag">İsim · çoğulu <span class="ar" style="font-size:1.2rem">أَسْمَاء</span></span><span class="ar big">اِسْمٌ</span>
+        <p class="small">ad, sıfat, zamir, işaret ismi, mastar…</p>
+        <p class="ar sum">كِتَابٌ · كَبِيرٌ · هُوَ · هَٰذَا</p>
+      </div>
+      <div class="card"><span class="tag one">Fiil · çoğulu <span class="ar" style="font-size:1.2rem">أَفْعَال</span></span><span class="ar big" style="color:var(--ink)">فِعْلٌ</span>
+        <p class="small">iş, oluş, hareket · Ders 7'den itibaren</p>
+        <p class="ar sum" style="color:var(--ink)">خَلَقَ · يَكْتُبُ</p>
+      </div>
+      <div class="card"><span class="tag one">Harf · çoğulu <span class="ar" style="font-size:1.2rem">حُرُوف</span></span><span class="ar big" style="color:var(--ink)">حَرْفٌ</span>
+        <p class="small">edat; tek başına tam anlam taşımaz</p>
+        <p class="ar sum" style="color:var(--ink)">فِي · مِنْ · إِلَىٰ · عَلَىٰ</p>
+      </div>
+    </div>
+    <p class="note frag" data-step="1">Türkçede sıfat ayrı bir kelime türüdür. Arapçada sıfat <b>isimdir</b>; zamir ve işaret ismi de öyle. Türkçe ya da İngilizce kategorilerle düşünmeyin, Arapça terimlerle düşünün.</p>
+    <p class="note blue frag" data-step="2">Dikkat: Türkçede “edat” dediğimiz her kelime Arapçada harf değildir. <span class="ar aw">فِي</span> (içinde) harftir; <span class="ar aw">فَوْقَ</span> (üstünde), <span class="ar aw">عِنْدَ</span> (yanında), <span class="ar aw">قَبْلَ</span> (önce) ise isimdir (zarf).</p>
+  </div>
+</section>
+
+<!-- 4 · Dört özellik -->
+<section class="slide" data-label="Dört özellik">
+  <div class="wrap">
+    <span class="eyebrow">Tekrar · Ders 1–5</span>
+    <h2>Her isme dört soru</h2>
+    <p class="lead">Kur'an'da bir isim gördüğünüzde aklınıza hemen bu dört soru gelmeli.</p>
+    <div class="leaves four">
+      <div class="leaf"><span class="num">1</span><b>Belirli mi, belirsiz mi?</b><span class="ar">مَعْرِفَة · نَكِرَة</span><span class="small">marife (belirli) · nekre (belirsiz) · Ders 1</span></div>
+      <div class="leaf frag" data-step="1"><span class="num">2</span><b>Eril mi, dişil mi?</b><span class="ar">مُذَكَّر · مُؤَنَّث</span><span class="small">müzekker (eril) · müennes (dişil) · Ders 2</span></div>
+      <div class="leaf frag" data-step="2"><span class="num">3</span><b>Kaç tane?</b><span class="ar">مُفْرَد · مُثَنًّى · جَمْع</span><span class="small">müfred · tesniye · cem · Ders 3–4</span></div>
+      <div class="leaf frag" data-step="3"><span class="num">4</span><b>Sonu nasıl?</b><span class="ar">إِعْرَاب</span><span class="small">i'râb (hâl işareti) · Ders 5</span></div>
+    </div>
+    <p class="note frag" data-step="4">Bu dört özellik bugünün asıl konusunun, sıfatın da anahtarı: sıfat ismine dördünde de uyar.</p>
+  </div>
+</section>
+
+<!-- 5 · Belirlilik tekrar -->
+<section class="slide" data-label="Belirlilik · Tekrar">
+  <div class="wrap">
+    <span class="eyebrow">Özellik 1 · Belirlilik · Tekrar</span>
+    <h2>Tenvin belirsiz, <span class="ar">ال</span> belirli</h2>
+    <div class="duo">
+      <div class="card"><span class="tag one">Nekre (belirsiz) · tenvin</span>
+        <p class="ar sum" style="color:var(--ink)"><span class="hv">مُسْلِم<i class="u">ٌ</i></span> · <span class="hv">مُسْلِم<i class="f">ً</i>ا</span> · <span class="hv">مُسْلِم<i class="k">ٍ</i></span></p>
+        <p class="small">bir Müslüman · herhangi biri</p>
+      </div>
+      <div class="card focus frag" data-step="1"><span class="tag">Marife (belirli) · <span class="ar" style="font-size:1.2rem">ال</span></span>
+        <p class="ar sum"><span class="hv">الْمُسْلِم<i class="u">ُ</i></span> · <span class="hv">الْمُسْلِم<i class="f">َ</i></span> · <span class="hv">الْمُسْلِم<i class="k">ِ</i></span></p>
+        <p class="small">Müslüman · bilinen, belli kişi</p>
+      </div>
+    </div>
+    <p class="frag" data-step="2">Her kartta üç farklı son var; bu i'râbdır (özellik 4). Belirliliği değiştirmez: üç tenvinli kelime de belirsiz, üç <span class="ar aw">ال</span>'li kelime de belirli.</p>
+    <p class="note frag" data-step="3">Bir isim aynı anda hem <span class="ar aw">ال</span> hem tenvin almaz. <span class="ar aw">ال</span> şemsî ya da kamerî okunur: <span class="ar aw">الشَّمْس</span> eş-şems, <span class="ar aw">الْقَمَر</span> el-kamer.</p>
+    <p class="note blue frag" data-step="4">Dikkat: Özel isim tenvin alsa da belirlidir: <span class="ar aw">مُحَمَّدٌ</span> (Muhammed) belli bir kişidir.</p>
+  </div>
+</section>
+
+<!-- 6 · Marife türleri -->
+<section class="slide" data-label="Belirlilik · Bütün türler">
+  <div class="wrap">
+    <span class="eyebrow">Özellik 1 · Belirlilik · Yeni</span>
+    <h2>Belirli isim: üç yol değil, altı tür</h2>
+    <p class="lead">Ders 1'de bir ismi belirli yapan üç yol öğrendik. Aslında doğuştan belirli üç tür isim daha var.</p>
+    <div class="trio">
+      <div class="card"><span class="tag one">Ders 1</span><h3>Özel isim (alem)</h3><span class="ar mid">يُوسُف · مُحَمَّد</span></div>
+      <div class="card"><span class="tag one">Ders 1</span><h3><span class="ar" style="font-size:1.4rem;line-height:1">ال</span> takısı</h3><span class="ar mid">الرَّسُول · الْقَمَر</span></div>
+      <div class="card"><span class="tag one">Ders 1</span><h3>İzafet (tamlama)</h3><span class="ar mid">رَسُولُ اللَّهِ</span></div>
+      <div class="card focus frag" data-step="1"><span class="tag ok">Yeni · Ders 2, 4</span><h3>Zamir</h3><span class="ar mid">هُوَ · أَنَا · هُمْ</span><p class="small">kimden söz edildiği bellidir</p></div>
+      <div class="card focus frag" data-step="2"><span class="tag ok">Yeni · Ders 2, 4</span><h3>İşaret ismi</h3><span class="ar mid">هَٰذَا · تِلْكَ · أُولَٰئِكَ</span><p class="small">gösterilen şey bellidir</p></div>
+      <div class="card focus frag" data-step="3"><span class="tag ok">Yeni</span><h3>İsm-i mevsûl (ilgi zamiri)</h3><span class="ar mid">الَّذِي · الَّذِينَ</span><p class="small">“o ki…” · Türkçede <i>-en, -an</i>: iman <b>eden</b></p></div>
+    </div>
+    <p class="note blue frag" data-step="4">Dikkat: Zamir ve işaret ismini Ders 2 ve 4'te öğrendik. Yeni olan, bunların da belirli (marife) sayıldığı.</p>
+  </div>
+</section>
+
+<!-- 7 · Marife · Kur'an'da -->
+<section class="slide" data-label="Belirlilik · Kur'an'da">
+  <div class="wrap">
+    <span class="eyebrow">Belirlilik · Kur'an'da</span>
+    <h2>Bir ayette dört tür belirli isim</h2>
+    <figure class="ayah">
+      <p class="ar" lang="ar">قَدْ أَفْلَحَ <mark>الْمُؤْمِنُونَ</mark> ۝ <mark class="late" data-on="2">الَّذِينَ</mark> <mark class="late" data-on="3">هُمْ</mark> فِي <mark class="late" data-on="4">صَلَاتِهِمْ</mark> خَاشِعُونَ</p>
+      <figcaption><span class="ref">Mü'minûn, 1–2</span><span class="meal">“<mark>Müminler</mark> gerçekten kurtuluşa ermiştir. <mark class="late" data-on="2">Onlar ki</mark> <mark class="late" data-on="3">onlar</mark> <mark class="late" data-on="4">namazlarında</mark> huşû içindedirler.”</span></figcaption>
+    </figure>
+    <div class="xf compact">
+      <div class="chip frag" data-step="1"><span class="ar">الْمُؤْمِنُونَ</span><span class="tr"><span class="ar" style="font-size:1.1rem">ال</span> takısı</span></div>
+      <div class="chip frag" data-step="2"><span class="ar">الَّذِينَ</span><span class="tr">ism-i mevsûl · “onlar ki”</span></div>
+      <div class="chip frag" data-step="3"><span class="ar">هُمْ</span><span class="tr">zamir · “onlar”</span></div>
+      <div class="chip frag" data-step="4"><span class="ar">صَلَاتِهِمْ</span><span class="tr">izafet · “onların namazı”</span></div>
+    </div>
+    <p class="note frag" data-step="5">Belirsiz tek isim <span class="ar aw">خَاشِعُونَ</span> (huşû duyanlar). Belirlilik işaretlerinden hiçbiri onda yok.</p>
+  </div>
+</section>
+
+<!-- 8 · Cinsiyet -->
+<section class="slide" data-label="Cinsiyet · Tekrar">
+  <div class="wrap">
+    <span class="eyebrow">Özellik 2 · Cinsiyet · Tekrar</span>
+    <h2>Her ismin bir cinsiyeti var</h2>
+    <p class="small">Ders 2'den: dişil isim üç yoldan tanınır: anlamı dişi, sonu <span class="ar aw">ة</span>, ya da çift organ. Bir de istisnalar vardı: <span class="ar aw">سَمَاء</span>، <span class="ar aw">أَرْض</span>.</p>
+    <div class="duo">
+      <div class="card f"><span class="tag f">Sonuna ة gelince dişil</span>
+        <div class="xf compact">
+          <div class="chip"><span class="ar" style="color:var(--cobalt)">مُسْلِم</span></div><span class="op">→</span><div class="chip"><span class="ar" style="color:var(--tile)">مُسْلِمَة</span><span class="tr">Müslüman kadın</span></div>
+        </div>
+        <div class="xf compact frag" data-step="1">
+          <div class="chip"><span class="ar" style="color:var(--cobalt)">مُؤْمِن</span></div><span class="op">→</span><div class="chip"><span class="ar" style="color:var(--tile)">مُؤْمِنَة</span><span class="tr">mümin kadın</span></div>
+        </div>
+        <div class="xf compact frag" data-step="2">
+          <div class="chip"><span class="ar" style="color:var(--cobalt)">زَوْج</span></div><span class="op">→</span><div class="chip"><span class="ar" style="color:var(--tile)">زَوْجَة</span><span class="tr">eş (kadın)</span></div>
+        </div>
+      </div>
+      <div class="card frag" data-step="3"><span class="tag one">Her ismin çifti yok</span>
+        <p><span class="ar aw" style="color:var(--cobalt)">قَمَر</span> (ay) eril, <span class="ar aw" style="color:var(--tile)">شَمْس</span> (güneş) dişil: başka kelimeler, <span class="ar aw">قَمَرَة</span> diye bir şey yok.</p>
+        <p><span class="ar aw" style="color:var(--tile)">سَاعَة</span> (saat, kıyamet) dişil; ة atılarak eril yapılamaz.</p>
+        <p><span class="ar aw" style="color:var(--cobalt)">وَلَد</span> (oğlan) ↔ <span class="ar aw" style="color:var(--tile)">بِنْت</span> (kız): <span class="ar aw">بِنْت</span>'te ة yok, ama anlamca dişil.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 · Dikkat · zevc -->
+<section class="slide" data-label="Cinsiyet · Dikkat">
+  <div class="wrap">
+    <span class="eyebrow">Cinsiyet · Kur'an'da · Dikkat</span>
+    <h2>Kur'an kadın eşe de <span class="ar">زَوْج</span> der</h2>
+    <figure class="ayah">
+      <p class="ar" lang="ar">وَقُلْنَا يَا آدَمُ اسْكُنْ أَنتَ <mark>وَزَوْجُكَ</mark> الْجَنَّةَ</p>
+      <figcaption><span class="ref">Bakara, 35</span><span class="meal">“Dedik ki: Ey Âdem! Sen ve <mark>eşin</mark> cennete yerleşin.”</span></figcaption>
+    </figure>
+    <p class="frag" data-step="1">Âdem'in eşi Havva, ama ayette <span class="ar aw">زَوْجُكَ</span> (zevcuke, eşin) geçiyor, <span class="ar aw">زَوْجَتُكَ</span> değil.</p>
+    <p class="note blue frag" data-step="2">Dikkat: <span class="ar aw">زَوْجَة</span> Arapçada doğru bir kelimedir, ama Kur'an'da hiç geçmez. Kur'an'da <span class="ar aw">زَوْج</span> hem erkek hem kadın eş için kullanılır; kimin kastedildiğini bağlam gösterir.</p>
+  </div>
+</section>
+
+<!-- 10 · Sayı -->
+<section class="slide" data-label="Sayı · Tekrar">
+  <div class="wrap">
+    <span class="eyebrow">Özellik 3 · Sayı · Tekrar</span>
+    <h2>Bir, iki, üç ve daha fazlası</h2>
+    <div class="trio">
+      <div class="card one"><div class="pips"><i></i></div><span class="tag one">Müfred (tekil)</span><span class="ar big">كِتَابٌ</span><p class="small">bir kitap</p></div>
+      <div class="card d"><div class="pips"><i></i><i></i></div><span class="tag d">Tesniye (ikil)</span><span class="ar big">كِتَابَانِ</span><p class="small">iki kitap · ya da <span class="ar aw">كِتَابَيْنِ</span></p></div>
+      <div class="card k"><div class="pips"><i></i><i></i><i></i></div><span class="tag k">Cem (çoğul)</span><span class="ar big">كُتُبٌ</span><p class="small">kitaplar · üç ve daha fazlası</p></div>
+    </div>
+    <p class="frag" data-step="1">İki ekin anlamı aynı: <span class="ar aw">كِتَابَانِ</span> da <span class="ar aw">كِتَابَيْنِ</span> de “iki kitap”. Fark i'râbdadır, yani kelimenin cümledeki görevindedir.</p>
+    <p class="note frag" data-step="2">İkil Türkçede ve İngilizcede yok; Arapçaya özgü. Kur'an okurken “-âni / -ayni” sesine kulak verin. Sonu <span class="ar aw">ة</span> olan isimde ة önce ت olur: <span class="ar aw">امْرَأَتَانِ</span> (iki kadın).</p>
+  </div>
+</section>
+
+<!-- 11 · Çoğul türleri -->
+<section class="slide" data-label="Çoğul · Üç tür">
+  <div class="wrap">
+    <span class="eyebrow">Sayı · Cem (çoğul) · Tekrar</span>
+    <h2>Sağlam çoğul, kırık çoğul</h2>
+    <p class="lead"><b>Sâlim</b> “sağlam” demek: tekil, çoğulun içinde bozulmadan durur. <b>Teksîr</b> “kırma” demek: tekil kırılır, harfler ve harekeler değişir.</p>
+    <div class="trio">
+      <div class="card"><span class="tag">1 · Cem-i müzekker sâlim</span><span class="ar sum">مُسْلِم ← مُسْلِمُونَ</span><span class="ar sum">فَاسِق ← فَاسِقِينَ</span><p class="small">ek: <span class="ar aw">ـُونَ</span> / <span class="ar aw">ـِينَ</span> · insanlar için, eril</p></div>
+      <div class="card f frag" data-step="1"><span class="tag f">2 · Cem-i müennes sâlim</span><span class="ar sum">مُسْلِمَة ← مُسْلِمَات</span><span class="ar sum">آيَة ← آيَات</span><p class="small">ة atılır, <span class="ar aw">ـَات</span> gelir · insan olmayanlarda da: <span class="ar aw">آيَات</span> (ayetler)</p></div>
+      <div class="card k frag" data-step="2"><span class="tag k">3 · Cem-i teksîr (kırık)</span><span class="ar sum" style="color:var(--coral)">بَيْت ← بُيُوت</span><span class="ar sum" style="color:var(--coral)">عَاصِمَة ← عَوَاصِم</span><p class="small">kalıbı tahmin edilmez · tekiliyle birlikte ezberlenir</p></div>
+    </div>
+    <p class="note blue frag" data-step="3">Dikkat: Sonu ة olan her isim <span class="ar aw">ـَات</span> almaz. <span class="ar aw">سُورَة</span> (sure) kırık çoğul yapar: <span class="ar aw">سُوَر</span> (sureler), <span class="ar aw">سُورَات</span> değil.</p>
+  </div>
+</section>
+
+<!-- 12 · Çoğul · Kur'an'da -->
+<section class="slide" data-label="Çoğul · Kur'an'da">
+  <div class="wrap">
+    <span class="eyebrow">Cem (çoğul) · Kur'an'da</span>
+    <h2>Üç sure, üç tür çoğul</h2>
+    <div class="ayahs three">
+      <figure class="ayah">
+        <p class="ar" lang="ar">قُلْ يَا أَيُّهَا <mark>الْكَافِرُونَ</mark></p>
+        <figcaption><span class="ref">Kâfirûn, 1</span><span class="meal">“De ki: Ey <mark>kâfirler</mark>!”</span></figcaption>
+      </figure>
+      <figure class="ayah frag" data-step="1">
+        <p class="ar" lang="ar">أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ <mark>بِأَصْحَابِ</mark> الْفِيلِ</p>
+        <figcaption><span class="ref">Fîl, 1</span><span class="meal">“Rabbinin fil <mark>sahiplerine</mark> ne yaptığını görmedin mi?”</span></figcaption>
+      </figure>
+      <figure class="ayah frag" data-step="2">
+        <p class="ar" lang="ar">حَتَّىٰ زُرْتُمُ <mark>الْمَقَابِرَ</mark></p>
+        <figcaption><span class="ref">Tekâsür, 2</span><span class="meal">“Ta ki <mark>kabirleri</mark> ziyaret edinceye (ölünceye) kadar.”</span></figcaption>
+      </figure>
+    </div>
+    <div class="xf compact">
+      <div class="chip"><span class="ar" style="color:var(--cobalt)">كَافِر ← الْكَافِرُونَ</span><span class="tr">eril düzenli · <span class="ar" style="font-size:1.1rem">ـُونَ</span></span></div>
+      <div class="chip frag" data-step="1"><span class="ar" style="color:var(--coral)">صَاحِب ← أَصْحَاب</span><span class="tr">kırık</span></div>
+      <div class="chip frag" data-step="2"><span class="ar" style="color:var(--coral)">مَقْبَرَة ← مَقَابِر</span><span class="tr">kırık</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 · Ahzâb 73 -->
+<section class="slide" data-label="Çoğul · Erkekler ve kadınlar">
+  <div class="wrap">
+    <span class="eyebrow">Cem (çoğul) · Kur'an'da</span>
+    <h2>Erkekler ve kadınlar yan yana</h2>
+    <figure class="ayah">
+      <p class="ar" lang="ar">لِّيُعَذِّبَ اللَّهُ <mark>الْمُنَافِقِينَ</mark> <mark class="late" data-on="1">وَالْمُنَافِقَاتِ</mark> <mark>وَالْمُشْرِكِينَ</mark> <mark class="late" data-on="1">وَالْمُشْرِكَاتِ</mark> وَيَتُوبَ اللَّهُ عَلَى <mark>الْمُؤْمِنِينَ</mark> <mark class="late" data-on="1">وَالْمُؤْمِنَاتِ</mark></p>
+      <figcaption><span class="ref">Ahzâb, 73</span><span class="meal">“Allah, <mark>münafık erkeklere</mark> ve <mark class="late" data-on="1">münafık kadınlara</mark>, <mark>müşrik erkeklere</mark> ve <mark class="late" data-on="1">müşrik kadınlara</mark> azap edecek; <mark>mümin erkeklerin</mark> ve <mark class="late" data-on="1">mümin kadınların</mark> tövbesini kabul edecektir.”</span></figcaption>
+    </figure>
+    <div class="duo">
+      <div class="card"><span class="tag">Eril düzenli · ـِينَ</span><p class="ar sum">الْمُنَافِقِينَ · الْمُشْرِكِينَ · الْمُؤْمِنِينَ</p><p class="small">tekil: <span class="ar aw">مُنَافِق</span>، <span class="ar aw">مُشْرِك</span>، <span class="ar aw">مُؤْمِن</span></p></div>
+      <div class="card f frag" data-step="1"><span class="tag f">Dişil düzenli · ـَات</span><p class="ar sum">الْمُنَافِقَاتِ · الْمُشْرِكَاتِ · الْمُؤْمِنَاتِ</p><p class="small">tekil: <span class="ar aw">مُنَافِقَة</span>، <span class="ar aw">مُشْرِكَة</span>، <span class="ar aw">مُؤْمِنَة</span></p></div>
+    </div>
+    <p class="note frag" data-step="2">Altı kelimenin altısı da sağlam (sâlim) çoğul: tekil kelime çoğulun içinde aynen duruyor.</p>
+  </div>
+</section>
+
+<!-- 14 · Alıştırma 1 -->
+<section class="slide" data-label="Alıştırma · Hangi çoğul?">
+  <div class="wrap">
+    <span class="eyebrow">Alıştırma · Bugünkü ayetlerden</span>
+    <h2>Hangi çoğul?</h2>
+    <p class="lead">Eril düzenli mi, dişil düzenli mi, kırık mı? Sonuna ve tekiline bakın. <span class="score" data-score="q1"></span></p>
+    <div class="quiz" id="q1"></div>
+  </div>
+</section>
+
+<!-- 15 · İ'râb · isim ve fiil -->
+<section class="slide" data-label="İ'râb · İsim ve fiil">
+  <div class="wrap">
+    <span class="eyebrow">Özellik 4 · İ'râb · Tekrar ve yeni</span>
+    <h2>Anlam aynı, son farklı</h2>
+    <p class="lead">Ders 5'ten: i'râb, kelimenin sonundaki hâl işaretidir ve kelimenin cümledeki görevini gösterir.</p>
+    <div class="duo">
+      <div class="card"><span class="tag">İsim · Ders 5</span>
+        <p class="ar sum" style="color:var(--ink)"><span class="hv">مُسْلِم<i class="u">ٌ</i></span> · <span class="hv">مُسْلِم<i class="f">ً</i>ا</span> · <span class="hv">مُسْلِم<i class="k">ٍ</i></span></p>
+        <p class="ar sum" style="color:var(--ink)"><span class="hink">مُسْلِمُ<span class="lv u">و</span>نَ</span> · <span class="hink">مُسْلِمِ<span class="lv k">ي</span>نَ</span></p>
+        <p class="small">hepsi “Müslüman”, “Müslümanlar”</p>
+      </div>
+      <div class="card focus frag" data-step="1"><span class="tag ok">Yeni · Fiil</span>
+        <p class="ar sum" style="color:var(--ink)"><span class="hv">يَكْتُب<i class="u">ُ</i></span> · <span class="hv">يَكْتُب<i class="f">َ</i></span> · <span class="hv">يَكْتُب<i class="s">ْ</i></span></p>
+        <p class="small">üçü de “yazar, yazıyor” · yaktubu, yaktuba, yaktub</p>
+        <p class="small">Fiilin sonu da cümleye göre değişir.</p>
+      </div>
+    </div>
+    <div class="hkey frag" data-step="1"><span><i class="u"></i><span class="ar hn u">ضَمَّة</span> damme (ötre)</span><span><i class="f"></i><span class="ar hn f">فَتْحَة</span> fetha (üstün)</span><span><i class="k"></i><span class="ar hn k">كَسْرَة</span> kesra (esre)</span><span><i class="s"></i><span class="ar hn s">سُكُون</span> sükûn (cezm)</span></div>
+    <p class="note frag" data-step="2">Her cümlede bunlardan yalnızca biri doğrudur. Hangisinin ne zaman geldiğini fiillerle birlikte adım adım öğreneceğiz.</p>
+  </div>
+</section>
+
+<!-- 16 · Analiz · Alak 2 -->
+<section class="slide" data-label="Dört özellik · Alak 2">
+  <div class="wrap">
+    <span class="eyebrow">İsim analizi · Kur'an'da</span>
+    <h2>İki isim, dört soru</h2>
+    <figure class="ayah">
+      <p class="ar" lang="ar">خَلَقَ <mark>الْإِنسَانَ</mark> مِنْ <mark>عَلَقٍ</mark></p>
+      <figcaption><span class="ref">Alak, 2</span><span class="meal">“O, <mark>insanı</mark> <mark>alaktan</mark> (embriyodan) yarattı.”</span></figcaption>
+    </figure>
+    <div class="ft">
+      <div class="frow head"><span>İsim</span><span>Belirlilik</span><span>Cinsiyet</span><span>Sayı</span><span>İ'râb</span></div>
+      <div class="frow"><span class="w"><span class="ar"><span class="hv">الْإِنسَان<i class="f">َ</i></span></span><span class="tr">insan</span></span><span class="v frag" data-step="1">belirli · <span class="ar">ال</span></span><span class="v frag" data-step="1">eril</span><span class="v frag" data-step="1">müfred</span><span class="v frag" data-step="1">fetha <span class="ar"><span class="hg f">ـَ</span></span></span></div>
+      <div class="frow"><span class="w"><span class="ar"><span class="hv">عَلَق<i class="k">ٍ</i></span></span><span class="tr">alak</span></span><span class="v frag" data-step="2">belirsiz · tenvin</span><span class="v frag" data-step="2">eril</span><span class="v frag" data-step="2">müfred</span><span class="v frag" data-step="2">kesra tenvini <span class="ar"><span class="hg k">ـٍ</span></span></span></div>
+    </div>
+    <p class="note frag" data-step="3">Ayetteki üçüncü kelime <span class="ar aw">خَلَقَ</span> (yarattı) bir fiil, <span class="ar aw">مِنْ</span> (-den) ise harf. Fiilleri gelecek derste tanıyacağız.</p>
+  </div>
+</section>
+
+<!-- 17 · Nûr 35 · önce belirsiz sonra belirli -->
+<section class="slide" data-label="Nûr 35 · Önce bir cam, sonra o cam">
+  <div class="wrap">
+    <span class="eyebrow">Belirlilik · Kur'an'da</span>
+    <h2>Önce “bir cam”, sonra “o cam”</h2>
+    <figure class="ayah">
+      <p class="ar" lang="ar">فِيهَا <mark>مِصْبَاحٌ</mark> ۖ <mark class="late" data-on="2">الْمِصْبَاحُ</mark> فِي <mark>زُجَاجَةٍ</mark> ۖ <mark class="late" data-on="1">الزُّجَاجَةُ</mark> كَأَنَّهَا كَوْكَبٌ دُرِّيٌّ</p>
+      <figcaption><span class="ref">Nûr, 35</span><span class="meal">“İçinde bir <mark>kandil</mark> vardır. <mark class="late" data-on="2">O kandil</mark> bir <mark>cam</mark> içindedir. <mark class="late" data-on="1">O cam</mark> sanki inci gibi parlayan bir yıldızdır.”</span></figcaption>
+    </figure>
+    <div class="xf compact">
+      <div class="chip"><span class="ar">زُجَاجَةٍ</span><span class="tr">ilk anış · bir cam</span></div>
+      <span class="op">→</span>
+      <div class="chip res frag" data-step="1"><span class="ar">الزُّجَاجَةُ</span><span class="tr">ikinci anış · o cam</span></div>
+    </div>
+    <div class="xf compact frag" data-step="2">
+      <div class="chip"><span class="ar">مِصْبَاحٌ</span><span class="tr">ilk anış · bir kandil</span></div>
+      <span class="op">→</span>
+      <div class="chip res"><span class="ar">الْمِصْبَاحُ</span><span class="tr">ikinci anış · o kandil</span></div>
+    </div>
+    <p class="note frag" data-step="3">Ders 1'deki kural ayette canlı: yeni bir şey ilk kez tenvinle (belirsiz) gelir; artık bilindiği için ikinci kez <span class="ar aw">ال</span> ile (belirli) gelir. Türkçede de öyle: “<i>Bir</i> cam vardı. Cam yıldız gibiydi.”</p>
+  </div>
+</section>
+
+<!-- 18 · Alıştırma · Nûr 35 -->
+<section class="slide tight" data-label="Alıştırma · Nûr 35">
+  <div class="wrap">
+    <span class="eyebrow">Alıştırma · Nûr, 35</span>
+    <h2>Beş ismi siz inceleyin</h2>
+    <p class="lead">Dört isim önceki ayet parçasından. Beşincisi ayetin devamında: <span class="ar aw">يُوقَدُ مِن شَجَرَةٍ مُّبَارَكَةٍ</span> (mübarek bir ağaçtan yakılır).</p>
+    <div class="ft">
+      <div class="frow head"><span>İsim</span><span>Belirlilik</span><span>Cinsiyet</span><span>Sayı</span><span>İ'râb</span></div>
+      <div class="frow"><span class="w"><span class="ar">الْمِصْبَاحُ</span><span class="tr">kandil</span></span><span class="v frag" data-step="1">belirli</span><span class="v frag" data-step="1">eril</span><span class="v frag" data-step="1">müfred</span><span class="v frag" data-step="1">damme <span class="ar"><span class="hg u">ـُ</span></span></span></div>
+      <div class="frow"><span class="w"><span class="ar">زُجَاجَةٍ</span><span class="tr">cam</span></span><span class="v frag" data-step="2">belirsiz</span><span class="v frag" data-step="2">dişil</span><span class="v frag" data-step="2">müfred</span><span class="v frag" data-step="2">kesra tenvini <span class="ar"><span class="hg k">ـٍ</span></span></span></div>
+      <div class="frow"><span class="w"><span class="ar">الزُّجَاجَةُ</span><span class="tr">cam</span></span><span class="v frag" data-step="3">belirli</span><span class="v frag" data-step="3">dişil</span><span class="v frag" data-step="3">müfred</span><span class="v frag" data-step="3">damme <span class="ar"><span class="hg u">ـُ</span></span></span></div>
+      <div class="frow"><span class="w"><span class="ar">كَوْكَبٌ</span><span class="tr">yıldız</span></span><span class="v frag" data-step="4">belirsiz</span><span class="v frag" data-step="4">eril</span><span class="v frag" data-step="4">müfred</span><span class="v frag" data-step="4">damme tenvini <span class="ar"><span class="hg u">ـٌ</span></span></span></div>
+      <div class="frow"><span class="w"><span class="ar">شَجَرَةٍ</span><span class="tr">ağaç</span></span><span class="v frag" data-step="5">belirsiz</span><span class="v frag" data-step="5">dişil</span><span class="v frag" data-step="5">müfred</span><span class="v frag" data-step="5">kesra tenvini <span class="ar"><span class="hg k">ـٍ</span></span></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 19 · Sıfat · dört yönde uyum -->
+<section class="slide tight" data-label="Sıfat · Dört yönde uyum">
+  <div class="wrap">
+    <span class="eyebrow">Sıfat · Yeni</span>
+    <h2>Sıfat ismine dört yönden uyar</h2>
+    <p class="lead">Ders 2'de yalnız cinsiyetteki uyumu gördük. Uyum aslında dört yönde.</p>
+    <div class="iz mid">
+      <div><span class="ar"><span class="hv">الْحُكُومَة<i class="u">ُ</i></span></span><span class="role">mevsûf (nitelenen)</span><small>hükûmet</small></div>
+      <div class="ileyh"><span class="ar"><span class="hv">الْجَدِيدَة<i class="u">ُ</i></span></span><span class="role">sıfat (niteleyen)</span><small>yeni</small></div>
+    </div>
+    <div class="dt">
+      <div class="drow frag" data-step="1"><span class="dl">Belirlilik</span><span class="dc">ikisinde de <span class="ar">ال</span></span><span class="dc">belirli · belirli</span></div>
+      <div class="drow frag" data-step="2"><span class="dl">Cinsiyet</span><span class="dc">ikisinde de <span class="ar f">ة</span></span><span class="dc">dişil · dişil</span></div>
+      <div class="drow frag" data-step="3"><span class="dl">Sayı</span><span class="dc">ikisi de tekil</span><span class="dc">müfred · müfred</span></div>
+      <div class="drow frag" data-step="4"><span class="dl">İ'râb</span><span class="dc">ikisinin sonu <span class="ar"><span class="hg u">ـُ</span></span></span><span class="dc">damme · damme</span></div>
+    </div>
+    <p class="note frag" data-step="5">Türkçede sıfat önde gelir ve hiç değişmez: <i>yeni</i> hükümet, <i>yeni</i> hükümetler. Arapçada sıfat arkada gelir ve ismini her yönden izler.</p>
+  </div>
+</section>
+
+<!-- 20 · Sıfat · Kur'an'da -->
+<section class="slide" data-label="Sıfat · Kur'an'da">
+  <div class="wrap">
+    <span class="eyebrow">Sıfat · Kur'an'da</span>
+    <h2>Dört yönde uyumu arayın</h2>
+    <div class="ayahs three">
+      <figure class="ayah">
+        <p class="ar" lang="ar">يُوقَدُ مِن <mark>شَجَرَةٍ مُّبَارَكَةٍ</mark></p>
+        <figcaption><span class="ref">Nûr, 35</span><span class="meal">“<mark>Mübarek bir ağaçtan</mark> yakılır.”</span></figcaption>
+      </figure>
+      <figure class="ayah frag" data-step="1">
+        <p class="ar" lang="ar">تَتَّخِذُونَ مِنْهُ سَكَرًا وَ<mark>رِزْقًا حَسَنًا</mark></p>
+        <figcaption><span class="ref">Nahl, 67</span><span class="meal">“Ondan hem içki hem de <mark>güzel bir rızık</mark> edinirsiniz.”</span></figcaption>
+      </figure>
+      <figure class="ayah frag" data-step="2">
+        <p class="ar" lang="ar">وَهَٰذَا <mark>الْبَلَدِ الْأَمِينِ</mark></p>
+        <figcaption><span class="ref">Tîn, 3</span><span class="meal">“Ve bu <mark>güvenli şehre</mark> (Mekke'ye) andolsun.”</span></figcaption>
+      </figure>
+    </div>
+    <div class="dt an">
+      <div class="drow head"><span>Tamlama</span><span>Dört özellik</span><span>İ'râb</span></div>
+      <div class="drow"><span class="dl"><span class="ar" style="font-size:1.5rem;line-height:1.8"><span class="hv">شَجَرَة<i class="k">ٍ</i></span> <span class="hv">مُبَارَكَة<i class="k">ٍ</i></span></span></span><span class="dc">belirsiz · dişil · müfred</span><span class="dc">ikisi de kesra <span class="ar"><span class="hg k">ـٍ</span></span></span></div>
+      <div class="drow frag" data-step="1"><span class="dl"><span class="ar" style="font-size:1.5rem;line-height:1.8"><span class="hv">رِزْق<i class="f">ً</i>ا</span> <span class="hv">حَسَن<i class="f">ً</i>ا</span></span></span><span class="dc">belirsiz · eril · müfred</span><span class="dc">ikisi de fetha <span class="ar"><span class="hg f">ـً</span></span></span></div>
+      <div class="drow frag" data-step="2"><span class="dl"><span class="ar" style="font-size:1.5rem;line-height:1.8"><span class="hv">الْبَلَد<i class="k">ِ</i></span> <span class="hv">الْأَمِين<i class="k">ِ</i></span></span></span><span class="dc">belirli · eril · müfred</span><span class="dc">ikisi de kesra <span class="ar"><span class="hg k">ـِ</span></span></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 21 · Sıfat mı haber mi -->
+<section class="slide" data-label="Sıfat mı, haber mi?">
+  <div class="wrap">
+    <span class="eyebrow">Sıfat · Dikkat · Yeni</span>
+    <h2>Sıfat mı, haber mi?</h2>
+    <p class="lead">“Büyük” kelimesi her cümlede sıfat değildir. Dilbilgisinde sıfat olması için ismin ardından gelip ona dört yönde uyması gerekir.</p>
+    <div class="dt an">
+      <div class="drow head"><span>Arapça</span><span>Türkçe</span><span>Ne?</span></div>
+      <div class="drow"><span class="dl"><span class="ar" style="font-size:1.7rem;line-height:1.8"><span class="hv">بَيْت<i class="u">ٌ</i></span> <span class="hv">كَبِير<i class="u">ٌ</i></span></span></span><span class="dc">büyük bir ev</span><span class="dc"><b style="color:var(--tile)">sıfat</b> · dört yönde uyum</span></div>
+      <div class="drow frag" data-step="1"><span class="dl"><span class="ar" style="font-size:1.7rem;line-height:1.8"><span class="hv">الْبَيْت<i class="u">ُ</i></span> <span class="hv">كَبِير<i class="u">ٌ</i></span></span></span><span class="dc">ev büyüktür</span><span class="dc"><b style="color:var(--coral)">haber</b> · belirlilikte uyum yok</span></div>
+      <div class="drow frag" data-step="2"><span class="dl"><span class="ar" style="font-size:1.7rem;line-height:1.8">كَانَ <span class="hv">الْبَيْت<i class="u">ُ</i></span> <span class="hv">كَبِير<i class="f">ً</i>ا</span></span></span><span class="dc">ev büyüktü</span><span class="dc"><b style="color:var(--coral)">haber</b> · belirlilik ve i'râb uymuyor</span></div>
+    </div>
+    <div class="sent frag" data-step="3">
+      <div class="iz mid">
+        <div><span class="ar">الْبَيْتُ</span><span class="role">mübteda (özne)</span><small>ev</small></div>
+        <div class="ileyh"><span class="ar">كَبِيرٌ</span><span class="role">haber (yüklem)</span><small>büyüktür</small></div>
+      </div>
+    </div>
+    <p class="note frag" data-step="4">Türkçede de fark var: “büyük ev” bir tamlamadır, cümle değildir. “Ev büyük(tür)” ise tam bir cümledir. Arapçada bu farkı belirlilik gösterir: belirli isim + belirsiz kelime = cümle.</p>
+  </div>
+</section>
+
+<!-- 22 · Haber · Kur'an'da -->
+<section class="slide" data-label="Haber · Kur'an'da">
+  <div class="wrap">
+    <span class="eyebrow">Haber · Kur'an'da</span>
+    <h2>“Allah bağışlayandır”</h2>
+    <div class="ayahs">
+      <figure class="ayah">
+        <p class="ar" lang="ar">وَ<mark><span class="hv">اللَّه<i class="u">ُ</i></span> <span class="hv">غَفُور<i class="u">ٌ</i></span></mark> رَّحِيمٌ</p>
+        <figcaption><span class="ref">Âl-i İmrân, 31</span><span class="meal">“<mark>Allah çok bağışlayandır</mark>, çok merhametlidir.”</span></figcaption>
+      </figure>
+      <figure class="ayah frag" data-step="2">
+        <p class="ar" lang="ar">وَكَانَ <mark><span class="hv">اللَّه<i class="u">ُ</i></span> <span class="hv">غَفُور<i class="f">ً</i>ا</span></mark> رَّحِيمًا</p>
+        <figcaption><span class="ref">Ahzâb, 73</span><span class="meal">“<mark>Allah çok bağışlayandır</mark>, çok merhametlidir.”</span></figcaption>
+      </figure>
+    </div>
+    <p class="frag" data-step="1"><span class="ar aw">اللَّهُ</span> özel isim, yani belirli; <span class="ar aw">غَفُورٌ</span> tenvinli, yani belirsiz. Belirlilikte uyum yok: bu bir sıfat tamlaması (“bağışlayan Allah”) değil, bir cümle: “Allah bağışlayandır.” <span class="ar aw">غَفُورٌ</span> haberdir.</p>
+    <p class="note frag" data-step="3">İkinci ayet, “ev büyüktü” kalıbının aynısı: <span class="ar aw">كَانَ</span> gelince haber fethalı oldu: <span class="ar aw"><span class="hv">غَفُور<i class="f">ً</i>ا</span></span>.</p>
+    <p class="note blue frag" data-step="4">Dikkat: Burada <span class="ar aw">كَانَ</span> “idi” anlamında geçmiş zaman bildirmez; Allah'ın hep böyle olduğunu bildirir. <span class="ar aw">كَانَ</span>'i ileride ayrıca göreceğiz.</p>
+  </div>
+</section>
+
+<!-- 23 · Özet -->
+<section class="slide" data-label="Özet">
+  <div class="wrap">
+    <span class="eyebrow">Özet</span>
+    <h2>Bugün toparladıklarımız</h2>
+    <div class="node root"><span class="ar">اِسْم</span><span class="small">her isme dört soru</span></div>
+    <div class="leaves four">
+      <div class="leaf frag" data-step="1"><b>Belirlilik</b><span class="ar">الرَّسُول · رَسُولٌ</span><span class="small">belirli 6 tür: özel isim, ال, izafet, zamir, işaret ismi, ism-i mevsûl</span></div>
+      <div class="leaf f frag" data-step="1"><b>Cinsiyet</b><span class="ar">مُؤْمِن · مُؤْمِنَة</span><span class="small">ة · anlamca dişil · çift organ · istisnalar</span></div>
+      <div class="leaf k frag" data-step="1"><b>Sayı</b><span class="ar">مُسْلِمُونَ · مُسْلِمَات · بُيُوت</span><span class="small">ikil ـَانِ/ـَيْنِ · eril sâlim · dişil sâlim · kırık</span></div>
+      <div class="leaf frag" data-step="1"><b>İ'râb</b><span class="ar"><span class="hv">يَكْتُب<i class="u">ُ</i></span> · <span class="hv">يَكْتُب<i class="s">ْ</i></span></span><span class="small">isimde de fiilde de son değişir</span></div>
+    </div>
+    <div class="duo">
+      <div class="node frag" data-step="2"><span class="tag">Sıfat</span><span class="ar"><span style="color:var(--cobalt)">شَجَرَةٍ</span> <span style="color:var(--tile)">مُبَارَكَةٍ</span></span><span class="small">ismin ardından gelir; belirlilik, cinsiyet, sayı ve i'râbda ona uyar</span></div>
+      <div class="node frag" data-step="3"><span class="tag k">Haber</span><span class="ar">اللَّهُ غَفُورٌ</span><span class="small">belirli isim + belirsiz kelime: tamlama değil, cümle</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 24 · Alıştırma 2 -->
+<section class="slide" data-label="Alıştırma · Sıfat mı, haber mi?">
+  <div class="wrap">
+    <span class="eyebrow">Alıştırma · Sıfat ve haber</span>
+    <h2>Tamlama mı, cümle mi?</h2>
+    <p class="lead">İkinci kelime sıfat mı, haber mi? Önce iki kelimenin belirliliğine bakın. <span class="score" data-score="q2"></span></p>
+    <div class="quiz" id="q2"></div>
+  </div>
+</section>
+
+<!-- 25 · Ödev -->
+<section class="slide" data-label="Ödev">
+  <div class="wrap">
+    <span class="eyebrow">Ödev · Ders 7'den önce</span>
+    <h2>Ustalığın anahtarı pratik</h2>
+    <p class="lead">Kur'an'dan bir sayfa açın, okuyun ve deftere not alın. Gördüğünüz terimleri ve yeni bilgileri yazın.</p>
+    <ol class="hw">
+      <li><span class="num">1</span><span><b>3 sıfat tamlaması</b> bulun (ör. <span class="ar aw">عَذَابٍ شَدِيدٍ</span>). Her birinde dört yönlü uyumu tablo yapın.</span></li>
+      <li><span class="num">2</span><span>Ayet sonlarında <b>2 haber cümlesi</b> bulun (ör. <span class="ar aw">وَاللَّهُ عَلِيمٌ حَكِيمٌ</span>). Neden sıfat olmadığını yazın.</span></li>
+      <li><span class="num">3</span><span>Üç çoğul türünün her birinden <b>2 kelime</b> bulun ve tekillerini yazın.</span></li>
+      <li><span class="num">4</span><span>Tek bir ayette <b>3 farklı tür belirli isim</b> bulun (ör. zamir, işaret ismi, ism-i mevsûl). Türlerini yazın.</span></li>
+    </ol>
+    <p class="small">Sıradaki ders: Ders 7 · Fiile giriş: kök, vezin ve mâzî (geçmiş zaman).</p>
+  </div>
+</section>
+
+<nav class="nav" aria-label="Sunum gezinmesi">
+  <div class="prog" id="prog"></div>
+  <span class="lbl" id="lbl">Ders 6 · Tekrar ve sıfat</span>
+  <span class="steps" id="steps" aria-hidden="true"></span>
+  <button class="live" id="live" type="button" hidden><i></i><span></span></button>
+  <span class="cnt" id="cnt" aria-live="polite">1 / 25</span>
+  <button class="fs" id="fs" type="button" aria-label="Tam ekran" title="Tam ekran (F)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <button class="prev" id="prev" type="button" aria-label="Önceki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="next" id="next" type="button" aria-label="Sonraki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+</nav>
+<div class="livepanel" id="livepanel" role="dialog" aria-modal="true" aria-labelledby="lp-h" hidden>
+  <div class="lp-card">
+    <p class="eyebrow">Canlı sunum</p>
+    <h3 id="lp-h">Telefonla katılın</h3>
+    <div class="lp-qr" id="lp-qr"></div>
+    <p class="lp-link" id="lp-link"></p>
+    <p class="small">Kodu telefon kamerasıyla okutun. Slaytlar hocanın ekranıyla birlikte ilerler; geri dönüp bakmak serbesttir.</p>
+    <div class="lp-btns"><button class="primary" id="lp-close" type="button">Derse dön (Q)</button><button id="lp-end" type="button">Canlı yayını bitir</button></div>
+  </div>
+</div>
+<div class="livepanel" id="keypanel" role="dialog" aria-modal="true" aria-labelledby="kp-h" hidden>
+  <form class="lp-card" id="kp-form">
+    <p class="eyebrow">Canlı sunum</p>
+    <h3 id="kp-h">Hoca anahtarı</h3>
+    <input class="kp-in" id="kp-in" type="password" autocomplete="off" spellcheck="false" aria-label="Hoca anahtarı">
+    <p class="small" id="kp-msg">Anahtar bu cihazda saklanır; bu cihaz canlı yayını yönetebilir.</p>
+    <div class="lp-btns"><button class="primary" type="submit">Kaydet</button><button id="kp-close" type="button">Vazgeç</button></div>
+  </form>
+</div>
+</div>
+
+<script>
+(function(){
+  // --- quizzes
+  const q1=[
+    ["الْبَيِّنَاتِ","d","tekil <span class=\"ar\">بَيِّنَة</span> · ـَات · Nahl 44"],["بُيُوتًا","k","tekil <span class=\"ar\">بَيْت</span> · Nûr 27"],
+    ["الظَّالِمِينَ","e","tekil <span class=\"ar\">ظَالِم</span> · ـِينَ · Bakara 35"],["الزُّبُرِ","k","tekil <span class=\"ar\">زَبُور</span> (kitap) · Nahl 44"],
+    ["السَّيِّئَاتِ","d","tekil <span class=\"ar\">سَيِّئَة</span> · ـَات · Nahl 45"],["الْأَمْثَالَ","k","tekil <span class=\"ar\">مَثَل</span> · Nûr 35"],
+    ["لِلْكَافِرِينَ","e","tekil <span class=\"ar\">كَافِر</span> · ـِينَ · İbrâhîm 2"],["ثَمَرَاتِ","d","tekil <span class=\"ar\">ثَمَرَة</span> · ـَات · Nahl 67"]
+  ];
+  const q1opts=[["e","eril düzenli"],["d","dişil düzenli"],["k","kırık"]];
+  const q2=[
+    ["الْبَيْتُ كَبِيرٌ","h","belirli + belirsiz: “ev büyüktür”"],["شَجَرَةٍ مُبَارَكَةٍ","s","ikisi de belirsiz, dişil, kesralı · Nûr 35"],
+    ["اللَّهُ غَفُورٌ","h","özel isim + belirsiz: “Allah bağışlayandır” · Âl-i İmrân 31"],["الْبَلَدِ الْأَمِينِ","s","ikisi de belirli, eril, kesralı · Tîn 3"],
+    ["الْحُكُومَةُ جَدِيدَةٌ","h","belirli + belirsiz: “hükûmet yenidir”"],["عَذَابٍ شَدِيدٍ","s","ikisi de belirsiz, eril, kesralı · İbrâhîm 2"],
+    ["الرَّجُلُ بَخِيلٌ","h","belirli + belirsiz: “adam cimridir”"],["كَلِمَةٍ خَبِيثَةٍ","s","ikisi de belirsiz, dişil, kesralı · İbrâhîm 26"]
+  ];
+  const q2opts=[["s","sıfat · tamlama"],["h","haber · cümle"]];
+  function buildQuiz(id,items,opts,render){
+    const box=document.getElementById(id); const score=document.querySelector('[data-score="'+id+'"]');
+    let done=0, right=0;
+    const upd=()=>{ score.textContent = done ? `${right} / ${items.length} doğru` : `0 / ${items.length}`; };
+    items.forEach((it,idx)=>{
+      const q=document.createElement('div'); q.className='q';
+      q.innerHTML=render.prompt(it);
+      const o=document.createElement('div'); o.className='opts';
+      const why=document.createElement('div'); why.className='why'; why.hidden=true; why.innerHTML=render.why(it);
+      opts.forEach(([v,label,color])=>{
+        const b=document.createElement('button'); b.type='button'; b.className='opt'; b.id=`${id}-${idx}-${v}`;
+        b.innerHTML=(color?`<span class="dot" style="background:${color}"></span>`:'')+label.replace('ال','<span class="ar" style="font-size:1.15em">ال</span>');
+        b.addEventListener('click',()=>{
+          const ok=v===it[1];
+          o.querySelectorAll('button').forEach(x=>{x.disabled=true; if(x.id.endsWith('-'+it[1])) x.classList.add('is-right');});
+          if(!ok) b.classList.add('is-wrong');
+          q.classList.add(ok?'right':'wrong'); why.hidden=false;
+          done++; if(ok) right++; upd();
+        });
+        o.appendChild(b);
+      });
+      q.append(o,why); box.appendChild(q);
+    });
+    upd();
+  }
+  buildQuiz('q1',q1,q1opts,{
+    prompt:it=>`<span class="ar">${it[0]}</span>`,
+    why:it=>it[2]
+  });
+  buildQuiz('q2',q2,q2opts,{
+    prompt:it=>`<span class="ar">${it[0]}</span>`,
+    why:it=>it[2]
+  });
+
+  // fetha tenvin before an elif that stands alone (after ر ز د ذ و ا): the font shapes that elif differently with and without the mark,
+  // so the coloured layer's elif showed beside the ink one. Moving the mark after the elif keeps both layers identical.
+  document.querySelectorAll('.hv i').forEach(i=>{
+    const n=i.nextSibling, p=i.previousSibling, base=p && p.nodeType===3 ? p.data.replace(/[ً-ٰٟ]/g,'').slice(-1) : '';
+    if(i.textContent.includes('ً') && n && n.nodeType===3 && n.data[0]==='ا' && 'رزدذوأإآا'.includes(base)){ n.data=n.data.slice(1); i.before('ا'); }
+  });
+  // coloured harakat: <span class="hv">word<i class="k">mark</i></span> becomes one coloured layer per colour under the plain word
+  document.querySelectorAll('.hv').forEach(h=>{
+    const cols=[...new Set([...h.querySelectorAll('i')].map(i=>i.className))];
+    const top=h.cloneNode(true); top.querySelectorAll('i').forEach(i=>i.remove());
+    const layer=c=>{ const l=h.cloneNode(true); l.querySelectorAll('i').forEach(i=>{ if(i.className===c) i.replaceWith(i.textContent); else i.remove(); });
+      const sp=document.createElement('span'); sp.className='hl '+c; sp.setAttribute('aria-hidden','true'); sp.innerHTML=l.innerHTML; return sp; };
+    const t=document.createElement('span'); t.className='ht'; t.innerHTML=top.innerHTML;
+    h.replaceChildren(...cols.map(layer),t);
+  });
+
+  // --- deck engine
+  const slides=[...document.querySelectorAll('.slide')];
+  const prevB=document.getElementById('prev'), nextB=document.getElementById('next'), fsB=document.getElementById('fs');
+  const cnt=document.getElementById('cnt'), prog=document.getElementById('prog'), lbl=document.getElementById('lbl'), stepsEl=document.getElementById('steps');
+  let i=0, step=0, remote=false, live=null;
+  const maxStep=s=>Math.max(0,...[...s.querySelectorAll('[data-step],[data-on]')].map(e=>+(e.dataset.step||e.dataset.on)));
+
+  function render(){
+    slides.forEach((s,k)=>{
+      s.classList.toggle('active',k===i); s.classList.toggle('past',k<i);
+      s.setAttribute('aria-hidden',k===i?'false':'true'); s.inert = k!==i;
+    });
+    const s=slides[i];
+    s.querySelectorAll('[data-step]').forEach(e=>e.classList.toggle('shown',+e.dataset.step<=step));
+    s.querySelectorAll('[data-on]').forEach(e=>e.classList.toggle('on',+e.dataset.on<=step));
+    const m=maxStep(s);
+    stepsEl.innerHTML = m ? Array.from({length:m+1},(_,k)=>`<i class="${k<=step?'on':''}"></i>`).join('') : '';
+    cnt.textContent=`${i+1} / ${slides.length}`;
+    prog.style.width=((i+ (m? step/(m+1):0) +1)/slides.length*100)+'%';
+    lbl.textContent='Ders 6 · '+(s.dataset.label||'');
+    prevB.disabled = i===0 && step===0;
+    nextB.disabled = i===slides.length-1 && step>=m;
+    if(live) live.moved(i,step,remote);
+  }
+  function next(){ const m=maxStep(slides[i]); if(step<m) step++; else if(i<slides.length-1){ i++; step=0; slides[i].scrollTop=0; } render(); }
+  function prev(){ if(step>0) step--; else if(i>0){ i--; step=maxStep(slides[i]); } render(); }
+  function go(k){ i=Math.max(0,Math.min(slides.length-1,k)); step=0; render(); }
+  // a position that came from the presenter: applied without counting as the viewer's own move
+  function setPos(k,st){
+    const n=Math.max(0,Math.min(slides.length-1,k|0));
+    if(n!==i) slides[n].scrollTop=0;
+    i=n; step=Math.max(0,Math.min(maxStep(slides[i]),st|0));
+    remote=true; render(); remote=false;
+  }
+  function fullscreen(){
+    try{
+      const d=document;
+      if(d.fullscreenElement){ d.exitFullscreen().catch(()=>{}); }
+      else { const p=d.documentElement.requestFullscreen && d.documentElement.requestFullscreen(); if(p&&p.catch) p.catch(()=>{}); }
+    }catch(e){}
+  }
+
+  nextB.addEventListener('click',next); prevB.addEventListener('click',prev); fsB.addEventListener('click',fullscreen);
+  document.addEventListener('keydown',e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey) return;
+    if(e.target.closest && e.target.closest('input,textarea')) return;
+    const onBtn = e.target.closest && e.target.closest('button');
+    if(['ArrowRight','PageDown'].includes(e.key) || (!onBtn && (e.key===' '||e.key==='Enter'))){ e.preventDefault(); next(); }
+    else if(['ArrowLeft','PageUp'].includes(e.key)){ e.preventDefault(); prev(); }
+    else if(e.key==='Home'){ go(0); } else if(e.key==='End'){ go(slides.length-1); }
+    else if(e.key==='f'||e.key==='F'){ fullscreen(); }
+  });
+  let tx=null, ty=null;
+  document.addEventListener('touchstart',e=>{tx=e.touches[0].clientX; ty=e.touches[0].clientY;},{passive:true});
+  document.addEventListener('touchend',e=>{
+    if(tx===null) return; const dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty;
+    if(Math.abs(dx)>60 && Math.abs(dx)>Math.abs(dy)*1.5){ dx<0?next():prev(); } tx=null;
+  },{passive:true});
+
+  const h=/^#s(\d+)$/.exec(location.hash||''); if(h) i=Math.max(0,Math.min(slides.length-1,+h[1]-1));
+  render();
+
+  // --- live follow: when the presenter turns it on, every phone with this page open moves with the presenter's screen.
+  // Relay: two public MQTT brokers (no account, no server of our own). The broker keeps the last position (retained),
+  // so a latecomer lands on the current slide. Positions are signed with a key kept only on the presenter's device,
+  // so nobody else can move the class. Without a connection the deck simply works on its own.
+  const LIVE={
+    lesson:'ders6',
+    room:'kgd-0w6t66682w',
+    link:'',     // the address students open; the QR code points here (empty: this page's own address)
+    brokers:['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'],
+    key:{kty:'EC',crv:'P-256',x:'',y:''},   // no presenter key yet: live follow stays off until a new key pair is made
+    fresh:6*3600e3     // a position older than this no longer counts as a live lesson
+  };
+  // minimal MQTT 3.1.1 over WebSocket: connect, subscribe (qos 0), publish (qos 0, retained), ping, reconnect
+  function mqttLink(url,onMsg,onState){
+    const enc=new TextEncoder(), dec=new TextDecoder(), subs=new Set();
+    let ws=null, up=false, ping=0, wait=1000, buf=new Uint8Array(0), stop=false, timer=0;
+    const str=s=>{const b=enc.encode(s); return [b.length>>8,b.length&255,...b];};
+    const pkt=(h,body)=>{let n=body.length; const len=[]; do{let d=n%128; n=Math.floor(n/128); if(n) d|=128; len.push(d);}while(n); return new Uint8Array([h,...len,...body]);};
+    const sendSub=t=>ws.send(pkt(0x82,[0,1,...str(t),0]));
+    function open(){
+      clearTimeout(timer); if(stop) return;
+      try{ ws=new WebSocket(url,'mqtt'); }catch(e){ retry(); return; }
+      ws.binaryType='arraybuffer'; buf=new Uint8Array(0);
+      ws.onopen=()=>ws.send(pkt(0x10,[...str('MQTT'),4,2,0,60,...str('kg'+Math.random().toString(36).slice(2,12))]));
+      ws.onmessage=e=>{const b=new Uint8Array(e.data), n=new Uint8Array(buf.length+b.length); n.set(buf); n.set(b,buf.length); buf=n; parse();};
+      ws.onclose=()=>{ clearInterval(ping); if(up){ up=false; onState(false); } retry(); };
+      ws.onerror=()=>{};
+    }
+    function retry(){ if(stop) return; clearTimeout(timer); timer=setTimeout(open,wait); wait=Math.min(wait*2,15000); }
+    function parse(){
+      while(buf.length>=2){
+        let k=1, len=0, m=1, d;
+        do{ if(k>=buf.length) return; d=buf[k++]; len+=(d&127)*m; m*=128; }while(d&128);
+        if(buf.length<k+len) return;
+        const h=buf[0], body=buf.subarray(k,k+len); buf=buf.slice(k+len);
+        if(h>>4===2){
+          if(body[1]!==0){ ws.close(); return; }
+          up=true; wait=1000; subs.forEach(sendSub);
+          ping=setInterval(()=>{ if(ws.readyState===1) ws.send(new Uint8Array([0xC0,0])); },30000);
+          onState(true);
+        } else if(h>>4===3){
+          const tl=(body[0]<<8)|body[1]; let p=2+tl; if((h>>1)&3) p+=2;
+          onMsg(dec.decode(body.subarray(2,2+tl)), dec.decode(body.subarray(p)));
+        }
+      }
+    }
+    open();
+    return {
+      get up(){ return up; },
+      sub(t){ subs.add(t); if(up) sendSub(t); },
+      pub(t,s,retain){ if(!up) return false; ws.send(pkt(0x30|(retain?1:0),[...str(t),...enc.encode(s)])); return true; },
+      wake(){ if(!up && !stop){ wait=1000; if(!ws || ws.readyState>1) open(); } },
+      close(){ stop=true; clearTimeout(timer); if(ws) ws.close(); }
+    };
+  }
+  live=(function(){
+    const subtle=window.crypto&&crypto.subtle; if(!subtle||!window.WebSocket) return null;
+    const topic=LIVE.room+'/'+LIVE.lesson, enc=new TextEncoder(), alg={name:'ECDSA',namedCurve:'P-256'}, sig={name:'ECDSA',hash:'SHA-256'};
+    const pill=document.getElementById('live'), pillTxt=pill.querySelector('span'), panel=document.getElementById('livepanel');
+    const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))), unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+    const store={get(){try{return localStorage.getItem('kg-sunucu');}catch(e){return null;}},
+                 set(v){try{v?localStorage.setItem('kg-sunucu',v):localStorage.removeItem('kg-sunucu');}catch(e){}}};
+
+    // presenter key: open the deck once with #sunucu=KEY; the device remembers it and the key leaves the address bar
+    let secret=store.get();
+    const hm=/sunucu=([\w-]+)/.exec(location.hash);
+    if(hm){ secret=hm[1]==='cik'?null:hm[1]; store.set(secret); try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){} }
+
+    let signKey=null, verifyKey=null, host=false, on=false, follow=true, last=null, lastT=0, here={i:0,step:0}, links=[], q=Promise.resolve();
+    const fresh=d=>d&&d.on&&Date.now()-d.t<LIVE.fresh;
+
+    function paint(){
+      const up=links.some(l=>l.up);
+      pill.className='live'+(up?' up':'')+(host?' host':'')+(on?' on':'');
+      if(host){
+        pill.hidden=false;
+        pillTxt.textContent=on?'Canlı':'Canlı başlat';
+        pill.title=on?(up?'Canlı yayında: QR kodu ve bitirme (Q)':'Bağlantı bekleniyor…'):'Öğrencilerin telefonları bu ekranı takip etsin (Q)';
+      } else if(fresh(last)){
+        pill.hidden=false;
+        if(follow){ pillTxt.textContent='Canlı'; pill.title='Hocanın ekranını takip ediyorsunuz. Serbest gezinmek için dokunun.'; }
+        else { pill.classList.add('back'); pillTxt.textContent='Hocaya dön · '+(last.s+1); pill.title='Hocanın şu anki slaytına dön'; }
+      } else pill.hidden=true;
+    }
+
+    async function send(){
+      const d=JSON.stringify({s:here.i,f:here.step,t:Date.now(),on:on?1:0});
+      const g=b64(await subtle.sign(sig,signKey,enc.encode(d)));
+      lastT=JSON.parse(d).t;
+      const m=JSON.stringify({d,g}); links.forEach(l=>l.pub(topic,m,true));
+    }
+    const push=()=>{ q=q.then(send).catch(()=>{}); };
+
+    async function hear(t,m){
+      let o, d;
+      try{ o=JSON.parse(m); d=JSON.parse(o.d); }catch(e){ return; }
+      if(!(d.t>lastT) || !await subtle.verify(sig,verifyKey,unb64(o.g),enc.encode(o.d)).catch(()=>false)) return;
+      if(d.t<=lastT) return;
+      lastT=d.t; last=d;
+      if(host){ if(on && fresh(d)) setPos(d.s,d.f); }          // the presenter's other device (e.g. a phone used as a clicker)
+      else if(fresh(d)){ if(follow) setPos(d.s,d.f); }
+      else follow=true;                                         // lesson over: the next live lesson starts in follow mode
+      paint();
+    }
+
+    function connect(){
+      if(links.length) return;
+      links=LIVE.brokers.map(u=>mqttLink(u,hear,up=>{ if(up && host && on) push(); paint(); }));
+      links.forEach(l=>l.sub(topic));
+      document.addEventListener('visibilitychange',()=>{ if(!document.hidden) links.forEach(l=>l.wake()); });
+    }
+
+    let qrDone=false;
+    function showPanel(open){
+      panel.hidden=!open;
+      if(!open){ pill.focus(); return; }
+      const link=LIVE.link||location.href.split('#')[0];
+      document.getElementById('lp-link').textContent=link.replace(/^https?:\/\//,'');
+      document.getElementById('lp-close').focus();
+      if(qrDone) return; qrDone=true;
+      const draw=()=>{ try{ const qr=qrcode(0,'M'); qr.addData(link); qr.make();
+        document.getElementById('lp-qr').innerHTML=qr.createSvgTag({cellSize:4,margin:2,scalable:true}).replace(/fill="black"/g,'fill="currentColor"'); }catch(e){} };
+      if(window.qrcode) draw();
+      else { const sc=document.createElement('script'); sc.src='https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js'; sc.onload=draw; document.head.appendChild(sc); }
+    }
+    function start(){ on=true; connect(); push(); paint(); showPanel(true); }
+    function end(){ on=false; push(); paint(); showPanel(false); }
+
+    pill.addEventListener('click',()=>{
+      if(host){ on?showPanel(true):start(); return; }
+      follow=!follow; if(follow&&last) setPos(last.s,last.f); paint();
+    });
+    document.getElementById('lp-close').addEventListener('click',()=>showPanel(false));
+    document.getElementById('lp-end').addEventListener('click',end);
+    // fallback when the address cannot carry #sunucu=: Shift+H asks for the key on this device
+    const kp=document.getElementById('keypanel'), kpIn=document.getElementById('kp-in'), kpMsg=document.getElementById('kp-msg');
+    function keyPanel(open){ kp.hidden=!open; if(open){ kpIn.value=''; kpIn.focus(); } }
+    document.getElementById('kp-form').addEventListener('submit',async e=>{
+      e.preventDefault(); const v=kpIn.value.trim();
+      if(verifyKey && await claim(v)){ store.set(v); keyPanel(false); }
+      else kpMsg.textContent='Anahtar doğru değil.';
+    });
+    document.getElementById('kp-close').addEventListener('click',()=>keyPanel(false));
+
+    document.addEventListener('keydown',e=>{
+      if(e.altKey||e.ctrlKey||e.metaKey) return;
+      if(!kp.hidden){ if(e.key==='Escape') keyPanel(false); return; }
+      if(!host){ if(e.key==='H'&&e.shiftKey){ e.preventDefault(); keyPanel(true); } return; }
+      if(e.key==='q'||e.key==='Q'){ e.preventDefault(); if(!on) start(); else showPanel(panel.hidden); }
+      else if(e.key==='Escape' && !panel.hidden) showPanel(false);
+    });
+
+    async function claim(d){
+      try{
+        const k=await subtle.importKey('jwk',{...LIVE.key,d,ext:true},alg,false,['sign']);
+        // a wrong key would only sign messages nobody accepts: check it against the public key before taking the presenter role
+        const probe=enc.encode('kg');
+        if(!await subtle.verify(sig,verifyKey,await subtle.sign(sig,k,probe),probe)) return false;
+        signKey=k; host=true; follow=true; paint(); return true;
+      }catch(e){ return false; }
+    }
+
+    (async()=>{
+      verifyKey=await subtle.importKey('jwk',{...LIVE.key,ext:true},alg,false,['verify']).catch(()=>null);
+      if(!verifyKey) return;
+      if(secret) await claim(secret);
+      connect(); paint();
+    })();
+
+    return {
+      moved(k,st,fromPresenter){
+        here={i:k,step:st};
+        if(host){ if(on) push(); }
+        else if(!fromPresenter && follow && fresh(last)){ follow=false; paint(); }
+      }
+    };
+  })();
+  if(live) live.moved(i,step,true);
+})();
+</script>
+
