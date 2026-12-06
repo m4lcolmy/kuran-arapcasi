@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kur'an Arapçası · Sınav</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;1,500&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Scheherazade+New:wght@400;700&display=swap">
+<style>
+/* Canlı sınav motoru · tek sayfa, iki rol (hoca ekranı / öğrenci telefonu).
+   Görsel dil ders destelerinden: İznik paleti, yalnız açık tema, rem ölçek. Ekranın tek gösterişli öğesi sekiz köşeli
+   yıldız sayaçtır (destelerin kapak yıldızı); şıklar sırlı çini karoları gibi düz renk ve içte ince bir kenar çizgisi taşır. */
+:root{
+  --bg:#F2F5F8; --surface:#FFFFFF; --ink:#15213B; --muted:#5A6680; --line:#D6DDE8; --line-soft:#E4E9F1;
+  --cobalt:#1F4FA6; --tile:#0B827A; --coral:#BF3E2B; --sun:#B85F12;
+  --hl:#F8DCD3; --ok:#11795A; --ok-bg:#D9F1E7; --bad:#B4332A; --bad-bg:#F8DEDA;
+  --o0:var(--cobalt); --o1:var(--coral); --o2:var(--tile); --o3:var(--sun);
+  --f-display:'Alegreya','Iowan Old Style',Georgia,serif;
+  --f-body:'Alegreya Sans','Segoe UI',system-ui,sans-serif;
+  --f-ar:'Scheherazade New','Noto Naskh Arabic','Traditional Arabic','Geeza Pro',serif;
+  color-scheme:light;
+}
+/* hoca ekranı: 1920×1080'de ~25px, 1366×768'de ~18px */
+html{box-sizing:border-box;height:100%;font-size:clamp(15px,min(1.32vw,2.3vh),46px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:400 1rem/1.5 var(--f-body)}
+button{font:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}
+h1,h2,h3{font-family:var(--f-display);font-weight:700;line-height:1.1;margin:0;text-wrap:balance}
+p{margin:0}
+.ar{font-family:var(--f-ar);direction:rtl;unicode-bidi:isolate;font-weight:400}
+/* Türkçe satır içindeki Arapça */
+bdi.ar{font-size:1.32em;line-height:1;font-weight:700;color:var(--cobalt)}
+.label{font:italic 500 1.05rem/1.25 var(--f-display);color:var(--tile);margin:0}
+.muted{color:var(--muted)}
+.btn{border:0;border-radius:.45rem;padding:.7rem 1.4rem;font-weight:700;background:var(--cobalt);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible,.opt:focus-visible,.set:focus-visible,.chip:focus-visible,.link:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.star8 polygon{stroke-linejoin:round}
+
+/* ---------- hoca ekranı ---------- */
+.host{height:100vh;height:100dvh;display:grid;grid-template-rows:auto auto 1fr auto;overflow:hidden}
+.top{display:flex;align-items:baseline;gap:1.5rem;padding:1.15rem 2.2rem .7rem;min-height:3.2rem}
+.top .label{flex:1;min-width:0;font-size:1.15rem}
+.qn{font:500 1.15rem/1 var(--f-display);color:var(--muted);font-variant-numeric:tabular-nums}
+.qn b{font-size:1.5em;color:var(--ink)}
+.prog{height:3px;margin-inline:2.2rem;background:var(--line-soft)}
+.prog i{display:block;height:100%;background:var(--cobalt);transition:width .6s ease}
+.stage{min-height:0;padding:1.1rem 2.2rem 1.1rem;display:flex;flex-direction:column;gap:1.1rem;overflow:hidden}
+.foot{display:flex;align-items:center;gap:1rem;padding:.6rem 2.2rem;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+.foot .keys{flex:1}
+kbd{font:500 .75rem/1 var(--f-body);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:.2rem .4rem;background:var(--surface);color:var(--ink)}
+.foot .btn{padding:.5rem 1.1rem;font-size:.9rem}
+.conn{display:inline-flex;align-items:center;gap:.4rem;white-space:nowrap}
+.conn::before{content:"";width:.55rem;height:.55rem;border-radius:50%;background:var(--coral)}
+.conn.up::before{background:var(--ok)}
+
+/* bekleme odası */
+.lobby{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3rem;align-items:center;flex:1;min-height:0}
+.lobby .copy{display:flex;flex-direction:column;gap:1.3rem;min-width:0}
+.lobby h1{font-size:4.2rem;letter-spacing:-.01em}
+.lobby .sub{font:500 italic 1.7rem/1.2 var(--f-display);color:var(--muted);margin-top:.35rem}
+.joinbox{display:flex;flex-direction:column;gap:.3rem;padding-top:1.3rem;border-top:1px solid var(--line)}
+.join{font-size:1.2rem;color:var(--muted)}
+.addr{font:700 2.1rem/1.2 var(--f-body);color:var(--cobalt);overflow-wrap:anywhere}
+/* QR: çini pano çerçevesi, kalın ve ince iki çizgi */
+.qrf{margin:0;padding:.55rem;border:1px solid var(--cobalt);border-radius:.35rem}
+.qr{width:min(27rem,48vh);aspect-ratio:1;background:#fff;border:.45rem solid var(--cobalt);border-radius:.2rem;padding:1rem;color:var(--ink)}
+.qr svg{width:100%;height:100%;display:block}
+.sets{display:flex;gap:.8rem;flex-wrap:wrap}
+.set{position:relative;border:1px solid var(--line);background:var(--surface);border-radius:.5rem;padding:.7rem 1.2rem .7rem 2.6rem;text-align:left}
+.set::before{content:"";position:absolute;left:1rem;top:50%;width:.85rem;height:.85rem;margin-top:-.425rem;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line)}
+.set b{display:block;font:700 1.2rem/1.2 var(--f-display)}
+.set span{font-size:.9rem;color:var(--muted)}
+.set[aria-pressed="true"]{border-color:var(--cobalt);box-shadow:inset 0 0 0 1px var(--cobalt)}
+.set[aria-pressed="true"]::before{box-shadow:inset 0 0 0 .25rem var(--cobalt)}
+.players{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;align-content:flex-start;max-height:6.4rem;overflow:hidden;padding-top:.9rem;border-top:1px solid var(--line)}
+.players .lbl{font:700 1.1rem/1 var(--f-display);margin-right:.6rem}
+.players .lbl b{font-size:1.5em;color:var(--cobalt);margin-left:.3rem}
+.chip{border:0;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);border-radius:999px;padding:.3rem .95rem;font-weight:500;animation:pop .35s ease}
+.chip:hover{box-shadow:inset 0 0 0 1px var(--coral);text-decoration:line-through;text-decoration-color:var(--coral)}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+
+/* soru */
+.qhead{display:flex;align-items:center;gap:2rem}
+.qtext{font:700 2.15rem/1.4 var(--f-display);text-wrap:balance;flex:1;min-width:0}
+.ayahs{display:flex;flex-direction:column;gap:.7rem}
+.ayah{margin:0;background:var(--surface);border-radius:.6rem;padding:.4rem 1.6rem .8rem;text-align:center;box-shadow:inset 0 0 0 1px var(--line-soft)}
+.ayah .ar{display:block;font-size:2.55rem;line-height:2.1;font-weight:700}
+.ayah .ref{font:italic 500 .95rem/1 var(--f-display);color:var(--tile)}
+.ayah .meal{font-style:italic;font-size:1.3rem;margin-top:.35rem;color:var(--muted)}
+.blank{display:inline-block;min-width:2.6em;border-bottom:.12em solid var(--coral);margin-inline:.15em;vertical-align:baseline;height:.9em}
+.filled{color:var(--ok);background:var(--ok-bg);border-radius:.3em;padding-inline:.15em}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem;margin-top:auto}
+.opts.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+/* şık: sırlı karo; iç kenar çizgisi, dağılım karonun içinde açık bir şerit olarak dolar */
+.opt{position:relative;isolation:isolate;display:flex;align-items:center;gap:1.1rem;border:0;border-radius:.6rem;padding:.9rem 1.4rem;min-height:4.9rem;text-align:left;
+  background:var(--oc);color:#fff;font:700 1.45rem/1.3 var(--f-body);overflow:hidden;transition:opacity .45s ease,box-shadow .3s ease}
+.opt::after{content:"";position:absolute;inset:.3rem;border:1px solid rgba(255,255,255,.4);border-radius:.4rem;pointer-events:none}
+.opt .mk{position:relative;flex:none;width:2.5rem;height:2.5rem;display:grid;place-items:center}
+.opt .mk .shape{position:absolute;inset:0;width:100%;height:100%}
+.opt .mk i{position:relative;font:700 1.05rem/1 var(--f-display);font-style:normal;color:var(--oc)}
+.opt .txt{flex:1;min-width:0}
+.opt .txt.arx{font-family:var(--f-ar);font-size:2.25rem;line-height:1.9;text-align:center;direction:rtl}
+.opt bdi.ar{color:inherit}
+.opt .cnt{flex:none;font:700 1.6rem/1 var(--f-display);font-variant-numeric:tabular-nums}
+.opt .bar{position:absolute;inset:0 auto 0 0;width:0;background:rgba(12,22,48,.24);z-index:-1;transition:width 1s cubic-bezier(.2,.7,.2,1) .2s}
+.opt .tick{flex:none;width:2rem;height:2rem}
+.reveal .opt.no{opacity:.36}
+.reveal .opt.yes{box-shadow:0 0 0 .22rem var(--bg),0 0 0 .42rem var(--ok)}
+/* sekiz köşeli yıldız sayaç: çizgi süreyle birlikte boşalır */
+.timer{display:flex;align-items:center;gap:1.2rem;flex:none}
+.clock{position:relative;width:6.2rem;height:6.2rem;flex:none}
+.clock svg{width:100%;height:100%;overflow:visible}
+.clock .trk{fill:var(--surface);stroke:var(--line);stroke-width:1.2}
+.clock .run{fill:none;stroke:var(--cobalt);stroke-width:1.7;stroke-dasharray:100;stroke-dashoffset:0;transition:stroke-dashoffset .25s linear,stroke .3s}
+.clock.low .run{stroke:var(--coral)}
+.clock b{position:absolute;inset:0;display:grid;place-items:center;font:700 2rem/1 var(--f-display);font-variant-numeric:tabular-nums}
+.clock.low b{color:var(--coral)}
+.answered{font:500 1rem/1.2 var(--f-body);color:var(--muted);text-align:right}
+.answered b{display:block;font:700 1.9rem/1 var(--f-display);color:var(--ink);font-variant-numeric:tabular-nums}
+
+/* cevap */
+.revgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:1.8rem;flex:1;min-height:0}
+.revgrid .left{display:flex;flex-direction:column;gap:.8rem;min-height:0}
+.revgrid .qtext{font-size:1.5rem;flex:none}
+.revgrid .ayah .ar{font-size:1.9rem;line-height:2}
+.revgrid .ayah .meal{font-size:1rem}
+.revgrid .opts{grid-template-columns:1fr;gap:.55rem;margin-top:0}
+.revgrid .opt{min-height:3.3rem;padding:.45rem 1.1rem;font-size:1.2rem}
+.revgrid .opt .txt.arx{font-size:1.75rem;line-height:1.8;text-align:right}
+.revgrid .opt .mk{width:2rem;height:2rem}
+.revgrid .opt .mk i{font-size:.85rem}
+.revgrid .opt .tick{width:1.7rem;height:1.7rem}
+.card{background:var(--surface);border-radius:.6rem;padding:1.3rem 1.6rem 1.4rem 1.9rem;display:flex;flex-direction:column;gap:.6rem;min-height:0;align-self:start;
+  box-shadow:inset 0 0 0 1px var(--line-soft),inset .35rem 0 0 var(--tile)}
+.card h3{font:italic 700 1.25rem/1.2 var(--f-display);color:var(--tile)}
+.card p{font-size:1.4rem;line-height:1.7;max-width:60ch}
+.card bdi.ar{color:var(--ink)}
+.rise{animation:rise .55s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+
+/* sıralama ve kürsü */
+.board{display:flex;flex-direction:column;gap:.6rem;width:min(50rem,100%);margin:auto}
+.board h2{font-size:2.8rem;margin-bottom:.5rem}
+.row{display:grid;grid-template-columns:3rem minmax(0,1fr) auto;align-items:center;gap:1rem;background:var(--surface);border-radius:.5rem;padding:.7rem 1.3rem;font-size:1.45rem;box-shadow:inset 0 0 0 1px var(--line-soft)}
+.row .rk{font:700 1.6rem/1 var(--f-display);color:var(--muted);text-align:center;font-variant-numeric:tabular-nums}
+.row .nm{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .sc{font:700 1.55rem/1 var(--f-display);font-variant-numeric:tabular-nums}
+.row.r1{background:var(--cobalt);color:#fff;box-shadow:none}
+.row.r1 .rk{color:#fff}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:1.4rem;width:min(56rem,100%);margin:auto auto 0}
+.pod{display:flex;flex-direction:column;align-items:center;gap:.5rem;min-width:0}
+.pod .nm{font:700 1.8rem/1.2 var(--f-display);text-align:center;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pod .sc{font-size:1.15rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.pod .blk{position:relative;width:100%;border-radius:.5rem .5rem 0 0;display:grid;place-items:start center;padding-top:1rem;color:#fff;font:700 3.2rem/1 var(--f-display);
+  transform-origin:bottom;animation:grow .9s cubic-bezier(.2,.7,.2,1) both}
+.pod .blk::after{content:"";position:absolute;inset:.35rem .35rem 0;border:1px solid rgba(255,255,255,.4);border-bottom:0;border-radius:.3rem .3rem 0 0}
+.pod .star8{width:2.4rem;height:2.4rem;color:var(--sun)}
+.pod.p1 .blk{height:16rem;background:var(--cobalt);animation-delay:1.2s} .pod.p1>:not(.blk){animation:rise .5s 1.9s both}
+.pod.p2 .blk{height:11rem;background:var(--tile);animation-delay:.6s} .pod.p2>:not(.blk){animation:rise .5s 1.3s both}
+.pod.empty .blk{opacity:.22}
+.pod.p3 .blk{height:7.5rem;background:var(--coral)} .pod.p3>:not(.blk){animation:rise .5s .7s both}
+@keyframes grow{from{transform:scaleY(0)}}
+.rest{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;justify-content:center;font-size:1rem;color:var(--muted);margin-top:1rem;max-height:4.5rem;overflow:hidden}
+.center{margin:auto;text-align:center;display:flex;flex-direction:column;gap:1rem;align-items:center;max-width:44rem}
+.prev{padding:2rem;display:flex;flex-direction:column;gap:2rem;max-width:90rem;margin:auto}
+.pq{display:flex;flex-direction:column;gap:.8rem;padding-bottom:2rem;border-bottom:1px solid var(--line)}
+
+/* ---------- öğrenci telefonu ---------- */
+.ph{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.ph .phbar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:.8rem;padding:.7rem 1rem;background:var(--surface);box-shadow:0 1px 0 var(--line)}
+.ph .phbar .me{flex:1;font:700 1.1rem/1.2 var(--f-display);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ph .phbar .pts{font:700 1.15rem/1 var(--f-display);font-variant-numeric:tabular-nums;color:var(--cobalt)}
+.ph .phbar .pts small{font:500 .8rem/1 var(--f-body);color:var(--muted);margin-left:.2rem}
+.ph .phbar .conn.up{font-size:0;gap:0}
+.ph .phbar .conn{font-size:.85rem;color:var(--coral)}
+.ph main{flex:1;padding:1rem 1rem 1.5rem;display:flex;flex-direction:column;gap:1rem;width:min(36rem,100%);margin-inline:auto}
+.ph .label{font-size:1rem}
+.ph .qtext{font-size:1.35rem;line-height:1.5;flex:none}
+.ph .ayah{padding:.3rem .9rem .7rem}
+.ph .ayah .ar{font-size:1.75rem;line-height:2.05}
+.ph .ayah .meal{font-size:1rem}
+.ph .opts{grid-template-columns:1fr;gap:.7rem;margin-top:0}
+.ph .opt{min-height:4.1rem;font-size:1.15rem;padding:.75rem 1.1rem}
+.ph .opt .txt.arx{font-size:1.85rem;line-height:1.8}
+.ph .opt .mk{width:2.2rem;height:2.2rem}
+.ph .opt .mk i{font-size:.95rem}
+.ph .opt:active:not(:disabled){transform:scale(.98)}
+.ph .opt.picked{box-shadow:0 0 0 .2rem var(--bg),0 0 0 .4rem var(--ink)}
+.ph .opts.locked .opt:not(.picked){opacity:.32}
+.ph .card{padding:1rem 1.1rem 1.1rem 1.4rem}
+.ph .card h3{font-size:1.1rem}
+.ph .card p{font-size:1.1rem;line-height:1.65}
+.ph .row{font-size:1.1rem;padding:.6rem .9rem;grid-template-columns:2.2rem minmax(0,1fr) auto}
+.ph .row .rk,.ph .row .sc{font-size:1.25rem}
+.ph .row.mine:not(.r1){box-shadow:inset 0 0 0 2px var(--cobalt)}
+.ph .row.mine.r1{box-shadow:0 0 0 .18rem var(--bg),0 0 0 .34rem var(--cobalt)}
+.tbar{height:4px;border-radius:2px;background:var(--line-soft);overflow:hidden}
+.tbar i{display:block;height:100%;background:var(--cobalt);transform-origin:left;transition:transform .25s linear}
+.result{border-radius:.6rem;padding:1rem 1.2rem;display:flex;align-items:center;gap:1rem;font:700 1.6rem/1.2 var(--f-display)}
+.result.ok{background:var(--ok-bg);color:var(--ok)} .result.bad{background:var(--bad-bg);color:var(--bad)} .result.none{background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);color:var(--muted)}
+.result small{display:block;font:500 1rem/1.3 var(--f-body);margin-top:.15rem}
+.result .big{margin-left:auto;font-size:2rem;font-variant-numeric:tabular-nums}
+.standing{text-align:center;color:var(--muted)}
+.standing b{color:var(--ink);font-family:var(--f-display)}
+.form{display:flex;flex-direction:column;gap:.9rem;margin-block:auto}
+.form h1{font-size:2.4rem}
+.form input{font:500 1.3rem/1.2 var(--f-body);padding:.85rem 1rem;border:1px solid var(--line);border-radius:.5rem;background:var(--surface);color:var(--ink);width:100%}
+.form input:focus{outline:none;border-color:var(--cobalt);box-shadow:inset 0 0 0 1px var(--cobalt)}
+.form .btn{padding:.95rem;font-size:1.15rem}
+.wait{margin-block:auto;text-align:center;display:flex;flex-direction:column;gap:.8rem;align-items:center}
+.wait h2{font-size:1.9rem}
+.wait .star8{width:5.5rem;height:5.5rem;color:var(--cobalt);margin-bottom:.4rem;animation:spin 24s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.dots::after{content:"";animation:dots 1.4s steps(4) infinite}
+@keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+.mybig{font:700 4rem/1 var(--f-display);color:var(--cobalt);font-variant-numeric:tabular-nums}
+.link{background:none;border:0;padding:0;color:var(--cobalt);text-decoration:underline;text-underline-offset:.2em;font-size:.95rem}
+
+/* anahtar paneli */
+.modal{position:fixed;inset:0;display:grid;place-items:center;background:rgba(21,33,59,.35);z-index:9}
+.modal form{background:var(--surface);border-radius:.7rem;padding:1.4rem;display:flex;flex-direction:column;gap:.7rem;width:min(26rem,92vw)}
+.modal input{font:1rem var(--f-body);padding:.6rem .8rem;border:1px solid var(--line);border-radius:.4rem}
+
+@media (max-width:759px){
+  html{font-size:16px}
+  .host{height:auto;min-height:100vh}
+  .lobby,.revgrid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="modal" id="keypanel" hidden>
+  <form id="kp-form">
+    <b>Hoca anahtarı</b>
+    <input id="kp-in" autocomplete="off" spellcheck="false" placeholder="Gizli anahtarı yapıştır">
+    <span class="muted" id="kp-msg">Anahtar yalnızca bu cihazda saklanır.</span>
+    <div style="display:flex;gap:.6rem"><button class="btn" type="submit">Kaydet</button><button class="btn ghost" type="button" id="kp-close">Kapat</button></div>
+  </form>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" async></script>
+<script>
+(function(){
+'use strict';
+// ---------------------------------------------------------------- ayarlar
+const CFG={
+  room:'kgs-4b453f0l60',          // MQTT konu öneki (değişmez)
+  brokers:['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'],
+  key:{kty:'EC',crv:'P-256',x:'hSpoAPejCt8bH8aYDo0TVwEeZeH1uovnleyW7LGR8V0',y:'N25hS5Gjc96YcyN-ZPH2ePJj4iNkJr2tkuDE4Qs6McM'},  // hoca anahtarının açık kısmı
+  def:'1',                        // adres sınav numarası vermezse açılacak sınav (sinav1.json)
+  every:5,                        // kaç soruda bir ilk 5 sıralaması
+  fresh:6*3600e3                  // bundan eski durum mesajı canlı sınav sayılmaz
+};
+// adres: sinav/  ·  sinav/?2  (sinav2.json)  ·  ?oda=deneme ile ayrı bir deneme odası
+const qp=location.search.slice(1).split('&').filter(Boolean);
+const EX=(qp.find(p=>!p.includes('='))||CFG.def).replace(/[^\w-]/g,'');
+const ODA=(new URLSearchParams(location.search).get('oda')||'').replace(/[^\w-]/g,'');
+const ROOM=CFG.room+(ODA?'-'+ODA:'')+'/sinav'+EX;
+const T_STATE=ROOM+'/durum', T_JOIN=ROOM+'/katil', T_ANS=ROOM+'/cevap';
+const LINK=(()=>{ const u=location.origin+location.pathname.replace(/index\.html$/,''); const q=[EX!==CFG.def?EX:'',ODA?'oda='+ODA:''].filter(Boolean).join('&'); return u+(q?'?'+q:''); })();
+const SHORT=LINK.replace(/^https?:\/\//,'').replace(/\/(?=\?|$)/,'');
+// şık işaretleri: çini motifleri (hâtem yıldızı, altıgen, dört yaprak, sivri kemer); renksiz de ayırt edilir
+const STAR8='M12 1 15.22 4.22 19.78 4.22 19.78 8.78 23 12 19.78 15.22 19.78 19.78 15.22 19.78 12 23 8.78 19.78 4.22 19.78 4.22 15.22 1 12 4.22 8.78 4.22 4.22 8.78 4.22z';
+const SHAPES=[
+  '<svg class="shape" viewBox="0 0 24 24" aria-hidden="true"><path d="'+STAR8+'" fill="currentColor"/></svg>',
+  '<svg class="shape" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5 21.5 7v10L12 22.5 2.5 17V7z" fill="currentColor"/></svg>',
+  '<svg class="shape" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="12" cy="6.6" r="5.4"/><circle cx="17.4" cy="12" r="5.4"/><circle cx="12" cy="17.4" r="5.4"/><circle cx="6.6" cy="12" r="5.4"/></g></svg>',
+  '<svg class="shape" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 22.5V11.6C4 6.6 8.4 3.3 12 1.5c3.6 1.8 8 5.1 8 10.1v10.9z" fill="currentColor"/></svg>'];
+const starSVG=(cls,inner)=>'<svg class="star8 '+(cls||'')+'" viewBox="0 0 24 24" aria-hidden="true">'+(inner||'<path d="'+STAR8+'" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>')+'</svg>';
+const TICK='<svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="m6.5 12.5 3.6 3.6 7.4-8" fill="none" stroke="var(--ok)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const LET='ABCD';
+
+// ---------------------------------------------------------------- yardımcılar
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const AR='\\u0600-\\u06FF\\u0750-\\u077F\\u08A0-\\u08FF\\uFB50-\\uFDFF\\uFE70-\\uFEFF';
+const AR_RUN=new RegExp('['+AR+']+(?:[ \\u00A0]+['+AR+']+)*','g');
+const isAr=s=>new RegExp('^[\\s'+AR+']+$').test(s);
+// Türkçe metindeki Arapça parçaları yönü yalıtılmış bdi içine al
+const mix=s=>esc(s).replace(AR_RUN,m=>'<bdi class="ar" dir="rtl">'+m+'</bdi>');
+const arText=(s,fill)=>esc(s).replace(/ـ{3,}/,fill!=null?'<span class="filled">'+esc(fill)+'</span>':'<span class="blank"></span>');
+// ?profil=x: aynı tarayıcıda birden çok öğrenciyi denemek için ayrı bir kayıt alanı
+const PROF=(new URLSearchParams(location.search).get('profil')||'').replace(/[^\w-]/g,''), PK=k=>PROF?k+'@'+PROF:k;
+const store={get(k){try{return JSON.parse(localStorage.getItem(PK(k)));}catch(e){return null;}},set(k,v){try{v==null?localStorage.removeItem(PK(k)):localStorage.setItem(PK(k),JSON.stringify(v));}catch(e){}}};
+const rnd=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>(b%36).toString(36)).join('');
+const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))), unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const fmt=n=>Number(n||0).toLocaleString('tr-TR');
+const enc=new TextEncoder();
+const ALG={name:'ECDSA',namedCurve:'P-256'}, SIG={name:'ECDSA',hash:'SHA-256'};
+
+let D=null;                       // sınav verisi
+const qlist=set=>D.sorular.filter(q=>set==='kisa'?!q.secmeli:true);
+const durOf=q=>(q.ayet?D.sure.ayet:D.sure.duz)*1000;
+const byNo=no=>D.sorular.find(q=>q.no===no);
+// puan: doğru cevap 500, hız bonusu en çok 500 (hemen cevap 1000, son anda 500)
+const points=(ms,dur)=>Math.round(1000-500*Math.min(1,Math.max(0,ms/dur)));
+// sıralama: eşit puan aynı sırayı alır (1, 2, 2, 4)
+function ranked(pl){ const a=pl.slice().sort((x,y)=>y.s-x.s||x.j-y.j); let r=0; a.forEach((p,i)=>{ if(i===0||p.s<a[i-1].s) r=i+1; p.rk=r; }); return a; }
+
+// ---------------------------------------------------------------- MQTT 3.1.1 / WebSocket (destedeki katman)
+function mqttLink(url,onMsg,onState){
+  const dec=new TextDecoder(), subs=new Set();
+  let ws=null, up=false, ping=0, wait=1000, buf=new Uint8Array(0), stop=false, timer=0;
+  const str=s=>{const b=enc.encode(s); return [b.length>>8,b.length&255,...b];};
+  const pkt=(h,body)=>{let n=body.length; const len=[]; do{let d=n%128; n=Math.floor(n/128); if(n) d|=128; len.push(d);}while(n); const o=new Uint8Array(1+len.length+body.length); o[0]=h; o.set(len,1); o.set(body,1+len.length); return o;};
+  const sendSub=t=>ws.send(pkt(0x82,[0,1,...str(t),0]));
+  function open(){
+    clearTimeout(timer); if(stop) return;
+    try{ ws=new WebSocket(url,'mqtt'); }catch(e){ retry(); return; }
+    ws.binaryType='arraybuffer'; buf=new Uint8Array(0);
+    ws.onopen=()=>ws.send(pkt(0x10,[...str('MQTT'),4,2,0,60,...str('kgs'+rnd(10))]));
+    ws.onmessage=e=>{const b=new Uint8Array(e.data), n=new Uint8Array(buf.length+b.length); n.set(buf); n.set(b,buf.length); buf=n; parse();};
+    ws.onclose=()=>{ clearInterval(ping); if(up){ up=false; onState(false); } retry(); };
+    ws.onerror=()=>{};
+  }
+  function retry(){ if(stop) return; clearTimeout(timer); timer=setTimeout(open,wait); wait=Math.min(wait*2,15000); }
+  function parse(){
+    while(buf.length>=2){
+      let k=1, len=0, m=1, d;
+      do{ if(k>=buf.length) return; d=buf[k++]; len+=(d&127)*m; m*=128; }while(d&128);
+      if(buf.length<k+len) return;
+      const h=buf[0], body=buf.subarray(k,k+len); buf=buf.slice(k+len);
+      if(h>>4===2){
+        if(body[1]!==0){ ws.close(); return; }
+        up=true; wait=1000; subs.forEach(sendSub);
+        ping=setInterval(()=>{ if(ws.readyState===1) ws.send(new Uint8Array([0xC0,0])); },30000);
+        onState(true);
+      } else if(h>>4===3){
+        const tl=(body[0]<<8)|body[1]; let p=2+tl; if((h>>1)&3) p+=2;
+        onMsg(dec.decode(body.subarray(2,2+tl)), dec.decode(body.subarray(p)), !!(h&1));
+      }
+    }
+  }
+  open();
+  return {
+    get up(){ return up; },
+    sub(t){ subs.add(t); if(up) sendSub(t); },
+    pub(t,s,retain){ if(!up) return false; ws.send(pkt(0x30|(retain?1:0),[...str(t),...enc.encode(s)])); return true; },
+    wake(){ if(!up && !stop){ wait=1000; if(!ws || ws.readyState>1) open(); } }
+  };
+}
+let links=[];
+const isUp=()=>links.some(l=>l.up);
+function connect(topics,onMsg,onUp){
+  links=CFG.brokers.map(u=>mqttLink(u,onMsg,up=>{ onUp&&onUp(up); paintConn(); }));
+  links.forEach(l=>topics.forEach(t=>l.sub(t)));
+  document.addEventListener('visibilitychange',()=>{ if(!document.hidden) links.forEach(l=>l.wake()); });
+}
+const pubAll=(t,s,retain)=>links.forEach(l=>l.pub(t,s,retain));
+function paintConn(){ document.querySelectorAll('.conn').forEach(e=>{ const up=isUp(); e.classList.toggle('up',up); e.textContent=up?'Bağlı':'Bağlanıyor…'; }); }
+
+// ---------------------------------------------------------------- ortak çizimler
+function ayahHTML(q,fill){
+  if(!q.ayet) return '';
+  return '<div class="ayahs">'+q.ayet.map(a=>'<figure class="ayah" style="margin:0"><span class="ar" dir="rtl" lang="ar">'+arText(a.ar,fill)+'</span>'+
+    '<figcaption><span class="ref">'+esc(a.ref)+'</span>'+(a.meal?'<div class="meal">“'+mix(a.meal)+'”</div>':'')+'</figcaption></figure>').join('')+'</div>';
+}
+function optsHTML(q,o){
+  // o: {tag:'button'|'div', dist, correct, picked, locked}
+  const n=q.siklar.length, total=o.dist?o.dist.reduce((a,b)=>a+b,0):0;
+  return '<div class="opts n'+n+(o.locked?' locked':'')+'">'+q.siklar.map((s,k)=>{
+    const ar=isAr(s), cls='opt'+(o.correct!=null?(k===o.correct?' yes':' no'):'')+(o.picked===k?' picked':'');
+    const inner='<span class="mk">'+SHAPES[k]+'<i>'+LET[k]+'</i></span><span class="txt'+(ar?' arx':'')+'"'+(ar?' dir="rtl" lang="ar"':'')+'>'+(ar?esc(s):mix(s))+'</span>'+
+      (o.dist?'<span class="cnt">'+o.dist[k]+'</span><span class="bar" data-w="'+(total?Math.round(o.dist[k]/total*100):0)+'"></span>':'')+
+      (o.correct===k?TICK:'');
+    const lab=LET[k]+' şıkkı';
+    return o.tag==='button'
+      ? '<button class="'+cls+'" style="--oc:var(--o'+k+')" data-k="'+k+'" aria-label="'+lab+'"'+(o.locked?' disabled':'')+'>'+inner+'</button>'
+      : '<div class="'+cls+'" style="--oc:var(--o'+k+')">'+inner+'</div>';
+  }).join('')+'</div>';
+}
+const growBars=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('.opt .bar').forEach(b=>b.style.width=b.dataset.w+'%')));
+const cardHTML=q=>'<div class="card rise" style="animation-delay:.25s"><h3>Açıklama</h3><p>'+mix(q.aciklama)+'</p></div>';
+const fill=q=>q.ayet&&q.ayet.some(a=>/ـ{3,}/.test(a.ar))&&isAr(q.siklar[q.dogru])?q.siklar[q.dogru]:null;
+
+// ---------------------------------------------------------------- açılış
+let verifyKey=null, signKey=null;
+const kp=$('#keypanel'), kpIn=$('#kp-in'), kpMsg=$('#kp-msg');
+async function claim(d){
+  try{
+    const k=await crypto.subtle.importKey('jwk',{...CFG.key,d,ext:true},ALG,false,['sign']);
+    const probe=enc.encode('kgs');
+    if(!await crypto.subtle.verify(SIG,verifyKey,await crypto.subtle.sign(SIG,k,probe),probe)) return false;
+    signKey=k; return true;
+  }catch(e){ return false; }
+}
+(async function boot(){
+  if(!window.crypto||!crypto.subtle||!window.WebSocket){ app.innerHTML='<div class="center" style="padding:2rem"><h2>Bu tarayıcı desteklenmiyor</h2><p>Güncel bir tarayıcıyla açın.</p></div>'; return; }
+  try{ const r=await fetch('sinav'+EX+'.json',{cache:'no-cache'}); if(!r.ok) throw 0; D=await r.json(); }
+  catch(e){ app.innerHTML='<div class="center" style="padding:2rem"><h2>Sınav bulunamadı</h2><p class="muted">sinav'+esc(EX)+'.json yüklenemedi.</p></div>'; return; }
+  document.title=D.baslik+' · Kur\'an Arapçası';
+  verifyKey=await crypto.subtle.importKey('jwk',{...CFG.key,ext:true},ALG,false,['verify']);
+  // hoca anahtarı: sayfa bir kez #hoca=ANAHTAR ile açılır; cihaz hatırlar, anahtar adres çubuğundan silinir (#hoca=cik unutturur)
+  let secret=store.get('kgs-hoca');
+  const hm=/hoca=([\w-]+)/.exec(location.hash);
+  if(hm){ secret=hm[1]==='cik'?null:hm[1]; try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){} }
+  if(secret && await claim(secret)){ store.set('kgs-hoca',secret); Host(); }
+  else { if(hm) store.set('kgs-hoca',null); Student(); }
+  // anahtarı adres yerine elle girmek için: Shift+H
+  document.addEventListener('keydown',e=>{
+    if(!kp.hidden){ if(e.key==='Escape') kp.hidden=true; return; }
+    if(e.key==='H'&&e.shiftKey&&!signKey&&!(e.target instanceof HTMLInputElement)){ e.preventDefault(); kp.hidden=false; kpIn.value=''; kpIn.focus(); }
+  });
+  $('#kp-form').addEventListener('submit',async e=>{ e.preventDefault(); const v=kpIn.value.trim();
+    if(await claim(v)){ store.set('kgs-hoca',v); location.reload(); } else kpMsg.textContent='Anahtar doğru değil.'; });
+  $('#kp-close').addEventListener('click',()=>kp.hidden=true);
+})();
+
+// ================================================================ HOCA
+function Host(){
+  // #onizle: bütün sorular, doğru şık ve açıklama kartlarıyla tek sayfada (yalnız hoca cihazında; sınav başlamaz)
+  if(/onizle/.test(location.hash)){
+    app.innerHTML='<div class="prev"><h1>'+esc(D.baslik)+' · önizleme</h1>'+D.sorular.map(q=>'<section class="pq"><p class="label">Soru '+q.no+(q.secmeli?' (✂ seçmeli)':'')+', bölüm '+q.bolum+': '+esc(q.bolumAd)+', '+(q.ayet?D.sure.ayet:D.sure.duz)+' sn</p>'+
+      '<div class="revgrid reveal"><div class="left"><div class="qtext">'+mix(q.soru)+'</div>'+ayahHTML(q,fill(q))+optsHTML(q,{tag:'div',correct:q.dogru})+'</div>'+cardHTML(q)+'</div></section>').join('')+'</div>';
+    return;
+  }
+  const SAVE='kgs-oyun-'+ROOM;
+  let G=store.get(SAVE);          // {g, ph, set, i, t0, t1, pl:{id:{n,s,j,a,p}}, ans:{no:{id:[a,ms,p]}}, ban:{}}
+  let shownKey='', pubTimer=0, revealTimer=0, adopted=!!G;
+  const save=()=>store.set(SAVE,G);
+  const list=()=>qlist(G.set);
+  const cur=()=>G.ph==='lobby'||G.ph==='end'?null:list()[G.i];
+  const people=()=>Object.entries(G.pl).filter(([id])=>!G.ban[id]).map(([id,p])=>({id,...p}));
+
+  function fresh(){ G={g:rnd(8),ph:'lobby',set:(G&&G.set)||'tam',i:-1,t0:0,t1:0,pl:{},ans:{},ban:{},seq:0}; adopted=true; save(); }
+
+  // ----- yayın: imzalı durum mesajı (son durum sunucuda saklanır)
+  function snapshot(){
+    const q=cur(), A=q?(G.ans[q.no]||{}):{}, after=G.ph==='rev'||G.ph==='top'||G.ph==='end';
+    const d={x:EX,g:G.g,ph:G.ph,set:G.set,n:list().length,i:G.i,q:q?q.no:0,t0:G.t0,t1:G.t1,now:Date.now(),
+      pl:people().sort((a,b)=>a.j-b.j).map(p=>{ const r=A[p.id]; return [p.id,p.n, G.ph==='q'&&r?p.s-r[2]:p.s, G.ph==='q'?(r?1:0):(after&&r?r[0]:-1), after&&r?r[2]:0]; })};   // soru sürerken puan, o sorunun puanı olmadan gider
+    if(G.ph==='rev'&&q){ d.c=q.dogru; d.dist=q.siklar.map((_,k)=>Object.values(A).filter(r=>r[0]===k).length); }
+    return d;
+  }
+  async function send(){
+    pubTimer=0; if(!isUp()) return;
+    const d=JSON.stringify(snapshot());
+    const g=b64(await crypto.subtle.sign(SIG,signKey,enc.encode(d)));
+    pubAll(T_STATE,JSON.stringify({d,g}),true);
+  }
+  const pub=(now)=>{ if(now){ clearTimeout(pubTimer); send(); } else if(!pubTimer) pubTimer=setTimeout(send,150); };
+  setInterval(()=>{ if(G) pub(true); },12000);   // düzenli tekrar: sunucuda bozulan ya da kaybolan son durum yenilenir
+
+  // ----- akış
+  function begin(){ G.ph='q'; const q=cur(); G.t0=Date.now(); G.t1=G.t0+durOf(q); G.ans[q.no]=G.ans[q.no]||{}; people().forEach(p=>{G.pl[p.id].p=0;}); save(); pub(true); view(); }
+  function start(){ if(G.ph!=='lobby') return; G.i=0; begin(); }
+  function reveal(){
+    if(G.ph!=='q') return; clearTimeout(revealTimer);
+    const q=cur(), A=G.ans[q.no]||{};
+    people().forEach(p=>{ const r=A[p.id]; G.pl[p.id].p=r?r[2]:0; });
+    G.ph='rev'; save(); pub(true); view();
+  }
+  function next(){
+    if(G.ph==='lobby') return start();
+    if(G.ph==='q') return;                 // soru sürerken boşluk bir şey yapmaz; erken açmak için R
+    if(G.ph==='rev'){
+      if(G.i>=list().length-1){ G.ph='end'; save(); pub(true); view(); return; }
+      if((G.i+1)%CFG.every===0){ G.ph='top'; save(); pub(true); view(); return; }
+      G.i++; return begin();
+    }
+    if(G.ph==='top'){ G.i++; return begin(); }
+  }
+  function allIn(){ const q=cur(); if(!q) return false; const A=G.ans[q.no]||{}, ps=people(); return ps.length>0 && ps.every(p=>A[p.id]); }
+
+  // ----- gelen mesajlar
+  function addPlayer(id,n){
+    if(typeof id!=='string'||!/^[\w-]{4,24}$/.test(id)||G.ban[id]) return false;
+    n=String(n||'').replace(/\s+/g,' ').trim().slice(0,16); if(!n) return false;
+    if(!G.pl[id]){ if(Object.keys(G.pl).length>=200) return false; G.pl[id]={n,s:0,p:0,j:++G.seq}; }
+    else G.pl[id].n=n;
+    return true;
+  }
+  async function onMsg(t,m,retained){
+    let o; try{ o=JSON.parse(m); }catch(e){ return; }
+    if(t===T_STATE){
+      // yerel kayıt yoksa (başka tarayıcı / temizlenmiş cihaz): sunucudaki son durumdan devam et, puanlar kaybolmaz
+      if(adopted||!o||!o.d) return;
+      let d; try{ d=JSON.parse(o.d); }catch(e){ return; }
+      if(!await crypto.subtle.verify(SIG,verifyKey,unb64(o.g),enc.encode(o.d)).catch(()=>false)) return;
+      if(adopted||Date.now()-d.now>CFG.fresh) return;
+      G={g:d.g,ph:d.ph,set:d.set,i:d.i,t0:d.t0,t1:d.t1,pl:{},ans:{},ban:{},seq:0};
+      d.pl.forEach(([id,n,s,a,p])=>{ G.pl[id]={n,s,p,j:++G.seq}; if(d.ph==='q'&&a){ (G.ans[d.q]=G.ans[d.q]||{})[id]=[-1,0,0]; } });
+      adopted=true; clearTimeout(adoptTimer); save(); tick(); pub(true); view(); return;
+    }
+    if(!G) return;
+    if(t===T_JOIN){ if(o&&addPlayer(o.p,o.n)){ save(); pub(); view(); } return; }
+    if(t===T_ANS){
+      const q=cur(), now=Date.now();
+      if(!o||o.g!==G.g||G.ph!=='q'||!q||o.q!==q.no||now>G.t1) return;     // süresi geçen ya da başka soruya ait cevap sayılmaz
+      const a=+o.a; if(!(a>=0&&a<q.siklar.length)) return;
+      if(!addPlayer(o.p,o.n)) return;
+      const A=G.ans[q.no]=G.ans[q.no]||{};
+      if(A[o.p]) { pub(); return; }                                            // öğrenci başına tek cevap (iki sunucudan gelen kopya da)
+      const ms=now-G.t0, p=a===q.dogru?points(ms,durOf(q)):0;
+      A[o.p]=[a,ms,p]; G.pl[o.p].s+=p; save(); pub(); patch();
+      if(allIn()){ clearTimeout(revealTimer); revealTimer=setTimeout(reveal,700); }
+    }
+  }
+  let adoptTimer=0;
+  connect([T_STATE,T_JOIN,T_ANS],onMsg,up=>{ if(up&&adopted) pub(true); });
+  if(!G){ adoptTimer=setTimeout(()=>{ if(!adopted){ fresh(); pub(true); view(); } },3000); }
+
+  // ----- zaman
+  function tick(){
+    if(!G) return;
+    if(G.ph==='q'){
+      const left=G.t1-Date.now();
+      if(left<=0) return reveal();
+      const q=cur(), dur=durOf(q), c=$('#clock');
+      if(c){ const s=Math.ceil(left/1000); c.querySelector('b').textContent=s; c.classList.toggle('low',s<=5);
+        c.querySelector('.run').style.strokeDashoffset=String(100*(1-left/dur)); }
+    }
+  }
+  setInterval(tick,200);
+
+  // ----- çizim
+  function view(){
+    if(!G){ app.innerHTML='<div class="host"><div></div><div class="center"><p class="muted dots">Sınav yükleniyor</p></div><div></div></div>'; return; }
+    const q=cur(), key=G.g+G.ph+G.i;
+    if(key===shownKey){ patch(); return; }
+    shownKey=key;
+    const L=list(), keys='<span class="keys"><kbd>Boşluk</kbd> / <kbd>→</kbd> ilerle · <kbd>R</kbd> cevabı aç · <kbd>F</kbd> tam ekran</span>';
+    const sec=q?'<p class="label">Bölüm '+q.bolum+': '+esc(q.bolumAd)+'</p>':'';
+    const qn=(G.ph==='lobby'||G.ph==='end')?'':'<span class="qn"><b>'+(G.i+1)+'</b> / '+L.length+'</span>';
+    const prog=(G.ph==='lobby')?0:G.ph==='end'?100:Math.round((G.i+(G.ph==='q'?0:1))/L.length*100);
+    let top='', body='', btns='';
+    if(G.ph==='lobby'){
+      const full=qlist('tam').length, short=qlist('kisa').length;
+      top='<p class="label">Kur\'an Arapçası</p>';
+      body='<div class="lobby"><div class="copy">'+
+        '<div><h1>'+esc(D.baslik)+'</h1><p class="sub">'+esc(D.alt)+'</p></div>'+
+        '<div class="sets" role="group" aria-label="Sınav uzunluğu">'+
+          '<button class="set" data-set="tam" aria-pressed="'+(G.set==='tam')+'"><b>Tam sınav</b><span>'+full+' soru</span></button>'+
+          (short<full?'<button class="set" data-set="kisa" aria-pressed="'+(G.set==='kisa')+'"><b>Kısa sınav</b><span>'+short+' soru</span></button>':'')+
+        '</div>'+
+        '<div class="joinbox"><p class="join">Telefonunla katıl: QR kodu okut ya da bu adresi aç</p><div class="addr">'+esc(SHORT)+'</div></div>'+
+        '</div><figure class="qrf"><div class="qr" id="qr"></div></figure></div>'+
+        '<div class="players" id="players"></div>';
+      btns='<button class="btn" id="go">Sınavı başlat</button>';
+    } else if(G.ph==='q'){
+      top=sec+qn;
+      body='<div class="qhead"><div class="qtext">'+mix(q.soru)+'</div>'+
+          '<div class="timer"><div class="answered" id="answered"></div><div class="clock" id="clock">'+
+            starSVG('','<path class="trk" d="'+STAR8+'"/><path class="run" pathLength="100" d="'+STAR8+'"/>')+'<b></b></div></div>'+
+        '</div>'+ayahHTML(q)+optsHTML(q,{tag:'div'});
+      btns='<button class="btn" id="rv">Cevabı aç</button>';
+    } else if(G.ph==='rev'){
+      const s=snapshot();
+      top=sec+qn;
+      body='<div class="revgrid reveal"><div class="left"><div class="qtext">'+mix(q.soru)+'</div>'+ayahHTML(q,fill(q))+
+        optsHTML(q,{tag:'div',dist:s.dist,correct:q.dogru})+'<p class="muted" id="answered2"></p></div>'+cardHTML(q)+'</div>';
+      btns='<button class="btn" id="nx">'+(G.i>=L.length-1?'Sonuçları göster':((G.i+1)%CFG.every===0?'Sıralamayı göster':'Sonraki soru'))+'</button>';
+    } else if(G.ph==='top'){
+      const r=ranked(people()).slice(0,5);
+      top='<p class="label">'+(G.i+1)+'. sorudan sonra</p>'+qn;
+      body='<div class="board"><h2>İlk beş</h2>'+(r.length?r.map((p,k)=>'<div class="row rise'+(p.rk===1?' r1':'')+'" style="animation-delay:'+(k*.12)+'s"><span class="rk">'+p.rk+'</span><span class="nm">'+esc(p.n)+'</span><span class="sc">'+fmt(p.s)+'</span></div>').join(''):'<p class="muted">Henüz katılan yok.</p>')+'</div>';
+      btns='<button class="btn" id="nx">Sonraki soru</button>';
+    } else if(G.ph==='end'){
+      const r=ranked(people()), pod=[r[1],r[0],r[2]];
+      top='<p class="label">'+esc(D.baslik)+': sonuç</p>';
+      body='<div class="center" style="margin:0 auto"><h2 style="font-size:2.8rem">Kürsü</h2></div><div class="podium">'+pod.map((p,k)=>{ const c=['p2','p1','p3'][k];
+          return '<div class="pod '+c+(p?'':' empty')+'">'+(c==='p1'&&p?starSVG('',''+'<path d="'+STAR8+'" fill="currentColor"/>'):'')+(p?'<span class="nm">'+esc(p.n)+'</span><span class="sc">'+fmt(p.s)+' puan</span>':'<span class="nm">&nbsp;</span><span class="sc">&nbsp;</span>')+'<div class="blk">'+(p?p.rk:'')+'</div></div>'; }).join('')+'</div>'+
+        (r.length>3?'<div class="rest">'+r.slice(3).map(p=>'<span>'+p.rk+'. '+esc(p.n)+', '+fmt(p.s)+'</span>').join('')+'</div>':'');
+      btns='';
+    }
+    app.innerHTML='<div class="host"><div class="top">'+top+'</div><div class="prog"><i style="width:'+prog+'%"></i></div><div class="stage">'+body+'</div>'+
+      '<div class="foot">'+keys+'<span class="conn"></span>'+(G.ph!=='lobby'?'<button class="btn ghost" id="again">Yeni sınav</button>':'')+btns+'<button class="btn ghost" id="fs" title="Tam ekran (F)">Tam ekran</button></div></div>';
+    paintConn(); patch(); tick();
+    if(G.ph==='rev') growBars();
+    if(G.ph==='lobby') drawQR();
+    const on=(id,f)=>{ const e=document.getElementById(id); if(e) e.addEventListener('click',f); };
+    on('go',start); on('rv',reveal); on('nx',next); on('fs',fullscreen);
+    on('again',()=>{ if(confirm(G.ph==='end'?'Yeni bir sınav başlasın mı? Bu sınavın sonuçları silinir.':'Sınav yarıda bırakılıp yeni bir sınav açılsın mı? Bu sınavın puanları silinir.')){ fresh(); pub(true); view(); } });
+    document.querySelectorAll('.set').forEach(b=>b.addEventListener('click',()=>{ G.set=b.dataset.set; save(); pub(); shownKey=''; view(); }));
+  }
+  function patch(){
+    if(!G) return;
+    const ps=people();
+    const pe=$('#players');
+    if(pe){
+      const have=new Set([...pe.querySelectorAll('.chip')].map(c=>c.dataset.id));
+      const want=ps.sort((a,b)=>a.j-b.j);
+      if(!pe.dataset.ok||want.length!==have.size||want.some(p=>!have.has(p.id))||want.some(p=>pe.querySelector('[data-id="'+p.id+'"]').textContent!==p.n)){
+        pe.dataset.ok=1; pe.innerHTML='<span class="lbl">Katılanlar<b>'+want.length+'</b></span>'+(want.length?'':'<span class="muted">QR kodu okutanlar burada görünecek.</span>');
+        want.forEach(p=>{ const c=document.createElement('button'); c.className='chip'; c.dataset.id=p.id; c.textContent=p.n; c.title='Çıkar';
+          c.addEventListener('click',()=>{ if(confirm('“'+p.n+'” sınavdan çıkarılsın mı?')){ G.ban[p.id]=1; save(); pub(); patch(); } }); pe.appendChild(c); });
+      }
+    }
+    const q=cur(), A=q?(G.ans[q.no]||{}):{}, n=ps.filter(p=>A[p.id]).length;
+    const ae=$('#answered'); if(ae) ae.innerHTML='<b>'+n+' / '+ps.length+'</b>cevap verdi';
+    const a2=$('#answered2'); if(a2) a2.textContent=n+' / '+ps.length+' kişi cevap verdi';
+  }
+  let qrFor='';
+  function drawQR(){
+    const box=$('#qr'); if(!box) return;
+    const go=()=>{ try{ const qr=qrcode(0,'M'); qr.addData(LINK); qr.make(); box.innerHTML=qr.createSvgTag({cellSize:4,margin:1,scalable:true}).replace(/fill="black"/g,'fill="currentColor"'); qrFor=LINK; }catch(e){} };
+    if(window.qrcode) go(); else setTimeout(drawQR,300);
+  }
+  function fullscreen(){ const d=document; if(!d.fullscreenElement) d.documentElement.requestFullscreen&&d.documentElement.requestFullscreen().catch(()=>{}); else d.exitFullscreen&&d.exitFullscreen(); }
+  document.addEventListener('keydown',e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey||!kp.hidden||!G) return;
+    if(e.target instanceof HTMLInputElement) return;
+    if(e.key==='Enter'&&e.target instanceof HTMLButtonElement) return;
+    if(e.key===' '||e.key==='ArrowRight'||e.key==='PageDown'||e.key==='Enter'){ if(e.key===' '&&e.target instanceof HTMLButtonElement) e.target.blur(); e.preventDefault(); next(); }
+    else if(e.key==='r'||e.key==='R'){ e.preventDefault(); reveal(); }
+    else if(e.key==='f'||e.key==='F'){ e.preventDefault(); fullscreen(); }
+  });
+  if(G){ if(G.ph==='q'&&Date.now()>=G.t1) reveal(); }
+  view();
+}
+
+// ================================================================ ÖĞRENCİ
+function Student(){
+  let me=store.get('kgs-ben');                        // {id, n}: yenilemede kimlik kaybolmaz
+  if(!me||!me.id) me={id:rnd(10),n:''};
+  let S=null, lastNow=0, off=0, offKnown=false, editing=!me.n, shownKey='', joinAt=0, ansAt=0;
+  const mine=()=>store.get('kgs-cvp-'+ROOM)||{};    // {g, q:{no:a}}
+  const setMine=(g,no,a)=>{ let m=mine(); if(m.g!==g) m={g,q:{}}; m.q[no]=a; store.set('kgs-cvp-'+ROOM,m); };
+  const myAns=no=>{ const m=mine(); return S&&m.g===S.g&&m.q[no]!=null?m.q[no]:null; };
+  const live=()=>S&&Date.now()-(S.now+off)<CFG.fresh;
+  const meIn=()=>S&&S.pl.find(p=>p[0]===me.id);
+  const deadline=()=>S.t1+off;
+
+  async function onMsg(t,m,retained){
+    if(t!==T_STATE) return;
+    let o,d; try{ o=JSON.parse(m); d=JSON.parse(o.d); }catch(e){ return; }
+    if(!(d.now>lastNow)) return;
+    if(!await crypto.subtle.verify(SIG,verifyKey,unb64(o.g),enc.encode(o.d)).catch(()=>false)) return;   // imzasız / yanlış imzalı: yok say
+    if(!(d.now>lastNow)) return;
+    lastNow=d.now;
+    // saat farkı: canlı gelen mesajdan ölçülür; sunucuda bekleyen eski mesaj için saatlerin denk olduğu varsayılır
+    if(!retained){ off=Date.now()-d.now; offKnown=true; } else if(!offKnown) off=0;
+    S=d; sync(); view();
+  }
+  // hoca ekranı adımı veya cevabı almadıysa yeniden gönder (hoca sayfayı yenilemiş olabilir)
+  function sync(){
+    if(!S||!me.n||!live()) return;
+    const p=meIn(), now=Date.now();
+    if(!p&&S.ph!=='end'&&now-joinAt>2500){ joinAt=now; pubAll(T_JOIN,JSON.stringify({g:S.g,p:me.id,n:me.n})); }
+    if(S.ph==='q'){ const a=myAns(S.q); if(a!=null&&(!p||!p[3])&&now<deadline()&&now-ansAt>2000){ ansAt=now; sendAns(a); } }
+  }
+  setInterval(sync,1500);
+  const sendAns=a=>pubAll(T_ANS,JSON.stringify({g:S.g,p:me.id,n:me.n,q:S.q,a}));
+  connect([T_STATE],onMsg,up=>{ if(up){ joinAt=0; sync(); } });
+
+  function rankOf(){ const r=ranked(S.pl.map((p,k)=>({id:p[0],n:p[1],s:p[2],j:k}))); return {r,mine:r.find(p=>p.id===me.id)}; }
+  function bar(){ const p=S&&live()&&meIn(); return '<div class="phbar"><span class="me">'+esc(me.n||D.baslik)+'</span>'+(p?'<span class="pts">'+fmt(p[2])+'<small>puan</small></span>':'')+'<span class="conn" title="Bağlantı"></span></div>'; }
+
+  function view(){
+    const q=S&&S.q?byNo(S.q):null, a=q?myAns(q.no):null;
+    const ph=editing?'name':!live()||(S.q&&!q)?'none':S.ph;
+    const key=ph+'|'+(S?S.g+S.i:'')+'|'+(a!=null)+'|'+(ph==='lobby'?S.pl.length:'');
+    if(key===shownKey){ tickS(); return; }
+    shownKey=key;
+    let main='';
+    if(ph==='name'){
+      main='<form class="form" id="nf"><p class="label">'+esc(D.baslik)+', '+esc(D.alt)+'</p><h1>Takma adın</h1>'+
+        '<input id="nm" maxlength="16" autocomplete="off" autocapitalize="words" enterkeyhint="go" value="'+esc(me.n)+'" placeholder="ör. Yıldız" required>'+
+        '<p class="muted">Yalnızca bir takma ad yeter; başka bilgi istenmez. Ad, sıralamada herkese görünür.</p>'+
+        '<button class="btn" type="submit">Katıl</button></form>';
+    } else if(ph==='none'){
+      main='<div class="wait">'+starSVG()+'<h2>Sınav henüz başlamadı</h2><p class="muted">Hoca sınavı açınca bu ekran kendiliğinden değişir<span class="dots"></span></p><button class="link" id="ed">Adını değiştir</button></div>';
+    } else if(ph==='lobby'){
+      main='<div class="wait">'+starSVG()+'<p class="label">'+esc(D.baslik)+', '+esc(D.alt)+'</p><h2>Hazırsın, '+esc(me.n)+'</h2><p class="muted">'+(meIn()?'Hoca başlatınca ilk soru burada açılacak':'Katılıyorsun')+'<span class="dots"></span></p><p class="muted">Odada '+S.pl.length+' kişi var.</p><button class="link" id="ed">Adını değiştir</button></div>';
+    } else if(ph==='q'){
+      main='<p class="label">Soru '+(S.i+1)+' / '+S.n+', bölüm '+q.bolum+'</p><div class="tbar"><i id="tb"></i></div>'+
+        '<div class="qtext">'+mix(q.soru)+'</div>'+ayahHTML(q)+optsHTML(q,{tag:'button',picked:a,locked:a!=null})+
+        (a!=null?'<p class="muted" style="text-align:center">Cevabın gönderildi. Süre bitince sonuç gelecek.</p>':'');
+    } else if(ph==='rev'){
+      const p=meIn(), pts=p?p[4]:0, got=p?p[3]:-1, ok=got===S.c;
+      const res=got<0&&a==null?'<div class="result none">Cevap vermedin<span class="big">0</span></div>'
+        :got<0?'<div class="result none"><span>Cevabın süre içinde ulaşmadı<small>Doğru cevap '+LET[S.c]+' şıkkı.</small></span><span class="big">0</span></div>'
+        :ok?'<div class="result ok"><span>Doğru!<small>Hızlı cevap daha çok puan getirir.</small></span><span class="big">+'+fmt(pts)+'</span></div>'
+        :'<div class="result bad"><span>Yanlış<small>Doğru cevap '+LET[S.c]+' şıkkı.</small></span><span class="big">0</span></div>';
+      const {mine:mr}=rankOf();
+      main='<p class="label">Soru '+(S.i+1)+' / '+S.n+'</p>'+res+(mr?'<p class="standing">Toplam <b>'+fmt(mr.s)+'</b> puan, <b>'+mr.rk+'.</b> sıradasın</p>':'')+
+        '<div class="qtext">'+mix(q.soru)+'</div>'+ayahHTML(q,fill(q))+'<div class="reveal">'+optsHTML(q,{tag:'div',dist:S.dist,correct:S.c,picked:got>=0?got:a})+'</div>'+cardHTML(q);
+    } else if(ph==='top'||ph==='end'){
+      const {r,mine:mr}=rankOf(), lim=ph==='top'?5:3;
+      main=(ph==='end'?'<div class="wait" style="margin:0"><p class="label">'+esc(D.baslik)+': sonuç</p>'+(mr?'<div class="mybig">'+mr.rk+'.</div><p>'+fmt(mr.s)+' puanla '+r.length+' kişi arasında '+mr.rk+'. oldun.</p>':'<p class="muted">Bu sınava katılmadın.</p>')+'</div><h2 style="font-size:1.5rem">Kürsü</h2>'
+          :'<p class="label">'+(S.i+1)+'. sorudan sonra</p><h2 style="font-size:1.7rem">İlk beş</h2>')+
+        '<div class="board" style="width:100%;margin:0">'+r.slice(0,lim).map(p=>'<div class="row'+(p.id===me.id?' mine':'')+(p.rk===1?' r1':'')+'"><span class="rk">'+p.rk+'</span><span class="nm">'+esc(p.n)+'</span><span class="sc">'+fmt(p.s)+'</span></div>').join('')+
+        (mr&&mr.rk>lim?'<div class="row mine"><span class="rk">'+mr.rk+'</span><span class="nm">'+esc(mr.n)+'</span><span class="sc">'+fmt(mr.s)+'</span></div>':'')+'</div>';
+    }
+    app.innerHTML='<div class="ph">'+bar()+'<main>'+main+'</main></div>';
+    paintConn(); tickS();
+    if(ph==='rev') growBars();
+    const nf=$('#nf');
+    if(nf){ const inp=$('#nm'); if(!me.n) inp.focus();
+      nf.addEventListener('submit',e=>{ e.preventDefault(); const n=inp.value.replace(/\s+/g,' ').trim().slice(0,16); if(!n) return;
+        me.n=n; store.set('kgs-ben',me); editing=false; joinAt=0; if(S&&live()&&S.ph!=='end'){ joinAt=Date.now(); pubAll(T_JOIN,JSON.stringify({g:S.g,p:me.id,n:me.n})); } shownKey=''; view(); }); }
+    const ed=$('#ed'); if(ed) ed.addEventListener('click',()=>{ editing=true; shownKey=''; view(); });
+    document.querySelectorAll('button.opt').forEach(b=>b.addEventListener('click',()=>{
+      if(!S||S.ph!=='q'||myAns(S.q)!=null||Date.now()>=deadline()) return;
+      const k=+b.dataset.k; setMine(S.g,S.q,k); ansAt=Date.now(); sendAns(k); if(navigator.vibrate) navigator.vibrate(30); shownKey=''; view();
+    }));
+  }
+  function tickS(){
+    const tb=$('#tb'); if(!tb||!S||S.ph!=='q') return;
+    const q=byNo(S.q), left=deadline()-Date.now(), f=Math.max(0,Math.min(1,left/durOf(q)));
+    tb.style.transform='scaleX('+f+')'; tb.style.background=left<5000?'var(--coral)':'';
+    if(left<=0) document.querySelectorAll('button.opt').forEach(b=>b.disabled=true);
+  }
+  setInterval(()=>{ tickS(); if(S&&!live()&&shownKey.indexOf('none')!==0&&!editing){ shownKey=''; view(); } },250);
+  view();
+}
+})();
+</script>
+</body>
+</html>

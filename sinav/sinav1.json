@@ -1,0 +1,580 @@
+{
+ "baslik": "Tekrar sınavı 1",
+ "alt": "Ders 1–7",
+ "sure": {
+  "duz": 20,
+  "ayet": 30
+ },
+ "sorular": [
+  {
+   "no": 1,
+   "bolum": 1,
+   "bolumAd": "Kelime türü ve belirlilik",
+   "ders": "1, 6",
+   "secmeli": false,
+   "soru": "كَبِيرٌ (büyük) hangi kelime türüdür?",
+   "siklar": [
+    "İsim",
+    "Fiil",
+    "Harf"
+   ],
+   "dogru": 0,
+   "aciklama": "Arapçada kelime üç türdür: isim, fiil, harf. Sıfat isimdir; zamir ve işaret ismi de öyle."
+  },
+  {
+   "no": 2,
+   "bolum": 1,
+   "bolumAd": "Kelime türü ve belirlilik",
+   "ders": "1, 6",
+   "secmeli": false,
+   "soru": "Hangisi yanlış yazılmış?",
+   "siklar": [
+    "رَسُولٌ",
+    "الرَّسُولُ",
+    "الرَّسُولٌ",
+    "رَسُولُ اللَّهِ"
+   ],
+   "dogru": 2,
+   "aciklama": "Bir isim aynı anda hem ال hem tenvin almaz. ال gelince tenvin düşer: رَسُولٌ (bir elçi) → الرَّسُولُ (o elçi)."
+  },
+  {
+   "no": 3,
+   "bolum": 1,
+   "bolumAd": "Kelime türü ve belirlilik",
+   "ders": "1, 6",
+   "secmeli": false,
+   "ayet": [
+    {
+     "ar": "وَمَا مُحَمَّدٌ إِلَّا رَسُولٌ",
+     "ref": "Âl-i İmrân, 144"
+    }
+   ],
+   "soru": "Ayetteki مُحَمَّدٌ belirli mi, belirsiz mi?",
+   "siklar": [
+    "Belirli",
+    "Belirsiz"
+   ],
+   "dogru": 0,
+   "aciklama": "Özel isim tek bir kişiyi gösterir, bu yüzden hep belirlidir. Tenvin alsa da belirsiz olmaz."
+  },
+  {
+   "no": 4,
+   "bolum": 1,
+   "bolumAd": "Kelime türü ve belirlilik",
+   "ders": "1, 6",
+   "secmeli": false,
+   "soru": "“Allah'ın elçisi” Arapçada nasıl yazılır?",
+   "siklar": [
+    "الرَّسُولُ اللَّهِ",
+    "رَسُولٌ اللَّهِ",
+    "رَسُولُ اللَّهِ",
+    "اللَّهِ رَسُولُ"
+   ],
+   "dogru": 2,
+   "aciklama": "İzafette önce tamlanan (muzâf), sonra tamlayan (muzâfun ileyh) gelir. Muzâf ne ال ne tenvin alır; belirliliğini tamlayandan alır. Ayette: وَاعْلَمُوا أَنَّ فِيكُمْ رَسُولَ اللَّهِ (Hucurât, 7)."
+  },
+  {
+   "no": 5,
+   "bolum": 1,
+   "bolumAd": "Kelime türü ve belirlilik",
+   "ders": "1, 6",
+   "secmeli": false,
+   "soru": "Hangisi belirsiz (nekre)?",
+   "siklar": [
+    "هُوَ",
+    "هَٰذَا",
+    "الَّذِينَ",
+    "خَاشِعُونَ"
+   ],
+   "dogru": 3,
+   "aciklama": "Belirli isim altı türdür: özel isim, ال, izafet, zamir, işaret ismi, ism-i mevsûl. هُوَ, هَٰذَا ve الَّذِينَ doğuştan belirlidir. خَاشِعُونَ'da (huşû duyanlar) hiçbir belirlilik işareti yok (Mü'minûn, 2)."
+  },
+  {
+   "no": 6,
+   "bolum": 1,
+   "bolumAd": "Kelime türü ve belirlilik",
+   "ders": "1, 6",
+   "secmeli": false,
+   "ayet": [
+    {
+     "ar": "فِيهَا مِصْبَاحٌ ۖ الْمِصْبَاحُ فِي زُجَاجَةٍ",
+     "ref": "Nûr, 35"
+    }
+   ],
+   "soru": "Kandil önce مِصْبَاحٌ, sonra الْمِصْبَاحُ diye geçiyor. Neden?",
+   "siklar": [
+    "İlk anışta “bir kandil”, ikincide artık bilinen “o kandil”",
+    "İkincisi çoğul",
+    "İkincisi dişil",
+    "Anlam farkı yok"
+   ],
+   "dogru": 0,
+   "aciklama": "Yeni bir şey ilk kez tenvinle (belirsiz) gelir. Artık bilindiği için ikinci kez ال ile (belirli) gelir."
+  },
+  {
+   "no": 7,
+   "bolum": 2,
+   "bolumAd": "Cinsiyet",
+   "ders": "2",
+   "secmeli": false,
+   "soru": "Hangisi dişil DEĞİL?",
+   "siklar": [
+    "يَدٌ (el)",
+    "شَجَرَةٌ (ağaç)",
+    "رَجُلٌ (adam)",
+    "أُمٌّ (anne)"
+   ],
+   "dogru": 2,
+   "aciklama": "Bir isim üç durumda dişildir: anlamı dişi (أُمّ), sonu ة (شَجَرَة), çift organ (يَد). Bunlara girmeyen isim erildir: رَجُل."
+  },
+  {
+   "no": 8,
+   "bolum": 2,
+   "bolumAd": "Cinsiyet",
+   "ders": "2",
+   "secmeli": false,
+   "ayet": [
+    {
+     "ar": "وَإِذْ قُلْنَا ادْخُلُوا ـــــ الْقَرْيَةَ",
+     "ref": "Bakara, 58"
+    }
+   ],
+   "soru": "“Bu şehre girin.” Boşluğa hangisi gelir?",
+   "siklar": [
+    "هَٰذَا",
+    "هَٰذِهِ"
+   ],
+   "dogru": 1,
+   "aciklama": "İşaret ismi ismin cinsiyetine uyar. قَرْيَة'nin sonunda ة var, dişil: هَٰذِهِ. Eril isimde هَٰذَا gelir: هَٰذَا الْقُرْآنُ."
+  },
+  {
+   "no": 9,
+   "bolum": 3,
+   "bolumAd": "Sayı",
+   "ders": "3",
+   "secmeli": false,
+   "soru": "رَجُلَانِ ile رَجُلَيْنِ arasındaki fark ne?",
+   "siklar": [
+    "Biri iki, biri çok adam",
+    "Biri belirli, biri belirsiz",
+    "Anlam aynı; fark kelimenin cümledeki görevi",
+    "Biri eril, biri dişil"
+   ],
+   "dogru": 2,
+   "aciklama": "İkisi de “iki adam”. ـَانِ ile ـَيْنِ arasındaki seçimi i'râb yapar. Eril çoğulda da aynısı geçerli: ـُونَ / ـِينَ."
+  },
+  {
+   "no": 10,
+   "bolum": 3,
+   "bolumAd": "Sayı",
+   "ders": "3",
+   "secmeli": false,
+   "soru": "رَجُل (adam) kelimesinin çoğulu hangisi?",
+   "siklar": [
+    "رَجُلُونَ",
+    "رَجُلَات",
+    "رِجَال",
+    "رَجُلَانِ"
+   ],
+   "dogru": 2,
+   "aciklama": "Kırık çoğulda ek gelmez, kelimenin kendisi değişir. Kalıbı tahmin edilemez; tekiliyle birlikte ezberlenir. رَجُلُونَ diye bir kelime yok. رَجُلَانِ ise ikildir: “iki adam”."
+  },
+  {
+   "no": 11,
+   "bolum": 3,
+   "bolumAd": "Sayı",
+   "ders": "3",
+   "secmeli": false,
+   "ayet": [
+    {
+     "ar": "قَدْ أَفْلَحَ الْمُؤْمِنُونَ",
+     "ref": "Mü'minûn, 1"
+    }
+   ],
+   "soru": "Ayetteki الْمُؤْمِنُونَ kimleri kapsar?",
+   "siklar": [
+    "Yalnız erkekleri",
+    "Yalnız kadınları",
+    "Kadın erkek bütün müminleri"
+   ],
+   "dogru": 2,
+   "aciklama": "الْمُؤْمِنُونَ eril çoğuldur. Kadın ve erkeklerden oluşan topluluk eril çoğulla anılır. Yalnız kadınlar için الْمُؤْمِنَاتُ denir."
+  },
+  {
+   "no": 12,
+   "bolum": 3,
+   "bolumAd": "Sayı",
+   "ders": "3",
+   "secmeli": true,
+   "ayet": [
+    {
+     "ar": "وَيَضْرِبُ اللَّهُ الْأَمْثَالَ لِلنَّاسِ لَعَلَّهُمْ يَتَذَكَّرُونَ",
+     "ref": "İbrâhîm, 25"
+    }
+   ],
+   "soru": "يَتَذَكَّرُونَ eril çoğul bir isim mi?",
+   "siklar": [
+    "Evet",
+    "Hayır, fiil"
+   ],
+   "dogru": 1,
+   "aciklama": "ـُونَ ile biten her kelime eril çoğul isim değildir. يَتَذَكَّرُونَ “öğüt alırlar” demek, bir fiildir. Aynı ayette الْأَمْثَال (misaller) de bir kırık çoğul."
+  },
+  {
+   "no": 13,
+   "bolum": 4,
+   "bolumAd": "Çoğul işaret ve zamir",
+   "ders": "4",
+   "secmeli": false,
+   "soru": "هَٰؤُلَاءِ (bunlar) hangi çoğulla kullanılır?",
+   "siklar": [
+    "Yalnız eril çoğulla",
+    "Yalnız dişil çoğulla",
+    "İkisiyle de"
+   ],
+   "dogru": 2,
+   "aciklama": "Çoğulda işaret ismi cinsiyet ayırmaz: هَٰؤُلَاءِ قَوْمٌ مُّجْرِمُونَ ve هَٰؤُلَاءِ بَنَاتِي. Zamir ise ayırır: هُمْ / هُنَّ."
+  },
+  {
+   "no": 14,
+   "bolum": 4,
+   "bolumAd": "Çoğul işaret ve zamir",
+   "ders": "4",
+   "secmeli": false,
+   "ayet": [
+    {
+     "ar": "مِنْهُ آيَاتٌ مُّحْكَمَاتٌ ـــــ أُمُّ الْكِتَابِ",
+     "ref": "Âl-i İmrân, 7"
+    }
+   ],
+   "soru": "“Onlar Kitab'ın anasıdır.” Boşluğa hangi zamir gelir?",
+   "siklar": [
+    "هُمْ",
+    "هُنَّ",
+    "أَنْتُمْ"
+   ],
+   "dogru": 1,
+   "aciklama": "آيَات dişil düzenli çoğul (tekili آيَة). Dişil çoğulun zamiri هُنَّ'dir. Erkekler ya da karışık bir topluluk için هُمْ kullanılır."
+  },
+  {
+   "no": 15,
+   "bolum": 4,
+   "bolumAd": "Çoğul işaret ve zamir",
+   "ders": "4",
+   "secmeli": false,
+   "soru": "كِتَابُكُمْ ne demek?",
+   "siklar": [
+    "kitabım",
+    "kitabınız",
+    "kitapları",
+    "kitabımız"
+   ],
+   "dogru": 1,
+   "aciklama": "Bitişik zamir ismin sonuna yapışır: ـي benim, ـكَ senin, ـنَا bizim, ـكُمْ sizin, ـهُمْ onların. Ayette: رَبِّي وَرَبُّكُمْ, “Rabbim ve Rabbiniz” (Âl-i İmrân, 51)."
+  },
+  {
+   "no": 16,
+   "bolum": 4,
+   "bolumAd": "Çoğul işaret ve zamir",
+   "ders": "4",
+   "secmeli": true,
+   "ayet": [
+    {
+     "ar": "إِنَّا نَحْنُ نَزَّلْنَا الذِّكْرَ",
+     "ref": "Hicr, 9"
+    }
+   ],
+   "soru": "Ayette Allah kendinden neden نَحْنُ (biz) diye söz ediyor?",
+   "siklar": [
+    "Yücelik (tazim) bildirir",
+    "Arapçada “ben” kelimesi yoktur",
+    "Ayet birden çok kişiden söz eder"
+   ],
+   "dogru": 0,
+   "aciklama": "نَحْنُ tek bir zat için de kullanılır; o zaman çokluk değil yücelik bildirir. Allah Tâhâ 14'te أَنَا (ben) da der: إِنَّنِي أَنَا اللَّهُ."
+  },
+  {
+   "no": 17,
+   "bolum": 5,
+   "bolumAd": "İ'râb",
+   "ders": "5",
+   "secmeli": false,
+   "soru": "İ'râb nedir?",
+   "siklar": [
+    "Kelimenin sonundaki işaret; cümledeki görevini gösterir",
+    "Kelimenin başına gelen ال",
+    "Kelimenin kök harfleri",
+    "Kelimenin çoğul eki"
+   ],
+   "dogru": 0,
+   "aciklama": "İ'râb kelimenin sonundaki işarettir ve kelimenin cümledeki görevini gösterir. Tek başına duran kelimede i'râb yoktur; kelime cümleye girince alır."
+  },
+  {
+   "no": 18,
+   "bolum": 5,
+   "bolumAd": "İ'râb",
+   "ders": "5",
+   "secmeli": false,
+   "ayet": [
+    {
+     "ar": "إِنَّمَا يَخْشَى اللَّهَ مِنْ عِبَادِهِ الْعُلَمَاءُ",
+     "ref": "Fâtır, 28",
+     "meal": "Kulları arasında Allah'tan ancak âlimler korkar."
+    }
+   ],
+   "soru": "Korkanın الْعُلَمَاءُ (âlimler) olduğunu ne gösteriyor?",
+   "siklar": [
+    "Cümlenin sonunda gelmesi",
+    "Sonundaki damme (ötre)",
+    "Başındaki ال"
+   ],
+   "dogru": 1,
+   "aciklama": "الْعُلَمَاءُ dammeli: korkan (fâil). اللَّهَ fethalı: korkulan (mef'ûl). Fâil burada en sonda geliyor; görevini sıra değil son hareke gösteriyor. Bu yüzden harekeyi yanlış okumak ayetin anlamını bozar. Buna lahn-ı celî (açık hata) denir."
+  },
+  {
+   "no": 19,
+   "bolum": 5,
+   "bolumAd": "İ'râb",
+   "ders": "5",
+   "secmeli": true,
+   "soru": "Hangisi i'râb işareti DEĞİL?",
+   "siklar": [
+    "أَعُوذُ'daki son ـُ",
+    "الْمُؤْمِنُونَ'daki و",
+    "رَجُلٍ'deki ـٍ",
+    "الْمُؤْمِنُونَ'daki ال"
+   ],
+   "dogru": 3,
+   "aciklama": "İ'râb hep kelimenin sonundadır. Üç türü vardır: kısa hareke (her kelimede), uzun harf ve tenvin (yalnız isimde). ال belirlilik işaretidir, i'râb değildir."
+  },
+  {
+   "no": 20,
+   "bolum": 6,
+   "bolumAd": "Sıfat ve haber",
+   "ders": "6",
+   "secmeli": false,
+   "ayet": [
+    {
+     "ar": "يُوقَدُ مِن شَجَرَةٍ ـــــ",
+     "ref": "Nûr, 35"
+    }
+   ],
+   "soru": "“Mübarek bir ağaçtan yakılır.” Boşluğa hangisi gelir?",
+   "siklar": [
+    "مُبَارَكٍ",
+    "مُبَارَكَةٍ",
+    "الْمُبَارَكَةِ",
+    "مُبَارَكَةٌ"
+   ],
+   "dogru": 1,
+   "aciklama": "Sıfat ismine dört yönde uyar: belirlilik, cinsiyet, sayı, i'râb. شَجَرَةٍ belirsiz, dişil, tekil ve sonu ـٍ; sıfatı da öyle. A cinsiyette, C belirlilikte, D i'râbda uymuyor."
+  },
+  {
+   "no": 21,
+   "bolum": 6,
+   "bolumAd": "Sıfat ve haber",
+   "ders": "6",
+   "secmeli": false,
+   "soru": "“Büyük ev” Arapçada hangisi?",
+   "siklar": [
+    "الْبَيْتُ كَبِيرٌ",
+    "الْبَيْتُ الْكَبِيرُ",
+    "كَبِيرٌ بَيْتٌ",
+    "الْكَبِيرُ الْبَيْتُ"
+   ],
+   "dogru": 1,
+   "aciklama": "Sıfat ismin arkasından gelir ve belirlilikte de ona uyar. الْبَيْتُ كَبِيرٌ ise tamlama değil cümledir: “Ev büyüktür.”"
+  },
+  {
+   "no": 22,
+   "bolum": 6,
+   "bolumAd": "Sıfat ve haber",
+   "ders": "6",
+   "secmeli": false,
+   "ayet": [
+    {
+     "ar": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+     "ref": "Fâtiha, 1"
+    },
+    {
+     "ar": "وَاللَّهُ غَفُورٌ رَّحِيمٌ",
+     "ref": "Âl-i İmrân, 31"
+    }
+   ],
+   "soru": "Hangisinde Allah'tan sonra gelen kelime sıfattır?",
+   "siklar": [
+    "اللَّهِ الرَّحْمَٰنِ",
+    "اللَّهُ غَفُورٌ"
+   ],
+   "dogru": 0,
+   "aciklama": "Besmelede الرَّحْمَٰنِ, اللَّهِ'ye dört yönde uyuyor: ikisi de belirli, eril, tekil ve sonu kesra. Bu bir sıfattır, ortaya bir tamlama çıkar: “Rahmân olan Allah”. Âl-i İmrân 31'de ise اللَّهُ belirli, غَفُورٌ belirsiz. Belirlilikte uyum yok, demek ki bu bir haber. Ortaya bir cümle çıkar: “Allah bağışlayandır.”"
+  },
+  {
+   "no": 23,
+   "bolum": 7,
+   "bolumAd": "Zamir, kök, vezin, mâzî",
+   "ders": "7",
+   "secmeli": false,
+   "soru": "Bir kadına “sen” derken hangisi kullanılır?",
+   "siklar": [
+    "أَنْتَ",
+    "أَنْتِ",
+    "أَنَا",
+    "هِيَ"
+   ],
+   "dogru": 1,
+   "aciklama": "Fark tek harekede: أَنْتَ (fetha) erkeğe, أَنْتِ (kesra) kadına."
+  },
+  {
+   "no": 24,
+   "bolum": 7,
+   "bolumAd": "Zamir, kök, vezin, mâzî",
+   "ders": "7",
+   "secmeli": false,
+   "soru": "كِتَاب · كَاتِب · مَكْتُوب · مَكْتَب: ortak kök hangisi?",
+   "siklar": [
+    "م ك ت",
+    "ك ت ب",
+    "ك ا ت",
+    "ت و ب"
+   ],
+   "dogru": 1,
+   "aciklama": "İsimler de fiiller de üç kök harften türer. Aynı kökten gelen kelimeler bir ailedir; ortak anlam “yazmak”. Arapça sözlükler de kelimeleri köke göre dizer."
+  },
+  {
+   "no": 25,
+   "bolum": 7,
+   "bolumAd": "Zamir, kök, vezin, mâzî",
+   "ders": "7",
+   "secmeli": true,
+   "soru": "كَاتِب hangi vezindedir?",
+   "siklar": [
+    "فِعَال",
+    "فَاعِل",
+    "مَفْعُول",
+    "مَفْعَل"
+   ],
+   "dogru": 1,
+   "aciklama": "Vezin kalıp demektir. Kök harflerin yerine ف ع ل koy, gerisi aynen kalır: ك → ف, ت → ع, ب → ل. Böylece كَاتِب → فَاعِل olur. Ötekiler: كِتَاب → فِعَال, مَكْتُوب → مَفْعُول, مَكْتَب → مَفْعَل."
+  },
+  {
+   "no": 26,
+   "bolum": 7,
+   "bolumAd": "Zamir, kök, vezin, mâzî",
+   "ders": "7",
+   "secmeli": false,
+   "ayet": [
+    {
+     "ar": "خَتَمَ اللَّهُ عَلَىٰ قُلُوبِهِمْ",
+     "ref": "Bakara, 7"
+    }
+   ],
+   "soru": "خَتَمَ (mühürledi) fiilinin zamiri hangisi?",
+   "siklar": [
+    "أَنَا",
+    "هُوَ",
+    "هِيَ",
+    "أَنْتَ"
+   ],
+   "dogru": 1,
+   "aciklama": "Sonunda ek yoksa zamir هُوَ'dir: “o yaptı”. Mâzînin temel biçimi budur: فَعَلَ. Burada yapan Allah."
+  },
+  {
+   "no": 27,
+   "bolum": 7,
+   "bolumAd": "Zamir, kök, vezin, mâzî",
+   "ders": "7",
+   "secmeli": false,
+   "ayet": [
+    {
+     "ar": "قَالَ يَا إِبْلِيسُ مَا مَنَعَكَ أَن تَسْجُدَ لِمَا خَلَقْتُ بِيَدَيَّ",
+     "ref": "Sâd, 75"
+    }
+   ],
+   "soru": "خَلَقْتُ ne demek?",
+   "siklar": [
+    "Ben yarattım",
+    "O yarattı",
+    "Sen yarattın"
+   ],
+   "dogru": 0,
+   "aciklama": "ـتُ (damme) = أَنَا. Konuşan Allah: “İki elimle yarattığım…” Alak 2'de خَلَقَ (“O yarattı”), burada خَلَقْتُ (“Ben yarattım”): aynı fiil, farkı tek bir ek. Ek zamiri içinde taşır, ayrıca أَنَا demeye gerek kalmaz."
+  },
+  {
+   "no": 28,
+   "bolum": 7,
+   "bolumAd": "Zamir, kök, vezin, mâzî",
+   "ders": "7",
+   "secmeli": false,
+   "ayet": [
+    {
+     "ar": "وَقَتَلْتَ نَفْسًا فَنَجَّيْنَاكَ مِنَ الْغَمِّ",
+     "ref": "Tâhâ, 40"
+    }
+   ],
+   "soru": "قَتَلْتَ: kim kime söylüyor?",
+   "siklar": [
+    "Mûsâ: “Ben öldürdüm”",
+    "Allah Mûsâ'ya: “Sen öldürdün”",
+    "Biri bir kadına: “Sen öldürdün”"
+   ],
+   "dogru": 1,
+   "aciklama": "ـتَ (fetha) = أَنْتَ, yani erkeğe “sen”. Kadına söylenseydi ـتِ olurdu. Aynı olayı Mûsâ Kasas 33'te kendisi anlatır: قَتَلْتُ, “ben öldürdüm”."
+  },
+  {
+   "no": 29,
+   "bolum": 7,
+   "bolumAd": "Zamir, kök, vezin, mâzî",
+   "ders": "7",
+   "secmeli": false,
+   "ayet": [
+    {
+     "ar": "فَمَا رَبِحَت تِّجَارَتُهُمْ",
+     "ref": "Bakara, 16",
+     "meal": "Ticaretleri kâr getirmedi."
+    }
+   ],
+   "soru": "رَبِحَتْ (kâr etti) fiilinin zamiri hangisi?",
+   "siklar": [
+    "هُوَ",
+    "هِيَ",
+    "أَنْتِ",
+    "أَنَا"
+   ],
+   "dogru": 1,
+   "aciklama": "ـتْ (sükûn) = هِيَ. Kâr etmeyen تِجَارَة (ticaret); sonunda ة var, dişil. Fiil cansız bir ismin cinsiyetine de uyar."
+  },
+  {
+   "no": 30,
+   "bolum": 7,
+   "bolumAd": "Zamir, kök, vezin, mâzî",
+   "ders": "7",
+   "secmeli": false,
+   "soru": "كَتَبَ “yazdı” demek. “Sen (kadın) yazdın” hangisi?",
+   "siklar": [
+    "كَتَبْتَ",
+    "كَتَبْتِ",
+    "كَتَبْتُ",
+    "كَتَبَتْ"
+   ],
+   "dogru": 1,
+   "aciklama": "Zamir ile ek kafiyelidir: أَنْتِ → كَتَبْتِ. A أَنْتَ (sen, erkek), C أَنَا (ben), D هِيَ (o, kadın)."
+  },
+  {
+   "no": 31,
+   "bolum": 7,
+   "bolumAd": "Zamir, kök, vezin, mâzî",
+   "ders": "7",
+   "secmeli": false,
+   "soru": "بَصُرَ “gördü” demek. “Ben gördüm” hangisi?",
+   "siklar": [
+    "بَصَرْتُ",
+    "بَصُرْتُ",
+    "بَصُرْتَ",
+    "بَصُرَتْ"
+   ],
+   "dogru": 1,
+   "aciklama": "Ortadaki hareke fiille birlikte öğrenilir ve çekimde değişmez; ekler hep aynıdır. Sâmirî de böyle der: بَصُرْتُ بِمَا لَمْ يَبْصُرُوا بِهِ (Tâhâ, 96). A'da orta hareke yanlış, C “sen gördün”, D “o (kadın) gördü”."
+  }
+ ]
+}

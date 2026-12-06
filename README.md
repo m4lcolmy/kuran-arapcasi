@@ -27,7 +27,7 @@ Sunumu açmak için bağlantıya tıklamanız yeterli. Boşluk tuşu ilerletir, 
 
 Dersler arasında, öğrendiklerimizi telefonla cevaplanan canlı bir sınavla tekrar ediyoruz. Her sorudan sonra o noktayı yeniden anlatan bir açıklama kartı gelir.
 
-- Sınav 1 · Ders 1–7 *(hazırlanıyor)*
+- [Sınav 1 · Ders 1–7](https://m4lcolmy.github.io/kuran-arapcasi/sinav/)
 
 ## Kaynaklar
 
