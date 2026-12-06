@@ -755,28 +755,38 @@ kbd{font:500 .8rem/1 var(--f-body);border:1px solid var(--line);border-bottom-wi
   ];
   const q2opts=[['b','Belirsiz'],['o','Özel isim'],['a','ال takısı'],['i','İzafet']];
 
+  // canlı derste (canli/canli.js) telefondaki tıklama oy olur; kartı hoca açar, her şıkkın altında kaç kişinin seçtiği görünür.
+  // Canlı değilken tıklama kartı hemen açar. quizCards: anahtarı "q1-3" olan kartlar (canlı katman buradan açar).
+  const quizCards={};
   function buildQuiz(id,items,opts,render){
     const box=document.getElementById(id); const score=document.querySelector('[data-score="'+id+'"]');
     let done=0, right=0;
     const upd=()=>{ score.textContent = done ? `${right} / ${items.length} doğru` : `0 / ${items.length}`; };
     items.forEach((it,idx)=>{
-      const q=document.createElement('div'); q.className='q';
+      const key=`${id}-${idx}`;
+      const q=document.createElement('div'); q.className='q'; q.dataset.k=key;
       q.innerHTML=render.prompt(it);
       const o=document.createElement('div'); o.className='opts';
       const why=document.createElement('div'); why.className='why'; why.hidden=true; why.innerHTML=render.why(it);
+      let shown=false;
+      // v: değerlendirilecek seçim (null: seçim yok, yalnız doğru cevap gösterilir)
+      function reveal(v){
+        if(shown) return; shown=true;
+        const ok=v===it[1];
+        o.querySelectorAll('button').forEach(x=>{x.disabled=true; x.classList.remove('is-picked'); if(x.dataset.v===it[1]) x.classList.add('is-right');});
+        if(v!=null){ if(!ok) document.getElementById(`${key}-${v}`).classList.add('is-wrong'); q.classList.add(ok?'right':'wrong'); }
+        why.hidden=false;
+        if(v!=null){ done++; if(ok) right++; upd(); }
+        if(render.after) render.after(q,it);
+      }
       opts.forEach(([v,label,color])=>{
-        const b=document.createElement('button'); b.type='button'; b.className='opt'; b.id=`${id}-${idx}-${v}`;
+        const b=document.createElement('button'); b.type='button'; b.className='opt'; b.id=`${key}-${v}`; b.dataset.v=v;
         b.innerHTML=(color?`<span class="dot" style="background:${color}"></span>`:'')+label.replace('ال','<span class="ar" style="font-size:1.15em">ال</span>');
-        b.addEventListener('click',()=>{
-          const ok=v===it[1];
-          o.querySelectorAll('button').forEach(x=>{x.disabled=true; if(x.id.endsWith('-'+it[1])) x.classList.add('is-right');});
-          if(!ok) b.classList.add('is-wrong');
-          q.classList.add(ok?'right':'wrong'); why.hidden=false;
-          done++; if(ok) right++; upd();
-        });
+        b.addEventListener('click',()=>{ if(live&&live.pick&&live.pick(key,v)) return; reveal(v); });
         o.appendChild(b);
       });
       q.append(o,why); box.appendChild(q);
+      quizCards[key]={q,o,why,reveal,get shown(){ return shown; }};
     });
     upd();
   }
@@ -852,7 +862,7 @@ kbd{font:500 .8rem/1 var(--f-body);border:1px solid var(--line);border-bottom-wi
   render();
 
   // --- canlı takip: canli/canli.js (hoca paneli, sınıf kodu, imzalı slayt konumu). Sınıf kodu olmadan açılan deste kendi başına çalışır.
-  live=window.Canli?Canli.deste({lesson:'ders1',setPos}):null;
+  live=window.Canli?Canli.deste({lesson:'ders1',setPos,quizCards}):null;
   if(live) live.moved(i,step,true);
 })();
 </script>

@@ -214,7 +214,10 @@ function sinif(fp,o){
 // Telefon (#sinif=KOD ile, katıl sayfasından gelir): hocanın slaytını izler; hoca sınava geçince telefon da geçer.
 function deste(o){
   let here={i:0,step:0}, impl=null;
-  const api={ moved(k,st,fromP){ here={i:k,step:st}; if(impl) impl.moved(k,st,fromP); } };
+  const api={
+    moved(k,st,fromP){ here={i:k,step:st}; if(impl) impl.moved(k,st,fromP); },
+    pick(k,v){ return !!(impl&&impl.pick(k,v)); }        // alıştırma şıkkına tıklandı: canlı derste true döner (deste kartı kendisi açmaz)
+  };
   if(!destek) return api;
   (async()=>{
     const pill=document.getElementById('live'), panel=document.getElementById('livepanel');
@@ -229,7 +232,9 @@ function deste(o){
     const topic='kgo-'+fp+'/'+o.lesson;
     let on=false, follow=true, last=null, lastT=0, q=Promise.resolve();
     const fresh=d=>d&&d.on&&Date.now()-d.t<FRESH;
-    const room=sinif(fp,{key:host?key:null,konular:[topic],mesaj:hear,durum:up=>{ if(up&&host&&on) push(); paint(); }});
+    // alıştırmalar: hoca kartı açınca durum (açık kartlar, şık sayıları) imzalı ve saklı gider; telefonların oyları imzasız gelir
+    const quiz=o.quizCards||{}, T_Q=topic+'/alistirma', T_V=topic+'/oy';
+    const room=sinif(fp,{key:host?key:null,konular:host?[topic,T_Q,T_V]:[topic,T_Q],mesaj:hear,durum:up=>{ if(up&&host&&on) push(); if(up&&!host) resend(); paint(); }});
 
     function paint(){
       const up=room.up;
@@ -250,6 +255,8 @@ function deste(o){
     }
     const push=()=>{ q=q.then(send).catch(()=>{}); };
     async function hear(t,m){
+      if(t===T_Q) return qHear(m);
+      if(t===T_V) return host&&onVote(m);
       if(t!==topic) return;
       const d=await coz(m,fp);
       if(!d||!(d.t>lastT)) return;
@@ -320,12 +327,101 @@ function deste(o){
     } else if(hfp){
       start(here.i===0);                              // panelden açıldı: canlı kendiliğinden; ilk slaytta kare kod da açılır
     }
+    // ----- alıştırmalar
+    const st=document.createElement('style');
+    st.textContent='.opt.is-picked{border-color:var(--cobalt);box-shadow:inset 0 0 0 1px var(--cobalt);color:var(--cobalt);background:var(--surface)}'+
+      '.opt .oy{display:block;margin-top:.35rem;font:700 .8rem/1 var(--f-body);color:var(--muted);font-variant-numeric:tabular-nums}'+
+      '.opt.is-right .oy{color:var(--ok)} .opt.is-wrong .oy{color:var(--bad)}'+
+      '.q .oyn{font:500 .85rem/1.3 var(--f-body);color:var(--muted);text-align:center} .q .oyn b{color:var(--ink);font-variant-numeric:tabular-nums}';
+    document.head.appendChild(st);
+    const me=ben(), VK='kgs-oy-'+fp+'-'+o.lesson;
+    let mine=store.get(VK); if(!mine||!mine.v||Date.now()-mine.t>FRESH) mine={t:Date.now(),v:{}};   // telefonun kendi oyları
+    let qs={t:0,c:{}}, lastQ=0, qPubT=0, qq=Promise.resolve(), qReady=false;     // qs.c[kart]={a: hocanın açtığı şık, n:{şık:sayı}}
+    const votes={};                                                  // hoca: votes[kart][telefon]=şık (kart açılana dek)
+    const tally=k=>{ const n={}; Object.values(votes[k]||{}).forEach(v=>{ n[v]=(n[v]||0)+1; }); return n; };
+    function badge(k,html){
+      const c=quiz[k]; let b=c.q.querySelector('.oyn');
+      if(!html){ if(b) b.remove(); return; }
+      if(!b){ b=document.createElement('div'); b.className='oyn'; c.q.insertBefore(b,c.why); }
+      b.innerHTML=html;
+    }
+    // açılmış kart: her şıkkın altında kaç kişi seçti, kartın altında doğru sayısı
+    function paintCounts(k,n){
+      const c=quiz[k], total=Object.values(n||{}).reduce((a,b)=>a+b,0);
+      if(!total) return badge(k,'');
+      let ok=0;
+      c.o.querySelectorAll('.opt').forEach(b=>{
+        const x=n[b.dataset.v]||0; if(b.classList.contains('is-right')) ok=x;
+        let s=b.querySelector('.oy'); if(!s){ s=document.createElement('small'); s.className='oy'; b.appendChild(s); }
+        s.textContent=x;
+      });
+      badge(k,'Doğru: <b>'+ok+' / '+total+'</b>');
+    }
+    function markMine(k){ const c=quiz[k], v=mine.v[k]; c.o.querySelectorAll('.opt').forEach(b=>b.classList.toggle('is-picked',b.dataset.v===v)); }
+    // hoca: durumu gönder (açılışta hemen, oy gelince biraz bekleyip toplu)
+    // hoca sayfası açılınca önce sunucudaki saklı durumu bekler (en çok 5 sn): erken bir oy yüzünden açık kartlar silinmesin
+    setTimeout(()=>{ qReady=true; },5000);
+    async function qSend(){
+      qPubT=0;
+      if(!qReady){ qPub(false); return; }
+      const k={}; Object.keys(votes).forEach(x=>{ if(!qs.c[x]) k[x]=Object.keys(votes[x]).length; });
+      const d={t:Date.now(),c:qs.c,k}; qs.t=lastQ=d.t;
+      room.pub(T_Q,await imzala(key,d),true);
+    }
+    const qPub=now=>{ if(now){ clearTimeout(qPubT); qPubT=0; qq=qq.then(qSend).catch(()=>{}); } else if(!qPubT) qPubT=setTimeout(()=>{ qq=qq.then(qSend).catch(()=>{}); },800); };
+    function onVote(m){
+      let v; try{ v=JSON.parse(m); }catch(e){ return; }
+      if(!on||!v||typeof v.p!=='string'||v.p.length>24||typeof v.k!=='string'||!quiz[v.k]||typeof v.v!=='string'||v.v.length>8) return;
+      if(quiz[v.k].shown||qs.c[v.k]||!document.getElementById(v.k+'-'+v.v)) return;
+      const box=votes[v.k]=votes[v.k]||{};
+      if(box[v.p]===v.v) return;
+      if(!(v.p in box)&&Object.keys(box).length>=300) return;
+      box[v.p]=v.v;
+      const n=Object.keys(box).length; badge(v.k,'<b>'+n+'</b> cevap');
+      qPub(false);
+    }
+    async function qHear(m){
+      const d=await coz(m,fp);
+      if(!d||!d.c||!(d.t>lastQ)||Date.now()-d.t>FRESH) return;
+      lastQ=d.t;
+      if(host){ if(!on||qReady) return; qReady=true; qs.c={...d.c,...qs.c}; }   // hoca sayfayı yeniledi: açılmış kartlar geri gelir
+      Object.keys(d.c).forEach(k=>{
+        const c=quiz[k], r=d.c[k]; if(!c||!r) return;
+        if(!c.shown) c.reveal(host?r.a:(mine.v[k]!=null?mine.v[k]:null));
+        paintCounts(k,r.n||{});
+      });
+    }
+    const liveNow=()=>fresh(last);
+    function sendVote(k){ room.pub(T_V,JSON.stringify({p:me.id,k,v:mine.v[k]})); }
+    // telefon: açılmamış kartlardaki oylar ara ara yeniden gider (hoca sayfayı yenilemiş olabilir)
+    function resend(){ if(!liveNow()) return; Object.keys(mine.v).forEach(k=>{ if(quiz[k]&&!quiz[k].shown) sendVote(k); }); }
+    if(!host){
+      Object.keys(mine.v).forEach(k=>{ if(quiz[k]) markMine(k); });
+      setInterval(resend,10000);
+    }
+    function pick(k,v){
+      const c=quiz[k]; if(!c) return false;
+      if(host){
+        if(!on) return false;
+        c.reveal(v);
+        qs.c[k]={a:v,n:tally(k)}; paintCounts(k,qs.c[k].n); qPub(true);
+        return true;
+      }
+      if(!liveNow()) return false;                    // canlı ders yokken alıştırma eskisi gibi tek başına çalışır
+      if(c.shown) return true;
+      mine.v[k]=v; mine.t=Date.now(); store.set(VK,mine);
+      markMine(k); sendVote(k);
+      badge(k,'Cevabın gitti. Hoca açınca sonuç görünür.');
+      return true;
+    }
+
     paint();
     impl={
       moved(k,st,fromP){
         if(host){ if(on) push(); }
         else if(!fromP&&follow&&fresh(last)){ follow=false; paint(); }
-      }
+      },
+      pick
     };
   })();
   return api;
