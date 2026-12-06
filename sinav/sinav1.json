@@ -104,9 +104,9 @@
    "soru": "Kandil önce مِصْبَاحٌ, sonra الْمِصْبَاحُ diye geçiyor. Neden?",
    "siklar": [
     "İlk anışta “bir kandil”, ikincide artık bilinen “o kandil”",
-    "İkincisi çoğul",
-    "İkincisi dişil",
-    "Anlam farkı yok"
+    "İlk anışta “bir kandil”, ikincide birden çok “kandiller”",
+    "İlk anışta eril “kandil”, ikincide ال ile dişil olmuş “kandil”",
+    "İkisi aynı “bir kandil”; ال yalnızca okunuşu güzelleştirir"
    ],
    "dogru": 0,
    "aciklama": "Yeni bir şey ilk kez tenvinle (belirsiz) gelir. Artık bilindiği için ikinci kez ال ile (belirli) gelir."
@@ -212,10 +212,10 @@
      "ref": "İbrâhîm, 25"
     }
    ],
-   "soru": "يَتَذَكَّرُونَ eril çoğul bir isim mi?",
+   "soru": "يَتَذَكَّرُونَ ne tür bir kelime?",
    "siklar": [
-    "Evet",
-    "Hayır, fiil"
+    "Eril çoğul bir isim: “öğüt alanlar”; sondaki ـُونَ çoğul ekidir",
+    "Bir fiil: “öğüt alırlar”; sondaki ـُونَ “onlar” öznesini gösterir"
    ],
    "dogru": 1,
    "aciklama": "ـُونَ ile biten her kelime eril çoğul isim değildir. يَتَذَكَّرُونَ “öğüt alırlar” demek, bir fiildir. Aynı ayette الْأَمْثَال (misaller) de bir kırık çoğul."

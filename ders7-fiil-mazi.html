@@ -1331,7 +1331,7 @@ kbd{font:500 .8rem/1 var(--f-body);border:1px solid var(--line);border-bottom-wi
     room:'kgd-0w6t66682w',
     link:'',     // the address students open; the QR code points here (empty: this page's own address)
     brokers:['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'],
-    key:{kty:'EC',crv:'P-256',x:'',y:''},   // no presenter key yet: live follow stays off until a new key pair is made
+    key:{kty:'EC',crv:'P-256',x:'hSpoAPejCt8bH8aYDo0TVwEeZeH1uovnleyW7LGR8V0',y:'N25hS5Gjc96YcyN-ZPH2ePJj4iNkJr2tkuDE4Qs6McM'},   // public half of the presenter key (same key as the quiz)
     fresh:6*3600e3     // a position older than this no longer counts as a live lesson
   };
   // minimal MQTT 3.1.1 over WebSocket: connect, subscribe (qos 0), publish (qos 0, retained), ping, reconnect
@@ -1385,9 +1385,9 @@ kbd{font:500 .8rem/1 var(--f-body);border:1px solid var(--line);border-bottom-wi
     const store={get(){try{return localStorage.getItem('kg-sunucu');}catch(e){return null;}},
                  set(v){try{v?localStorage.setItem('kg-sunucu',v):localStorage.removeItem('kg-sunucu');}catch(e){}}};
 
-    // presenter key: open the deck once with #sunucu=KEY; the device remembers it and the key leaves the address bar
+    // presenter key: open the deck once with #sunucu=KEY (or #hoca=KEY, as in the quiz); the device remembers it and the key leaves the address bar
     let secret=store.get();
-    const hm=/sunucu=([\w-]+)/.exec(location.hash);
+    const hm=/(?:sunucu|hoca)=([\w-]+)/.exec(location.hash);
     if(hm){ secret=hm[1]==='cik'?null:hm[1]; store.set(secret); try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){} }
 
     let signKey=null, verifyKey=null, host=false, on=false, follow=true, last=null, lastT=0, here={i:0,step:0}, links=[], q=Promise.resolve();

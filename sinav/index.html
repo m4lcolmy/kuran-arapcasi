@@ -254,7 +254,7 @@ const CFG={
   brokers:['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'],
   key:{kty:'EC',crv:'P-256',x:'hSpoAPejCt8bH8aYDo0TVwEeZeH1uovnleyW7LGR8V0',y:'N25hS5Gjc96YcyN-ZPH2ePJj4iNkJr2tkuDE4Qs6McM'},  // hoca anahtarının açık kısmı
   def:'1',                        // adres sınav numarası vermezse açılacak sınav (sinav1.json)
-  every:5,                        // kaç soruda bir ilk 5 sıralaması
+  every:8,                        // kaç soruda bir ilk 5 sıralaması (sona 3 sorudan az kaldıysa gösterilmez)
   fresh:6*3600e3                  // bundan eski durum mesajı canlı sınav sayılmaz
 };
 // adres: sinav/  ·  sinav/?2  (sinav2.json)  ·  ?oda=deneme ile ayrı bir deneme odası
@@ -462,11 +462,12 @@ function Host(){
     if(G.ph==='q') return;                 // soru sürerken boşluk bir şey yapmaz; erken açmak için R
     if(G.ph==='rev'){
       if(G.i>=list().length-1){ G.ph='end'; save(); pub(true); view(); return; }
-      if((G.i+1)%CFG.every===0){ G.ph='top'; save(); pub(true); view(); return; }
+      if(topDue()){ G.ph='top'; save(); pub(true); view(); return; }
       G.i++; return begin();
     }
     if(G.ph==='top'){ G.i++; return begin(); }
   }
+  function topDue(){ const n=G.i+1; return n%CFG.every===0 && list().length-n>=3; }
   function allIn(){ const q=cur(); if(!q) return false; const A=G.ans[q.no]||{}, ps=people(); return ps.length>0 && ps.every(p=>A[p.id]); }
 
   // ----- gelen mesajlar
@@ -556,7 +557,7 @@ function Host(){
       top=sec+qn;
       body='<div class="revgrid reveal"><div class="left"><div class="qtext">'+mix(q.soru)+'</div>'+ayahHTML(q,fill(q))+
         optsHTML(q,{tag:'div',dist:s.dist,correct:q.dogru})+'<p class="muted" id="answered2"></p></div>'+cardHTML(q)+'</div>';
-      btns='<button class="btn" id="nx">'+(G.i>=L.length-1?'Sonuçları göster':((G.i+1)%CFG.every===0?'Sıralamayı göster':'Sonraki soru'))+'</button>';
+      btns='<button class="btn" id="nx">'+(G.i>=L.length-1?'Sonuçları göster':(topDue()?'Sıralamayı göster':'Sonraki soru'))+'</button>';
     } else if(G.ph==='top'){
       const r=ranked(people()).slice(0,5);
       top='<p class="label">'+(G.i+1)+'. sorudan sonra</p>'+qn;
