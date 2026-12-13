@@ -1,0 +1,320 @@
+{
+ "baslik": "Tekrar sınavı 2",
+ "alt": "Ders 7–8",
+ "sure": {
+  "duz": 20,
+  "ayet": 30
+ },
+ "sorular": [
+  {
+   "no": 1,
+   "bolum": 1,
+   "bolumAd": "Zamir",
+   "ders": "7",
+   "secmeli": true,
+   "soru": "Hangisinde muttasıl (bitişik) zamir var?",
+   "siklar": [
+    "هُوَ",
+    "أَنْتُمْ",
+    "أَنَا",
+    "كِتَابُهُ"
+   ],
+   "dogru": 3,
+   "aciklama": "Munfasıl (ayrı) zamir tek başına bir kelimedir: هُوَ، أَنْتُمْ، أَنَا. Muttasıl (bitişik) zamir başka bir kelimenin sonuna yapışır: كِتَابُ + هُ = “onun kitabı”."
+  },
+  {
+   "no": 2,
+   "bolum": 1,
+   "bolumAd": "Zamir",
+   "ders": "7",
+   "secmeli": false,
+   "ayet": [
+    {
+     "ar": "قَالَ هِيَ عَصَايَ",
+     "ref": "Tâhâ, 18",
+     "meal": "Mûsâ: O benim asamdır, dedi."
+    }
+   ],
+   "soru": "Mûsâ elindeki asayı هِيَ ile gösteriyor. Bu neyi gösterir?",
+   "siklar": [
+    "عَصًا (asa) dişil bir isimdir",
+    "Mûsâ bir kadından söz ediyor",
+    "هِيَ cansız şeyler için kullanılan ayrı bir zamirdir"
+   ],
+   "dogru": 0,
+   "aciklama": "Arapçada cansız şeylerin de cinsiyeti var; zamir yerini tuttuğu ismin cinsiyetine uyar. عَصًا'nın sonunda ة yok, ama dişildir; zamir bunu ele veriyor. Eril bir isim için هُوَ denir: كِتَابٌ → هُوَ."
+  },
+  {
+   "no": 3,
+   "bolum": 2,
+   "bolumAd": "Kök ve vezin",
+   "ders": "7",
+   "secmeli": false,
+   "soru": "مُخْتَلِف (muhtelif, farklı) kelimesinin kök harfleri hangisi?",
+   "siklar": [
+    "م خ ت",
+    "خ ت ل",
+    "خ ل ف",
+    "م ل ف"
+   ],
+   "dogru": 2,
+   "aciklama": "Kök harflerin dışındaki harfler kalıptan (vezinden) gelir: مُخْتَلِف → مُفْتَعِل; م ve ت kalıbın harfleri. Aynı kökten: خَلْف، خِلَاف، خَلِيفَة، اِخْتِلَاف (hilaf, halife, ihtilaf)."
+  },
+  {
+   "no": 4,
+   "bolum": 2,
+   "bolumAd": "Kök ve vezin",
+   "ders": "7",
+   "secmeli": false,
+   "soru": "Kök ك ت ب, kalıp مَفْعُول. Ortaya çıkan kelime hangisi?",
+   "siklar": [
+    "مَكْتَب",
+    "مَكْتُوب",
+    "كَاتِب",
+    "كِتَاب"
+   ],
+   "dogru": 1,
+   "aciklama": "Kalıpta ف ع ل yer tutucudur; yerlerine kök harfler konur, gerisi aynen kalır: مَفْعُول → مَ + ك + ت + و + ب = مَكْتُوب (yazılmış, mektup). Ötekilerin kalıpları: مَكْتَب ← مَفْعَل، كَاتِب ← فَاعِل، كِتَاب ← فِعَال."
+  },
+  {
+   "no": 5,
+   "bolum": 3,
+   "bolumAd": "Mâzî tekil",
+   "ders": "7",
+   "secmeli": false,
+   "ayet": [
+    {
+     "ar": "قَالَ بَصُرْتُ بِمَا لَمْ يَبْصُرُوا بِهِ",
+     "ref": "Tâhâ, 96",
+     "meal": "Onların görmediği bir şeyi gördüm, dedi."
+    }
+   ],
+   "soru": "Ayette أَنَا (ben) kelimesi geçmiyor. “Ben gördüm” anlamı nereden geliyor?",
+   "siklar": [
+    "Baştaki قَالَ (dedi) fiilinden",
+    "بَصُرْتُ'nun sonundaki ـتُ ekinden",
+    "بَصُرْتُ'nun ortasındaki dammeden"
+   ],
+   "dogru": 1,
+   "aciklama": "Mâzîde ek zamiri içinde taşır: ـتُ = أَنَا. Bu yüzden ayrıca أَنَا demeye gerek kalmaz. Ortadaki damme (بَصُرَ) fiilin kendi harekesidir, kimin yaptığını söylemez."
+  },
+  {
+   "no": 6,
+   "bolum": 3,
+   "bolumAd": "Mâzî tekil",
+   "ders": "7",
+   "secmeli": false,
+   "soru": "كَتَبَتْ ile كَتَبْتِ arasındaki fark ne?",
+   "siklar": [
+    "İlki “o (kadın) yazdı”, ikincisi “sen (kadın) yazdın”",
+    "İkisi de “o (kadın) yazdı”; yalnız okunuş farklı",
+    "İlki “sen yazdın”, ikincisi “ben yazdım”",
+    "İlki tekil, ikincisi çoğul"
+   ],
+   "dogru": 0,
+   "aciklama": "هِيَ çekiminde ت sükûnludur: كَتَبَتْ. أَنْتِ çekiminde sükûn son kök harfe geçer, ت kesra alır: كَتَبْتِ. Harfler aynı, harekeler kimin yaptığını söyler."
+  },
+  {
+   "no": 7,
+   "bolum": 3,
+   "bolumAd": "Mâzî tekil",
+   "ders": "7",
+   "secmeli": false,
+   "soru": "كَرِهَ “hoşlanmadı” demek. “Onlar hoşlanmadı” hangisi?",
+   "siklar": [
+    "كَرَهُوا",
+    "كَرِهُوا",
+    "كَرُهُوا"
+   ],
+   "dogru": 1,
+   "aciklama": "Bab I'de ortadaki hareke fiille birlikte öğrenilir ve bütün çekimde değişmez: كَرِهَ → كَرِهْتُ → كَرِهُوا. Değişen yalnız son harf ve ek."
+  },
+  {
+   "no": 8,
+   "bolum": 4,
+   "bolumAd": "Mâzî çoğul",
+   "ders": "8",
+   "secmeli": false,
+   "soru": "فَعَلُوا'nun sonundaki elif ne işe yarar?",
+   "siklar": [
+    "Okunur; sesi uzatır: fe'alûâ",
+    "Fiili olumsuz yapar",
+    "Okunmaz; fiilin هُمْ'a çekildiğini gösterir"
+   ],
+   "dogru": 2,
+   "aciklama": "فَعَلُوا “fe'alû” okunur. Son kök harf damme alır, و onu uzatır; elif yazılır ama okunmaz. Yalnız bir işarettir: bu fiil هُمْ (onlar) çekimidir."
+  },
+  {
+   "no": 9,
+   "bolum": 4,
+   "bolumAd": "Mâzî çoğul",
+   "ders": "8",
+   "secmeli": false,
+   "ayet": [
+    {
+     "ar": "وَمَكَرُوا مَكْرًا وَمَكَرْنَا مَكْرًا",
+     "ref": "Neml, 50"
+    }
+   ],
+   "soru": "مَكَرَ “tuzak kurdu” demek. Ayetin doğru çevirisi hangisi?",
+   "siklar": [
+    "Onlar bir tuzak kurdu; onlar (kadınlar) da bir tuzak kurdu",
+    "Biz bir tuzak kurduk; onlar da bir tuzak kurdu",
+    "Onlar bir tuzak kurdu; Biz de bir tuzak kurduk"
+   ],
+   "dogru": 2,
+   "aciklama": "مَكَرُوا: ـُوا = هُمْ, onlar. مَكَرْنَا: sonu uzun ـنَا = نَحْنُ; konuşan Allah. Kısa ـْنَ olsaydı (مَكَرْنَ) هُنَّ, “onlar (kadınlar)” olurdu."
+  },
+  {
+   "no": 10,
+   "bolum": 4,
+   "bolumAd": "Mâzî çoğul",
+   "ders": "8",
+   "secmeli": false,
+   "soru": "ذَهَبَ “gitti” demek. Bir grup kadına “Siz gittiniz” nasıl denir?",
+   "siklar": [
+    "ذَهَبْتُمْ",
+    "ذَهَبْتُنَّ",
+    "ذَهَبْنَ",
+    "ذَهَبْتِ"
+   ],
+   "dogru": 1,
+   "aciklama": "Ek zamirin sonunu tekrarlar: أَنْتُنَّ → ذَهَبْتُنَّ. A erkeklere ya da karışık gruba “siz” (أَنْتُمْ), C “onlar (kadınlar)” (هُنَّ), D tek bir kadına “sen” (أَنْتِ)."
+  },
+  {
+   "no": 11,
+   "bolum": 4,
+   "bolumAd": "Mâzî çoğul",
+   "ders": "8",
+   "secmeli": false,
+   "soru": "Anne, baba ve çocuklardan oluşan bir aile için “Onlar yazdı” nasıl denir?",
+   "siklar": [
+    "كَتَبُوا",
+    "كَتَبْنَ",
+    "كَتَبَتْ"
+   ],
+   "dogru": 0,
+   "aciklama": "Grupta bir erkek bile varsa eril çoğul kullanılır: هُمْ كَتَبُوا. Yalnız kadınlar olsaydı هُنَّ كَتَبْنَ denirdi. كَتَبَتْ ise tek bir kadın: “o yazdı”."
+  },
+  {
+   "no": 12,
+   "bolum": 4,
+   "bolumAd": "Mâzî çoğul",
+   "ders": "8",
+   "secmeli": false,
+   "soru": "أَسْلَمْتُمْ fiili hangi zamire çekilmiş?",
+   "siklar": [
+    "نَحْنُ",
+    "هُمْ",
+    "أَنْتُنَّ",
+    "أَنْتُمْ"
+   ],
+   "dogru": 3,
+   "aciklama": "أَسْلَمْتُمْ “teslim oldunuz” demek; Bab IV, kökü س ل م. Bab ne olursa olsun mâzînin ekleri aynıdır: ـتُمْ = أَنْتُمْ. Anlamı bilinmese de ekten zamir bulunur."
+  },
+  {
+   "no": 13,
+   "bolum": 5,
+   "bolumAd": "مَا ile olumsuz",
+   "ders": "8",
+   "secmeli": false,
+   "ayet": [
+    {
+     "ar": "مَا أَغْنَىٰ عَنِّي مَالِيَهْ",
+     "ref": "Hâkka, 28"
+    }
+   ],
+   "soru": "Kitabı sol eline verilen kişi böyle der. أَغْنَىٰ “fayda verdi”, مَالِيَهْ “malım” demek. Ne diyor?",
+   "siklar": [
+    "Malım bana fayda verdi",
+    "Malım bana fayda vermedi",
+    "Malım bana fayda verecek"
+   ],
+   "dogru": 1,
+   "aciklama": "مَا + mâzî = geçmişte olumsuz. Fiil hiç değişmez; önüne مَا gelir: أَغْنَىٰ (fayda verdi) → مَا أَغْنَىٰ (fayda vermedi). Bu مَا'nın adı mâ-i nâfiye."
+  },
+  {
+   "no": 14,
+   "bolum": 5,
+   "bolumAd": "مَا ile olumsuz",
+   "ders": "8",
+   "secmeli": false,
+   "ayet": [
+    {
+     "ar": "كُلُوا مِن طَيِّبَاتِ مَا رَزَقْنَاكُمْ",
+     "ref": "Bakara, 57"
+    }
+   ],
+   "soru": "كُلُوا “yiyin”, طَيِّبَات “temiz şeyler”, رَزَقْنَاكُمْ “size rızık verdik” demek. Ayetin anlamı hangisi?",
+   "siklar": [
+    "Size rızık vermediklerimizin temiz olanlarından yiyin",
+    "Size verdiğimiz rızıkların temiz olanlarından yiyin",
+    "Size ne rızık verdik? Temiz olanlarından yiyin"
+   ],
+   "dogru": 1,
+   "aciklama": "Bu مَا olumsuz değil, “-dığı şey” anlamında (mâ-i mevsûle). Aynı ayetin devamındaki وَمَا ظَلَمُونَا'da ise olumsuz: “bize zulmetmediler”. İkisinde de مَا'dan sonra mâzî var; hangisi olduğunu anlam söyler."
+  },
+  {
+   "no": 15,
+   "bolum": 6,
+   "bolumAd": "Kur'an'da mâzî",
+   "ders": "8",
+   "secmeli": false,
+   "ayet": [
+    {
+     "ar": "وَمَا ظَلَمُونَا",
+     "ref": "Bakara, 57"
+    }
+   ],
+   "soru": "ظَلَمَ “zulmetti” demek. Ayette kim kime zulmetmiyor?",
+   "siklar": [
+    "Biz onlara",
+    "Onlar bize",
+    "Siz bize"
+   ],
+   "dogru": 1,
+   "aciklama": "Önce çekim ekini bulun: ظَلَمُو… = هُمْ, yani zulmeden “onlar”. Sondaki نَا çekim eki değil, bitişik zamir: “bize”. Zamir gelince okunmayan elif düşer: ظَلَمُوا + نَا → ظَلَمُونَا. رَزَقْنَا'daki ـنَا ise çekim ekidir: “biz verdik”."
+  },
+  {
+   "no": 16,
+   "bolum": 6,
+   "bolumAd": "Kur'an'da mâzî",
+   "ders": "8",
+   "secmeli": false,
+   "ayet": [
+    {
+     "ar": "يَا نِسَاءَ النَّبِيِّ لَسْتُنَّ كَأَحَدٍ مِّنَ النِّسَاءِ",
+     "ref": "Ahzâb, 32"
+    }
+   ],
+   "soru": "لَيْسَ “değil” demek. “Ey Peygamber'in hanımları! Siz, kadınlardan herhangi biri gibi …” Boşluğa hangisi gelir?",
+   "siklar": [
+    "değilsiniz",
+    "değildiniz",
+    "değiller"
+   ],
+   "dogru": 0,
+   "aciklama": "لَسْتُنَّ'nin eki mâzîden: ـتُنَّ = أَنْتُنَّ, Peygamberimizin hanımlarına hitap. Ama لَيْسَ'nin anlamı şimdiki zamandır: “değilsiniz”. Onu “değildiniz” diye çevirmeyin."
+  },
+  {
+   "no": 17,
+   "bolum": 6,
+   "bolumAd": "Kur'an'da mâzî",
+   "ders": "8",
+   "secmeli": true,
+   "ayet": [
+    {
+     "ar": "الَّذِينَ كَفَرُوا وَصَدُّوا عَن سَبِيلِ اللَّهِ أَضَلَّ أَعْمَالَهُمْ",
+     "ref": "Muhammed, 1"
+    }
+   ],
+   "soru": "كَفَرُوا (inkâr ettiler) ve صَدُّوا (alıkoydular) mâzî fiiller. Ayet kimden söz ediyor?",
+   "siklar": [
+    "Yalnız geçmişte yaşamış inkârcılardan",
+    "İnkâr eden ve Allah yolundan alıkoyan herkesten"
+   ],
+   "dogru": 1,
+   "aciklama": "Kur'an'da mâzî biçimi her zaman geçmişi anlatmaz; burada genel bir hüküm var. Diyanet meali de geniş zamanla çevirir: “Allah, inkâr edenlerin ve kendi yolundan alıkoyanların işlerini boşa çıkarır.”"
+  }
+ ]
+}
