@@ -8,7 +8,8 @@
   {"id": "ders6", "no": 6, "baslik": "İsmi toparlıyoruz: tekrar, sıfat ve haber", "dosya": "ders6-tekrar-sifat.html", "pdf": "ders6-tekrar-sifat.pdf"},
   {"id": "ders7", "no": 7, "baslik": "Fiile ilk adım: zamirler, kök, vezin, mâzî", "dosya": "ders7-fiil-mazi.html", "pdf": "ders7-fiil-mazi.pdf"},
   {"id": "ders8", "no": 8, "baslik": "Çoğulla mâzî: çoğul zamirler ve مَا ile olumsuz", "dosya": "ders8-mazi-cogul.html", "pdf": "ders8-mazi-cogul.pdf"},
-  {"id": "ders9", "no": 9, "baslik": "Muzâri: şimdiki ve geniş zaman, لَا ile olumsuz", "dosya": "ders9-muzari.html", "pdf": "ders9-muzari.pdf"}
+  {"id": "ders9", "no": 9, "baslik": "Muzâri: şimdiki ve geniş zaman, tekil çekim", "dosya": "ders9-muzari.html", "pdf": "ders9-muzari.pdf"},
+  {"id": "ders10", "no": 10, "baslik": "Çoğulla muzâri: çoğul çekim ve لَا ile olumsuz", "dosya": "ders10-muzari-cogul.html", "pdf": "ders10-muzari-cogul.pdf"}
  ],
  "sinavlar": [
   {"id": "1", "baslik": "Tekrar sınavı 1", "alt": "Ders 1–7", "kapsam": [1, 7]},

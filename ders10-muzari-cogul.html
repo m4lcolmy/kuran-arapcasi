@@ -1,0 +1,1299 @@
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kur'an Grameri Ders 10</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;1,500&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Scheherazade+New:wght@400;700&display=swap">
+<style>
+/* Layout: one full-screen slide at a time; every size is in rem and the root font size follows the screen, so the slide fills a laptop or projector; İznik tile palette (cobalt, turquoise, coral) on cool white */
+:root{
+  --bg:#F2F5F8; --surface:#FFFFFF; --ink:#15213B; --muted:#5A6680; --line:#D6DDE8;
+  --cobalt:#1F4FA6; --tile:#0B827A; --coral:#BF3E2B;
+  --hl:#F8DCD3; --sun:#B85F12; --sun-bg:#FBE7D2; --moon:#2A4FB5; --moon-bg:#DDE6FA;
+  --ok:#11795A; --ok-bg:#D9F1E7; --bad:#B4332A; --bad-bg:#F8DEDA;
+  --brick:#E9EEF5; --mortar:#C9B99C;
+  --f-display:'Alegreya', 'Iowan Old Style', Georgia, serif;
+  --f-body:'Alegreya Sans', 'Segoe UI', system-ui, sans-serif;
+  --f-ar:'Scheherazade New', 'Amiri', 'Noto Naskh Arabic', 'Traditional Arabic', 'Geeza Pro', serif;
+  --t-hero:3.8rem; --t-h2:2.6rem; --t-lead:1.25rem; --t-small:.9rem;
+  --ar-l:3rem; --ar-m:2rem;
+  --barh:max(56px,3.4rem);
+  --qr-bg:#FFFFFF; --qr-ink:#15213B;
+  color-scheme:light;
+}
+
+/* the whole deck scales from this one value: about 25px on a 1920×1080 screen, 18px on a 1366×768 laptop */
+html{box-sizing:border-box;height:100%;font-size:clamp(15px,min(1.32vw,2.3vh),46px)}
+*,*::before,*::after{box-sizing:inherit}
+body{height:100%;background:var(--bg);color:var(--ink);font:400 1rem/1.5 var(--f-body);overflow:hidden}
+.deck{position:relative;height:100%;overflow:hidden;background:var(--bg)}
+
+/* slides */
+.slide{position:absolute;inset:0 0 var(--barh) 0;display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;
+  padding-block:3vh;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  opacity:0;visibility:hidden;transform:translateX(48px);transition:opacity .45s ease,transform .6s cubic-bezier(.2,.7,.2,1),visibility 0s .6s}
+.slide.past{transform:translateX(-48px)}
+.slide.active{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .6s cubic-bezier(.2,.7,.2,1),visibility 0s}
+.wrap{width:min(68rem,100%);margin:auto;padding-inline:clamp(0px,2vw,2rem);display:flex;flex-direction:column;gap:.9rem;min-width:0}
+
+.eyebrow{font:500 .85rem/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--tile)}
+h1,h2{font-family:var(--f-display);font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:var(--t-hero)}
+h2{font-size:var(--t-h2)}
+h3{font:700 1.25rem/1.2 var(--f-display);margin:0}
+p{margin:0;max-width:66ch}
+.lead{font-size:var(--t-lead);color:var(--muted)}
+.small{font-size:var(--t-small);color:var(--muted)}
+.ar{font-family:var(--f-ar);direction:rtl;unicode-bidi:isolate;font-weight:400;line-height:1.9}
+h2 .ar{font-size:1.15em;font-weight:700;line-height:1.6}
+.tr{font-style:italic;color:var(--muted)}
+b,strong{font-weight:700}
+
+/* fragments */
+.frag{opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .55s cubic-bezier(.2,.7,.2,1)}
+.frag.shown{opacity:1;transform:none}
+
+/* highlight sweep */
+mark{color:inherit;background-color:transparent;background-image:linear-gradient(var(--hl),var(--hl));background-repeat:no-repeat;background-size:0% 100%;background-position:left center;
+  border-radius:6px;padding:0 .12em;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .8s cubic-bezier(.3,.7,.2,1) .35s}
+.ar mark{background-position:right center}
+.slide.active mark{background-size:100% 100%}
+.slide.active .frag:not(.shown) mark{background-size:0% 100%}
+
+/* ayah cards */
+.ayahs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1rem}
+.ayah{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:.8rem;padding:1.2rem 1.4rem;display:flex;flex-direction:column;gap:.6rem;min-width:0}
+.ayah .ar{font-size:var(--ar-m);text-align:right;line-height:2.2}
+.ayah figcaption{display:flex;flex-direction:column;gap:.25rem}
+.ref{font:500 .8rem/1 var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--tile)}
+.meal{font-style:italic;font-size:1.1rem}
+
+.note{border-left:3px solid var(--coral);padding:.2rem 0 .2rem 1rem;max-width:70ch;font-size:1.05rem}
+.note.blue{border-color:var(--cobalt)}
+
+/* cover */
+.cover{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:3rem}
+.cover .copy{display:flex;flex-direction:column;gap:1rem;min-width:0}
+.star{position:relative;width:min(20rem,100%);aspect-ratio:1;max-width:100%;justify-self:center;display:grid;place-items:center}
+.star svg{position:absolute;inset:0;width:100%;height:100%}
+.star .spin{transform-origin:50% 50%;animation:spin 90s linear infinite}
+.star .ar{position:relative;font-size:5.6rem;font-weight:700;color:var(--cobalt);line-height:1.7}
+@keyframes spin{to{transform:rotate(360deg)}}
+.keys{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap}
+kbd{font:500 .8rem/1 var(--f-body);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:.3rem .45rem;background:var(--surface)}
+
+/* wall */
+.wall{display:flex;flex-direction:column;gap:.35rem;padding:.35rem;border-radius:.5rem;width:min(36rem,100%);align-self:center;background:transparent;transition:background-color .6s ease .7s}
+.wall.on{background:var(--mortar)}
+.row{display:flex;gap:.35rem}
+.brick{flex:2;min-width:0;height:3rem;display:grid;place-items:center;background:var(--brick);border:1px solid var(--line);border-radius:4px;
+  font-family:var(--f-ar);font-size:1.45rem;direction:rtl;color:var(--ink);
+  transform:translate(var(--dx),var(--dy)) rotate(var(--r));transition:transform .9s cubic-bezier(.2,.8,.2,1) var(--d)}
+.brick.half{flex:1}
+.wall.on .brick{transform:none}
+.meter{display:flex;flex-direction:column;gap:.6rem;max-width:36rem;width:100%;align-self:center}
+.track{position:relative;height:.75rem;border-radius:.4rem;background:var(--line);margin-top:1.6rem}
+.fill{position:absolute;inset:0 auto 0 0;width:0;border-radius:.4rem;background:var(--tile);transition:width 1.4s cubic-bezier(.3,.7,.2,1) .2s}
+.shown .fill{width:62%}
+.target{position:absolute;left:80%;top:-.35rem;bottom:-.35rem;width:3px;background:var(--coral)}
+.target span{position:absolute;bottom:calc(100% + .3rem);left:50%;transform:translateX(-50%);white-space:nowrap;font:700 .9rem/1 var(--f-body);color:var(--coral);font-variant-numeric:tabular-nums}
+
+/* cards */
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:.8rem;padding:1.1rem 1.3rem;display:flex;flex-direction:column;gap:.45rem;min-width:0}
+.card .ar.big{font-size:var(--ar-l);color:var(--cobalt);line-height:2;font-weight:700}
+.card.focus{border-color:var(--cobalt);box-shadow:0 0 0 3px color-mix(in srgb,var(--cobalt) 18%,transparent)}
+.num{font:700 1.05rem/1 var(--f-display);color:var(--coral);font-variant-numeric:tabular-nums}
+.pills{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.pill{border:1px solid var(--line);border-radius:999px;padding:.35rem .9rem;background:var(--surface);font-weight:500}
+.pill.now{background:var(--cobalt);color:var(--bg);border-color:var(--cobalt)}
+.tag{display:inline-block;align-self:flex-start;font:500 .75rem/1 var(--f-body);letter-spacing:.1em;text-transform:uppercase;padding:.3rem .5rem;border-radius:5px;background:var(--moon-bg);color:var(--moon)}
+
+/* two columns */
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.big-ex{font:500 italic 1.45rem/1.3 var(--f-display)}
+
+/* tanween */
+.tanween{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.tw{background:var(--surface);border:1px solid var(--line);border-radius:.8rem;padding:.8rem 1rem 1.1rem;display:flex;flex-direction:column;align-items:center;gap:.1rem;text-align:center;min-width:0;
+  opacity:0;transform:translateY(18px)}
+.slide.active .tw{animation:rise .6s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i)*180ms + 200ms)}
+@keyframes rise{to{opacity:1;transform:none}}
+.tw .ar.word{font-size:3.4rem;font-weight:700;line-height:2.1}
+/* the mark sits in its own roomy line box so an under-mark (esre) never reaches the word below */
+.tw .mark-glyph{font-family:var(--f-ar);font-size:2.6rem;line-height:1;color:var(--coral);direction:rtl;padding-block:.35em .55em;border-bottom:1px dashed var(--line);width:60%}
+.slide.active .tw .mark-glyph{animation:pulse 1.6s ease-in-out 2;animation-delay:calc(var(--i)*180ms + 900ms)}
+@keyframes pulse{50%{transform:scale(1.2)}}
+.tw .tr{font-size:1.1rem}
+.tw .tr em{font-style:normal;color:var(--coral);font-weight:700}
+
+/* transform demo */
+.xf{display:flex;flex-wrap:wrap;align-items:center;gap:1rem}
+.chip{display:flex;flex-direction:column;align-items:center;gap:.1rem;padding:.5rem 1.4rem .8rem;border:1px solid var(--line);border-radius:.7rem;background:var(--surface);min-width:0;text-align:center}
+.chip .ar{font-size:var(--ar-l);line-height:2.05;font-weight:700}
+.chip .gloss{font-size:.95rem}
+.chip.al .ar{color:var(--coral)}
+.chip.res{border-color:var(--cobalt);border-width:2px}
+.chip.res .ar{color:var(--cobalt)}
+.op{font:700 1.8rem/1 var(--f-display);color:var(--muted)}
+.xf.compact .chip{flex-direction:row;gap:.6rem;padding:.2rem 1rem}
+.xf.compact .chip .ar{font-size:var(--ar-m)}
+.xf .frag{transform:translateX(-14px)}
+.xf .frag.shown{transform:none}
+
+/* sun / moon */
+.sm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.side{border-radius:.9rem;padding:1.1rem 1.4rem;display:flex;flex-direction:column;gap:.55rem;min-width:0;border:1px solid var(--line);background:var(--surface)}
+.side.sun{border-top:6px solid var(--sun)}
+.side.moon{border-top:6px solid var(--moon)}
+.side header{display:flex;align-items:center;gap:.7rem}
+.side svg{width:2.2rem;height:2.2rem;flex:none}
+.sun-c{fill:var(--sun)} .sun-r{stroke:var(--sun)} .moon-c{fill:var(--moon)}
+.side.sun h3{color:var(--sun)} .side.moon h3{color:var(--moon)}
+.exs{display:flex;flex-wrap:wrap;gap:.4rem 1.3rem}
+.ex{display:flex;flex-direction:column;align-items:flex-start}
+.ex .ar{font-size:var(--ar-m);font-weight:700;line-height:1.95}
+.say{display:flex;gap:.8rem;align-items:baseline;flex-wrap:wrap;font-size:1.1rem}
+.say s{color:var(--bad);text-decoration-thickness:2px}
+.say .good{color:var(--ok);font-weight:700}
+.letters{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:.35rem;flex-wrap:wrap}
+.lt{display:flex;flex-direction:column;align-items:center;gap:.1rem;min-width:2.5rem}
+.lt .ar{font-size:1.9rem;line-height:1.95;width:2.5rem;text-align:center;border-radius:.45rem;background:var(--bg)}
+.lt small{font-size:.75rem;color:var(--muted);white-space:nowrap}
+.lt.ghost .ar{opacity:.28;text-decoration:line-through;text-decoration-color:var(--bad)}
+.lt.ghost small{color:var(--bad)}
+.lt.key .ar{background:var(--sun-bg);color:var(--sun)}
+.lt.keep .ar{background:var(--moon-bg);color:var(--moon)}
+
+/* letter grid */
+.lg{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:.35rem;direction:rtl}
+.lg span{font-family:var(--f-ar);font-size:2rem;text-align:center;line-height:2;border-radius:.45rem;background:var(--surface);border:1px solid var(--line);
+  transition:background-color .35s ease,color .35s ease,border-color .35s ease}
+.lgwrap.on .lg .k{background:var(--moon-bg);color:var(--moon);border-color:transparent;transition-delay:calc(var(--n)*90ms)}
+.lg.on .s{background:var(--sun-bg);color:var(--sun);border-color:transparent;transition-delay:calc(var(--n)*40ms)}
+.mnem{font-size:var(--ar-l);font-weight:700;color:var(--moon);line-height:2}
+.legend{display:flex;gap:1.1rem;flex-wrap:wrap;font-size:var(--t-small);color:var(--muted)}
+.legend i{display:inline-block;width:.75rem;height:.75rem;border-radius:3px;margin-right:.35rem;vertical-align:-1px}
+
+/* quiz */
+.quiz{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,12.5rem),1fr));gap:.7rem}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:.7rem;padding:.8rem;display:flex;flex-direction:column;gap:.55rem;min-width:0;transition:border-color .3s}
+.q .ar{font-size:var(--ar-m);font-weight:700;text-align:center;line-height:2}
+.q.right{border-color:var(--ok)} .q.wrong{border-color:var(--bad)}
+.opts{display:flex;flex-wrap:wrap;gap:.35rem;justify-content:center}
+.opt{font:500 .95rem/1 var(--f-body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:.45rem;padding:.5rem .7rem;cursor:pointer;transition:background-color .2s,border-color .2s}
+.opt:hover:not(:disabled){border-color:var(--cobalt)}
+.opt:focus-visible,.nav button:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px}
+.opt:disabled{cursor:default}
+.opt.is-right{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.opt.is-wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.why{font-size:.95rem;color:var(--muted);text-align:center}
+.why .ar{font-size:1.35rem;font-weight:700;line-height:1.9;color:var(--ink)}
+.score{font:700 1.1rem/1 var(--f-display);font-variant-numeric:tabular-nums;color:var(--tile)}
+.dot{display:inline-block;width:.55rem;height:.55rem;border-radius:50%;margin-right:.35rem}
+
+/* izafet labels */
+.iz{display:flex;direction:rtl;gap:1.2rem;flex-wrap:wrap;justify-content:center}
+.iz > div{display:flex;flex-direction:column;align-items:center;gap:.2rem;padding:.4rem 1.2rem .7rem;border-radius:.7rem;border:2px solid var(--cobalt);background:var(--surface);direction:ltr}
+.iz > div.ileyh{border-color:var(--tile)}
+.iz .ar{font-size:var(--ar-l);font-weight:700;line-height:2;color:var(--cobalt)}
+.iz .ileyh .ar{color:var(--tile)}
+.iz .role{font:700 1.05rem/1.2 var(--f-body);color:var(--cobalt);text-align:center}
+.iz .ileyh .role{color:var(--tile)}
+.iz small{font-size:.9rem;color:var(--muted);text-align:center}
+.iz small .ar{font-size:1.15rem;color:inherit;font-weight:700;line-height:1.8}
+.map{display:flex;gap:.6rem;flex-wrap:wrap;align-items:baseline;justify-content:center;font:500 1.35rem/1.3 var(--f-display)}
+.map .t1{color:var(--tile)} .map .t2{color:var(--cobalt)}
+.map small{font:400 .9rem/1 var(--f-body);color:var(--muted)}
+
+/* summary tree */
+.tree{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:1rem}
+.node{background:var(--surface);border:1px solid var(--line);border-radius:.7rem;padding:.8rem 1rem;display:flex;flex-direction:column;gap:.35rem;min-width:0}
+.node.root{align-self:center;border:2px solid var(--cobalt);padding:.5rem 1.6rem;align-items:center}
+.node.root .ar{font-size:var(--ar-m);font-weight:700;color:var(--cobalt);line-height:1.9}
+.node .ar{font-size:1.6rem;font-weight:700;line-height:1.9}
+.leaves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+.leaf{border:1px dashed var(--line);border-radius:.6rem;padding:.6rem .75rem;display:flex;flex-direction:column;gap:.1rem;min-width:0}
+.leaf .ar{font-size:1.5rem}
+
+.hw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;padding:0;margin:0;list-style:none}
+.hw li{background:var(--surface);border:1px solid var(--line);border-radius:.7rem;padding:.8rem 1rem;display:flex;gap:.7rem;align-items:flex-start;min-width:0;font-size:1.05rem}
+.hw .num{padding-top:.2rem}
+
+/* nav bar */
+.nav{position:absolute;left:0;right:0;bottom:0;height:var(--barh);display:flex;align-items:center;gap:.8rem;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));background:var(--bg);border-top:1px solid var(--line)}
+.prog{position:absolute;left:0;top:-1px;height:3px;background:var(--cobalt);width:0;transition:width .5s ease}
+.nav .lbl{font-size:.85rem;color:var(--muted);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav .cnt{font:500 .9rem/1 var(--f-body);font-variant-numeric:tabular-nums;color:var(--muted)}
+.nav button{width:max(40px,2.3rem);height:max(40px,2.3rem);border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.nav button:hover:not(:disabled){border-color:var(--cobalt);color:var(--cobalt)}
+.nav button:disabled{opacity:.35;cursor:default}
+.nav button svg{width:50%;height:50%}
+.nav .next{background:var(--cobalt);border-color:var(--cobalt);color:var(--bg)}
+.nav .next:hover:not(:disabled){color:var(--bg);filter:brightness(1.08)}
+.nav .steps{display:flex;gap:.25rem}
+.nav .steps i{width:.35rem;height:.35rem;border-radius:50%;background:var(--line)}
+.nav .steps i.on{background:var(--coral)}
+
+/* live follow: pill in the bar, QR panel for the presenter */
+.nav .live{width:auto;height:max(36px,2rem);border-radius:999px;padding:0 .85rem 0 .7rem;display:inline-flex;align-items:center;gap:.45rem;font:500 .85rem/1 var(--f-body);white-space:nowrap}
+.nav .live[hidden]{display:none}
+.nav .live i{width:.55rem;height:.55rem;border-radius:50%;background:var(--line);flex:none}
+.nav .live.up i{background:var(--tile)}
+.nav .live.host.on.up i{background:var(--coral);animation:blink 1.6s ease-in-out infinite}
+.nav .live.back{background:var(--tile);border-color:var(--tile);color:var(--bg)}
+.nav .live.back:hover:not(:disabled){color:var(--bg);filter:brightness(1.08)}
+.nav .live.back i{background:var(--bg)}
+@keyframes blink{50%{opacity:.3}}
+.livepanel{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:16px;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(6px)}
+.livepanel[hidden]{display:none}
+.lp-card{background:var(--surface);border:1px solid var(--line);border-radius:1rem;padding:1.6rem 1.8rem;display:flex;flex-direction:column;align-items:center;gap:.8rem;width:min(30rem,100%);max-height:100%;overflow:auto;text-align:center}
+.lp-qr{width:min(17rem,52vh,100%);aspect-ratio:1;background:var(--qr-bg);color:var(--qr-ink);border-radius:.6rem;padding:.5rem;display:grid;place-items:center}
+.lp-qr svg{width:100%;height:100%;display:block}
+.lp-link{font:500 1rem/1.3 var(--f-body);color:var(--cobalt);word-break:break-all;user-select:all}
+.lp-btns{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center}
+.lp-btns button{font:500 .95rem/1 var(--f-body);padding:.7rem 1.1rem;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.lp-btns button:hover{border-color:var(--cobalt);color:var(--cobalt)}
+.lp-btns .primary{background:var(--cobalt);border-color:var(--cobalt);color:var(--bg)}
+.lp-btns .primary:hover{color:var(--bg);filter:brightness(1.08)}
+
+/* lesson 2 · gender: masculine follows cobalt, feminine follows turquoise */
+.tag.f{background:color-mix(in srgb,var(--tile) 16%,transparent);color:var(--tile)}
+.card.m .ar.big,.card.m .ex .ar{color:var(--cobalt)}
+.card.f .ar.big,.card.f .ex .ar{color:var(--tile)}
+.card.f.focus{border-color:var(--tile)}
+.pill.done{color:var(--muted)}
+.pill.done::after{content:" ✓";color:var(--ok);font-weight:700}
+.lt.fem .ar{background:color-mix(in srgb,var(--tile) 16%,transparent);color:var(--tile);font-weight:700}
+.lt.fem small{color:var(--tile);font-weight:700}
+.opt .ar{font-size:1.35em;line-height:1.2;font-weight:700}
+#q1 .why .ar{font-size:1.2rem;line-height:1.6}
+.q .dem{display:inline-block;color:var(--cobalt);animation:dem-in .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes dem-in{from{opacity:0;transform:translateY(-.5em)}}
+.q .dem.f{color:var(--tile)}
+.ar.sum{font-size:1.6rem;font-weight:700;line-height:1.9}
+.leaves.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+
+/* the noun a pronoun stands for: dashed underline, so it reads apart from the highlighted pronoun */
+.ant{text-decoration-line:underline;text-decoration-style:dashed;text-decoration-color:var(--tile);text-decoration-thickness:2px;text-underline-offset:.3em}
+.ar .ant{text-underline-offset:.55em}
+/* a highlight that waits for its own step (data-on) */
+.slide.active mark.late:not(.on){background-size:0% 100%}
+
+/* exceptions: three checks fail, yet the word is feminine */
+.chk{display:flex;flex-direction:column;gap:.35rem}
+.crow{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr)) minmax(0,1fr);gap:.5rem;align-items:center;
+  background:var(--surface);border:1px solid var(--line);border-radius:.6rem;padding:.05rem 1rem}
+.crow.head{background:none;border-color:transparent;padding-block:0;font:500 .78rem/1.2 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:center}
+.crow.head > span:first-child{text-align:left}
+.crow.head .ar{font-size:1.3rem;line-height:1;text-transform:none}
+.crow .w{display:flex;align-items:baseline;gap:.8rem;min-width:0}
+.crow .w .ar{font-size:var(--ar-m);font-weight:700;line-height:1.9;color:var(--tile)}
+.crow .no{justify-self:center;width:1.8rem;height:1.8rem;border-radius:50%;display:grid;place-items:center;background:var(--bad-bg);color:var(--bad);
+  font:700 1.2rem/1 var(--f-body);opacity:0;transform:scale(.4);transition:opacity .3s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
+.crow .no:nth-child(3){--j:1} .crow .no:nth-child(4){--j:2}
+.chk.on .no{opacity:1;transform:none;transition-delay:calc(var(--i)*150ms + var(--j,0)*70ms)}
+.crow .res{justify-self:center;opacity:0;transform:scale(.7);transition:opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i)*110ms)}
+.crow .res.on{opacity:1;transform:none}
+.crow .res .tag{font-size:.85rem}
+
+/* what changes with the noun: demonstrative before, adjective after, pronoun instead (Arabic order, right to left) */
+.gx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 1.2rem minmax(0,1fr);gap:.6rem .7rem;direction:rtl;align-items:stretch}
+.gx .gh{direction:ltr;text-align:center;font:500 .78rem/1.2 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);align-self:end}
+.gx .sp{border-inline-start:2px dashed var(--line);justify-self:center;width:0}
+.gw{direction:ltr;display:flex;flex-direction:column;align-items:center;padding:.15rem .6rem .6rem;border-radius:.7rem;border:2px solid var(--line);background:var(--surface);min-width:0;text-align:center}
+.gw .ar{font-size:var(--ar-m);font-weight:700;line-height:2}
+.gw.noun{border-style:dashed}
+.gw.m{border-color:var(--cobalt)} .gw.m .ar{color:var(--cobalt)}
+.gw.f{border-color:var(--tile)} .gw.f .ar{color:var(--tile)}
+
+/* pronoun table */
+.pr{display:flex;flex-direction:column;gap:.4rem}
+.prow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem 1rem;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:.6rem;padding:0 1.1rem;font-size:1.1rem}
+.prow.head{background:none;border-color:transparent;font:500 .78rem/1.2 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.prow.head .ar{font-size:1.3rem;line-height:1;text-transform:none}
+.prow .cell{display:flex;align-items:baseline;gap:.6rem;min-width:0}
+.prow .cell .ar{font-size:var(--ar-m);font-weight:700;line-height:1.95}
+.prow .cell .tr{font-size:.95rem}
+.prow .sfx{color:var(--coral)}
+.prow .res{color:var(--cobalt)}
+.prow .frag,.prow.frag{transform:translateY(10px)}
+.prow.frag.shown{transform:none}
+
+/* lesson 3 · number: singular in ink, dual in amber (sun), masculine plural cobalt, feminine plural turquoise, broken plural coral */
+.ar.aw{font-size:1.3em}
+.tag.one{background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.tag.d{background:var(--sun-bg);color:var(--sun)}
+.tag.k{background:var(--bad-bg);color:var(--coral)}
+.card.one .ar.big{color:var(--ink)}
+.card.d .ar.big,.card.d .ex .ar,.node.d .ar{color:var(--sun)}
+.card.k .ar.big,.card.k .ex .ar{color:var(--coral)}
+.card .ar.sum{color:var(--cobalt)}
+.card.f .ar.sum{color:var(--tile)}
+.card.k.focus{border-color:var(--coral);box-shadow:0 0 0 3px color-mix(in srgb,var(--coral) 18%,transparent)}
+/* how many: one, two, three dots above the example */
+.pips{display:flex;gap:.4rem;height:1rem;align-items:center}
+.pips i{width:.9rem;height:.9rem;border-radius:50%;background:var(--coral)}
+.pips i:nth-child(2){--i:1} .pips i:nth-child(3){--i:2}
+.slide.active .pips i{animation:pip .45s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i,0)*140ms + 350ms)}
+@keyframes pip{from{transform:scale(0)}}
+/* a form that is not used: struck through when its step comes (data-on) */
+.chip.drop.on{border-style:dashed}
+.chip.drop.on .ar{text-decoration:line-through;text-decoration-color:var(--bad);text-decoration-thickness:3px;opacity:.55}
+.chip.drop.on .tr{color:var(--bad)}
+.lt.out.on .ar{opacity:.28;text-decoration:line-through;text-decoration-color:var(--bad)}
+.lt.out.on small{color:var(--bad)}
+.lt.key small,.lt.keep small{font-weight:700}
+.lt.key small{color:var(--sun)} .lt.keep small{color:var(--cobalt)}
+.say .ar{font-size:1.3em;line-height:1.6}
+.say s .ar{text-decoration:line-through;text-decoration-color:var(--bad)}
+/* summary tree: the left column holds two nodes */
+.tree .col{display:flex;flex-direction:column;gap:1rem;min-width:0}
+.leaf.m .ar{color:var(--cobalt)} .leaf.f .ar{color:var(--tile)} .leaf.k .ar{color:var(--coral)}
+.leaf .ar.ex2{font-size:1.25rem;font-weight:700;color:var(--ink)}
+
+@media (max-width:760px){
+  :root{--t-hero:2.4rem;--t-h2:1.75rem;--t-lead:1.05rem;--ar-l:2.2rem;--ar-m:1.55rem}
+  .cover{grid-template-columns:1fr}
+  .star{width:min(13rem,70%);order:-1}
+  .star .ar{font-size:4rem}
+  .trio,.tanween,.duo,.sm,.hw,.tree,.leaves{grid-template-columns:1fr}
+  .lg{grid-template-columns:repeat(7,minmax(0,1fr))}
+  .brick{font-size:1.1rem;height:2.6rem}
+  .nav .lbl{display:none}
+  .nav{justify-content:flex-end;gap:.55rem}
+  .nav .live{margin-right:auto}
+  .nav .steps{display:none}
+  .leaves.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .crow{gap:.3rem;padding:.1rem .55rem;grid-template-columns:minmax(0,1.5fr) repeat(4,minmax(0,1fr))}
+  .crow .w{flex-direction:column;align-items:flex-start;gap:0}
+  .crow .w .tr{font-size:.8rem}
+  .crow.head{font-size:.6rem;letter-spacing:.02em}
+  .crow .no{width:1.5rem;height:1.5rem;font-size:1rem}
+  .crow .res .tag{font-size:.65rem;padding:.25rem .3rem}
+  .gx{gap:.4rem .3rem;grid-template-columns:repeat(3,minmax(0,1fr)) .5rem minmax(0,1fr)}
+  .gx .gh{font-size:.6rem;letter-spacing:.02em}
+  .gw{padding:.1rem .2rem .4rem}
+  .gw .ar{font-size:1.3rem}
+  .gw .tr{font-size:.8rem}
+  .prow{grid-template-columns:repeat(2,minmax(0,1fr));padding:.25rem .7rem;row-gap:0;font-size:1rem}
+  .prow.head{display:none}
+  .tree .col{gap:.6rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .tw{opacity:1;transform:none}
+  .brick{transform:none}
+}
+/* lesson 4 · plural demonstratives and pronouns: masculine cobalt, feminine turquoise, attached suffix coral */
+.gx.two{grid-template-columns:repeat(2,minmax(0,1fr)) 1.2rem minmax(0,1fr)}
+.gw .sub{font-size:.8rem;color:var(--muted)}
+.chip .ar .sfx,.ar .sfx{color:var(--coral)}
+.card .ar.big.k{color:var(--coral)}
+.pair{display:flex;gap:.5rem 1.4rem;flex-wrap:wrap;align-items:baseline;direction:rtl}
+.pair .ar{font-size:var(--ar-m);font-weight:700;line-height:1.95}
+.pair .ar.m{color:var(--cobalt)} .pair .ar.f{color:var(--tile)}
+.ayahs.three{grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr))}
+.ayahs.three .ayah{padding:1rem 1.1rem}
+.prow.sing{background:none;border-style:dashed}
+.prow.sing .cell .ar{font-size:1.45rem}
+.prow.sing .cell,.prow.sing .tr{color:var(--muted)}
+#q1 .opt .ar,#q2 .opt .ar{font-size:1.5em}
+/* demonstrative table: number and gender down, near and far across */
+.dt{display:flex;flex-direction:column;gap:.35rem}
+.drow{display:grid;grid-template-columns:minmax(0,.8fr) repeat(2,minmax(0,1fr));gap:1rem;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:.6rem;padding:0 1.1rem;min-height:3.2rem}
+.drow.head{background:none;border-color:transparent;min-height:0;font:500 .78rem/1.2 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.drow .dl{font-weight:700;line-height:1.2}
+.drow .dl small{display:block;font-weight:400;font-size:.85rem;color:var(--muted)}
+.drow .dc{display:flex;align-items:baseline;gap:.7rem;min-width:0}
+.drow .dc .ar{font-size:var(--ar-m);font-weight:700;line-height:1.85;color:var(--cobalt)}
+.drow .dc .ar.f{color:var(--tile)}
+.drow .dc .tr{font-size:.95rem}
+.drow.rare{background:none;border-style:dashed}
+.drow.rare .dc .ar{font-size:1.55rem;color:var(--sun)}
+.drow .none{font-size:.9rem;font-style:italic;color:var(--muted)}
+.drow.frag{transform:translateY(10px)} .drow.frag.shown{transform:none}
+.star .ar.long{font-size:4.4rem}
+@media (max-width:760px){
+  .gx.two{grid-template-columns:repeat(2,minmax(0,1fr)) .5rem minmax(0,1fr)}
+  .star .ar.long{font-size:3rem}
+  .drow{gap:.2rem .6rem;padding:.15rem .7rem}
+  .drow.head{font-size:.6rem;letter-spacing:.02em}
+  .drow .dc{flex-direction:column;align-items:flex-start;gap:0}
+  .drow .dc .tr{font-size:.8rem}
+}
+/* lesson 5 · i'rab: the doer (fâil) in cobalt, the one acted on (mef'ûl) in turquoise, the verb neutral; wrong reading in the error colour */
+.iz > div.v{border-color:var(--line)}
+.iz .v .ar{color:var(--ink)} .iz .v .role{color:var(--muted)}
+.iz.mid .ar{font-size:var(--ar-m)}
+.iz.mid > div{padding:.1rem 1rem .5rem}
+.sent{display:flex;flex-direction:column;gap:.35rem;align-items:center}
+.sent .say{justify-content:center}
+.lr{border:2px dashed var(--bad);border-radius:.8rem;padding:.7rem 1.4rem;background:var(--bad-bg);display:flex;flex-direction:column;gap:.3rem}
+.lr .ar{font-size:var(--ar-m);text-align:right;line-height:2.1;color:var(--bad)}
+.lr .meal{color:var(--bad)}
+.tag.ok{background:var(--ok-bg);color:var(--ok)}
+.tag.bad{background:var(--bad-bg);color:var(--bad)}
+.lr .tag.bad{background:var(--surface)}
+.card .ar.mid{font-size:var(--ar-m);font-weight:700;line-height:1.95;color:var(--cobalt)}
+.card .ar.mid .sep{color:var(--muted);font-weight:400}
+/* fill-in table: word, then state, gender, number, ending */
+.ft{display:flex;flex-direction:column;gap:.35rem}
+.frow{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(4,minmax(0,1fr));gap:.6rem;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:.6rem;padding:0 1.1rem;min-height:3.3rem}
+.frow.head{background:none;border-color:transparent;min-height:0;font:500 .78rem/1.2 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.frow .w{display:flex;align-items:baseline;gap:.7rem;min-width:0}
+.frow .w .ar{font-size:var(--ar-m);font-weight:700;line-height:1.9;color:var(--cobalt)}
+.frow .w .tr{font-size:.95rem}
+.frow .v{font-weight:500;min-width:0}
+.frow .v .ar{font-size:1.4rem;line-height:1.5;color:var(--coral);font-weight:700}
+.frow .v.frag{transform:translateY(8px)} .frow .v.frag.shown{transform:none}
+.frow.done{background:none;border-style:dashed}
+.frow.done .w .ar{color:var(--muted)}
+#q2 .q > .ar{font-size:1.7rem}
+#q1 .why .ar,#q2 .why .ar{font-size:1.2rem;line-height:1.6}
+/* harakat in their own colour: ötre cobalt, üstün turquoise, esre coral, cezm amber; the long letters follow the same families (و ا ي).
+   Chrome paints a mark in its base letter's colour, so a coloured mark is drawn as two layers: the whole word in the mark's colour
+   underneath, the same word without that mark on top (marks take no width, so the layers line up exactly). */
+/* bright, saturated hues so a mark stands apart from the dark ink and from each other */
+:root{--h-u:#0A7CFF;--h-f:#00A63E;--h-k:#E8182C;--h-s:#F28C00}
+.hv{position:relative;display:inline-block}
+.hv>.hl{position:absolute;inset:0;white-space:nowrap}
+.hv>.ht{position:relative;color:var(--ink);-webkit-text-stroke:.01em currentColor}
+.hl.u,.lv.u,.hg.u,.hkey .u{color:var(--h-u)} .hl.f,.lv.f,.hg.f,.hkey .f{color:var(--h-f)}
+.hl.k,.lv.k,.hg.k,.hkey .k{color:var(--h-k)} .hl.s,.lv.s,.hg.s,.hkey .s{color:var(--h-s)}
+.hkey{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;align-items:center;font-weight:500}
+.hkey > span{display:inline-flex;align-items:center;gap:.4rem}
+.hkey i{width:.9rem;height:.9rem;border-radius:50%;background:currentColor}
+.hkey .ar{font-size:1.3rem;line-height:1.4}
+.hkey .small{font-weight:400}
+.ar.hn{font-weight:700;line-height:1.5;margin-inline:.2em}
+.ar.hn.u{color:var(--h-u)} .ar.hn.f{color:var(--h-f)} .ar.hn.k{color:var(--h-k)} .ar.hn.s{color:var(--h-s)}
+.iz small .ar.hn,.chip .tr .ar.hn{font-size:1.15rem}
+.hkey .ar.hn{font-size:1.25rem}
+.hnames{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.1rem .8rem}
+.hrow{display:flex;align-items:baseline;gap:.45rem;min-width:0}
+.hrow .ar.g{font-size:1.6rem;line-height:1.6;width:1.4rem;text-align:center}
+.hrow.u .g{color:var(--h-u)} .hrow.f .g{color:var(--h-f)} .hrow.k .g{color:var(--h-k)} .hrow.s .g{color:var(--h-s)}
+.hrow .ar.hn{font-size:1.35rem}
+.hrow .tr{font-size:.85rem;white-space:nowrap}
+.lr .ar{color:var(--ink)}
+.frow.done .w .ar .ht,.frow.done .w .ar .hink{color:var(--muted)}
+.hink{color:var(--ink)}
+@media (max-width:760px){
+  .frow{gap:.3rem;padding:.15rem .6rem;font-size:.85rem}
+  .frow.head{font-size:.58rem;letter-spacing:.02em}
+  .frow .w{flex-direction:column;align-items:flex-start;gap:0}
+  .frow .w .ar{font-size:1.3rem}
+  .frow .w .tr{font-size:.75rem}
+  .frow .v .ar{font-size:1.1rem}
+  .lr{padding:.6rem .9rem}
+  #q2 .q > .ar{font-size:1.3rem;white-space:nowrap}
+  .dt.an .drow{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);row-gap:0;padding:.3rem .8rem}
+  .dt.an .drow > :nth-child(3){grid-column:1/-1;font-size:.9rem;color:var(--muted)}
+  .dt.an .drow.head{display:none}
+  .dt.an .drow .dc{display:block}
+  .dt.an .drow .dc .ar{font-size:1.3rem;line-height:1.7;white-space:nowrap}
+}
+/* lesson 6 · review: a slide whose table rows sit a little closer (row height only, text size unchanged) */
+.slide.tight .frow{min-height:2.75rem}
+.slide.tight .drow{min-height:2.6rem}
+.slide.tight .drow .dc .ar{font-size:1.5rem;line-height:1.9}
+.slide.tight .ayah{padding-block:.8rem}
+.leaf .num{font-size:.95rem}
+.hw .ar{white-space:nowrap}
+@media (max-width:760px){
+  .card .xf.compact{gap:.4rem}
+  .card .xf.compact .chip{padding:.15rem .55rem}
+  .card .xf.compact .chip .tr{font-size:.8rem}
+  .dt.an .drow .dl .ar{white-space:nowrap;font-size:1.3rem!important}
+}
+/* lesson 7 · verbs: root letters in three fixed colours (1st cobalt, 2nd turquoise, 3rd amber), the past-tense ending ت in coral with its haraka in the haraka colour */
+.r1{color:var(--cobalt)} .r2{color:var(--tile)} .r3{color:var(--sun)}
+.rk{color:var(--coral)}
+.hl .sfx,.hl .r1,.hl .r2,.hl .r3,.hl .rk{color:inherit}
+.slide.tight .vr{min-height:2.75rem}
+.card.m .ar.big .ht{color:var(--cobalt)} .card.f .ar.big .ht{color:var(--tile)}
+.vz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+.vzc{display:flex;flex-direction:column;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:.7rem;padding:0 .6rem .45rem;min-width:0;text-align:center}
+.vzc .ar{font-size:var(--ar-m);font-weight:700;line-height:1.95;white-space:nowrap}
+.vzc .tr{font-size:.95rem}
+@media (max-width:760px){ .vz{grid-template-columns:repeat(2,minmax(0,1fr))} .vzc .ar{font-size:1.3rem} }
+/* pronoun table: Arabic order, singular on the right */
+.zt{display:grid;grid-template-columns:minmax(0,1.15fr) repeat(3,minmax(0,1fr));gap:.35rem;direction:rtl}
+.zt .zh{direction:ltr;text-align:center;font:500 .78rem/1.2 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);align-self:end;padding-bottom:.1rem}
+.zt .zl{direction:ltr;display:flex;flex-direction:column;justify-content:center;padding:0 .8rem;border-radius:.55rem;background:var(--bg);font-weight:700;line-height:1.15;min-width:0}
+.zt .zl small{font-weight:400;font-size:.8rem;color:var(--muted)}
+.zc{position:relative;direction:ltr;display:flex;align-items:baseline;justify-content:center;gap:.5rem;min-height:2.85rem;border-radius:.55rem;border:1px solid var(--line);background:var(--surface);min-width:0;padding:0 .4rem}
+.zc .ar{font-size:1.75rem;font-weight:700;line-height:1.75}
+.zc .tr{font-size:.85rem}
+.zc.now{border:2px solid var(--cobalt)} .zc.now .ar{color:var(--cobalt)}
+.zc.now.f{border-color:var(--tile)} .zc.now.f .ar{color:var(--tile)}
+.zc.old{background:none;border-style:dashed} .zc.old .ar{color:var(--muted);font-size:1.45rem}
+.zc.q{background:none;border-style:dashed;align-items:center} .zc.q span{font:700 1.3rem/1 var(--f-display);color:var(--line)} .zc.q small{font-size:.75rem;color:var(--muted)}
+.zc.x{background:repeating-linear-gradient(45deg,transparent 0 .5rem,var(--line) .5rem .58rem);border-style:dashed}
+.zc.span2{grid-row:span 2}
+.zc .zn{position:absolute;top:.25rem;left:.3rem;width:1.15rem;height:1.15rem;border-radius:50%;background:var(--coral);color:var(--bg);font:700 .7rem/1.15rem var(--f-body);text-align:center;opacity:0;transform:scale(.3);transition:opacity .3s ease,transform .4s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--n)*90ms)}
+.zt.on .zn{opacity:1;transform:none}
+.zt .hot{transition:box-shadow .4s ease}
+.zt .hot.on{box-shadow:0 0 0 3px color-mix(in srgb,var(--coral) 35%,transparent)}
+/* verb tables: Arabic order (pronoun on the right) */
+.vt{display:flex;flex-direction:column;gap:.35rem}
+.vr{display:grid;grid-template-columns:var(--vc,repeat(4,minmax(0,1fr)));gap:.5rem 1rem;align-items:center;direction:rtl;background:var(--surface);border:1px solid var(--line);border-radius:.6rem;padding:0 1.1rem;min-height:3.2rem}
+.vr > *{direction:ltr;min-width:0;text-align:center}
+.vr.head{background:none;border-color:transparent;min-height:0;font:500 .78rem/1.2 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.vr.head .ar{font-size:1.4rem;line-height:1.3;text-transform:none;color:var(--ink);font-weight:700}
+.vr .ar{font-size:var(--ar-m);font-weight:700;line-height:1.9}
+.vr .ar.pn{color:var(--ink);font-size:1.6rem}
+.vr .tr{font-size:.95rem}
+.vr.frag{transform:translateY(10px)} .vr.frag.shown{transform:none}
+.vr.pat{background:none;border-style:dashed}
+.vr.pat .ar{color:var(--muted)}
+.vr .rt{font-family:var(--f-ar);direction:rtl;font-size:1.5rem;font-weight:700;letter-spacing:.25em}
+/* a word family: the root letters glow when their step comes */
+.fam{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.6rem;direction:rtl}
+.fw{direction:ltr;display:flex;flex-direction:column;align-items:center;padding:.1rem .5rem .55rem;border:1px solid var(--line);border-radius:.7rem;background:var(--surface);min-width:0;text-align:center}
+.fw .ar{font-size:var(--ar-m);font-weight:700;line-height:2}
+.fw .tr{font-size:.95rem}
+.fw b{font-weight:700;color:var(--ink);font-style:normal}
+.fam .rk{transition:color .5s ease}
+.fam:not(.on) .rk{color:inherit}
+.rootbox{display:flex;gap:.6rem;justify-content:center;direction:rtl}
+.rootbox span{font-family:var(--f-ar);font-size:var(--ar-l);font-weight:700;line-height:1.6;width:4.2rem;text-align:center;border-radius:.6rem;border:2px solid var(--coral);color:var(--coral);background:var(--surface)}
+.famcard .ar.sum{font-size:1.45rem;color:var(--ink)}
+.famcard .roots{font-family:var(--f-ar);font-size:1.6rem;font-weight:700;color:var(--coral);letter-spacing:.3em;direction:rtl;line-height:1.6}
+/* verb tree */
+.vtree{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.8fr) minmax(0,1fr);gap:.8rem;direction:rtl}
+.vtree > .node{direction:ltr;align-items:center;text-align:center}
+.vtree .node .ar{font-size:1.55rem}
+.vtree .node .ar.ex{font-size:var(--ar-m);color:var(--ink)}
+.vtree .node.now{border:2px solid var(--coral)}
+.vtree .node.now .tag{background:var(--bad-bg);color:var(--coral)}
+.subs{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;direction:rtl}
+.subs > div{direction:ltr;display:flex;flex-direction:column;align-items:center;border:1px dashed var(--line);border-radius:.55rem;padding:0 .6rem .3rem;min-width:0}
+.subs .ar{font-size:1.45rem!important;line-height:1.8}
+.subs small{font-size:.78rem;color:var(--muted);white-space:nowrap}
+.masdar{display:flex;align-items:center;gap:1rem;justify-content:center;flex-wrap:wrap}
+.masdar .ar{font-size:1.6rem;font-weight:700}
+/* rhyme: pronoun and ending side by side */
+.rhyme{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}
+.rh{display:flex;flex-direction:column;align-items:center;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:.8rem;padding:.2rem .8rem .7rem;min-width:0;text-align:center}
+.rh .ar{font-size:var(--ar-l);font-weight:700;line-height:2}
+.rh .tr{font-size:1rem}
+.say2{display:flex;gap:.6rem 1.6rem;flex-wrap:wrap;justify-content:center;align-items:baseline;font:500 1.3rem/1.4 var(--f-display)}
+.say2 .ar{font-size:var(--ar-m);font-weight:700;line-height:1.8}
+.say2 b{color:var(--coral)}
+.say2 s{color:var(--bad);text-decoration-thickness:2px}
+@media (max-width:760px){
+  .zt{grid-template-columns:minmax(0,1fr) repeat(3,minmax(0,1fr));gap:.25rem}
+  .zt .zh{font-size:.58rem;letter-spacing:.02em}
+  .zt .zl{padding:0 .35rem;font-size:.75rem}
+  .zt .zl small{font-size:.62rem}
+  .zc{min-height:2.4rem;flex-direction:column;align-items:center;gap:0;padding:0 .15rem}
+  .zc .ar{font-size:1.3rem;line-height:1.6}
+  .zc.old .ar{font-size:1.15rem}
+  .zc .tr{font-size:.65rem;line-height:1.1;padding-bottom:.15rem}
+  .vr{gap:.2rem .5rem;padding:.1rem .6rem;min-height:2.8rem}
+  .vr.head{font-size:.6rem;letter-spacing:.02em}
+  .vr .ar{font-size:1.35rem;line-height:1.75}
+  .vr .ar.pn{font-size:1.2rem}
+  .vr .tr{font-size:.78rem}
+  .vr .rt{font-size:1.1rem;letter-spacing:.1em}
+  .fam{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fw .ar{font-size:1.5rem}
+  .rootbox span{font-size:2.2rem;width:3.2rem}
+  .vtree,.rhyme{grid-template-columns:1fr}
+  .say2{font-size:1.05rem}
+}
+/* lesson 8 · plural past: the silent elif of ـُوا drawn faint (hidden in the coloured layer so it never shows through); plural pronouns in the colour of their gender */
+.ga{opacity:.32}
+.hl .ga{visibility:hidden}
+.ex .ar.m{color:var(--cobalt)} .ex .ar.f{color:var(--tile)}
+.lt.silent .ar{opacity:.35}
+.lt.silent small{font-style:italic}
+.lt.sx .ar{background:var(--bad-bg);color:var(--coral)}
+.lt.sx small{color:var(--coral);font-weight:700}
+.rhyme.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+.vr .vf{display:flex;align-items:baseline;justify-content:center;gap:.6rem;flex-wrap:wrap;min-width:0}
+.vr .vf .tr{font-size:.9rem}
+.go-row{display:flex;justify-content:flex-start}
+.go{font:700 1.1rem/1 var(--f-body);padding:.9rem 1.6rem;border-radius:999px;border:1px solid var(--cobalt);background:var(--cobalt);color:var(--bg);cursor:pointer}
+.go:hover{filter:brightness(1.08)} .go:focus-visible{outline:2px solid var(--cobalt);outline-offset:3px}
+.go[hidden]{display:none}
+.vr .tr .ar.sfx,.hkey .ar.sfx{color:var(--coral);margin-inline:.15em .35em}
+@media (max-width:760px){
+  .rhyme.four{grid-template-columns:1fr}
+  .vr .vf{flex-direction:column;align-items:center;gap:0}
+  .vr .vf .tr{font-size:.72rem;line-height:1.1;padding-bottom:.2rem}
+}
+/* lesson 9 · present tense: the prefix in coral like the past-tense suffix; the course road map at the start of every lesson from now on */
+.pfx{color:var(--coral)}
+.hl .pfx{color:inherit}
+.road{display:flex;flex-direction:column;gap:.55rem}
+.rrow{display:grid;grid-template-columns:6.2rem repeat(7,minmax(0,1fr));gap:.5rem;align-items:stretch}
+.rlab{display:flex;flex-direction:column;justify-content:center;padding:0 .2rem;line-height:1.15}
+.rlab b{font:700 1.3rem/1.1 var(--f-display)}
+.rlab small{font-size:.8rem;color:var(--muted)}
+.rd{position:relative;display:flex;flex-direction:column;gap:0;padding:.45rem .7rem .2rem;border:1px solid var(--line);border-radius:.65rem;background:var(--surface);min-width:0;line-height:1.2}
+.rd .rn{font:700 1rem/1 var(--f-display);color:var(--coral);font-variant-numeric:tabular-nums}
+.rd b{font-size:.92rem;margin-top:.3rem}
+.rd .ar{font-size:1.35rem;font-weight:700;line-height:1.9;text-align:right;margin-top:auto;white-space:nowrap}
+.rd.done{background:none}
+.rd.done b,.rd.done .ar{color:var(--muted)}
+.rd.done .rn::after{content:" ✓";color:var(--ok)}
+.rd.next{background:none;border-style:dashed}
+.rd.next .ar{color:var(--ink)}
+.rd.now{border:2px solid var(--cobalt)}
+.rd.now .rn,.rd.now .ar{color:var(--cobalt)}
+.rd .today{position:absolute;top:.4rem;right:.45rem;font:700 .62rem/1 var(--f-body);letter-spacing:.1em;text-transform:uppercase;padding:.25rem .4rem;border-radius:4px;background:var(--cobalt);color:var(--bg)}
+.rd.now.on{animation:glow 1.6s ease-in-out 2 forwards}
+@keyframes glow{0%,100%{box-shadow:0 0 0 4px color-mix(in srgb,var(--cobalt) 22%,transparent)}50%{box-shadow:0 0 0 10px color-mix(in srgb,var(--cobalt) 8%,transparent)}}
+.rd.now.on{box-shadow:0 0 0 4px color-mix(in srgb,var(--cobalt) 22%,transparent)}
+.rrow.later .rd{grid-column:2/-1;flex-direction:row;align-items:center;gap:.5rem 1.2rem;flex-wrap:wrap;padding:.55rem .9rem;font-weight:500;color:var(--muted)}
+.rrow.later .rd b{margin:0;color:var(--ink)}
+/* verb tree with what is done, what is today, what comes later */
+.vtree .node.done{background:none}
+.vtree .node.done .ar{color:var(--muted)}
+.vtree .node.today{border:2px solid var(--cobalt)}
+.node .tag.tdy{background:var(--cobalt);color:var(--bg)}
+.node .tag.dn{background:var(--ok-bg);color:var(--ok)}
+.subs > div.today{border:2px solid var(--cobalt)}
+.subs > div.today .ar{color:var(--cobalt)}
+.subs small b{color:var(--cobalt)}
+.vzc .ar .hl{white-space:nowrap}
+#q1 .opts,#q2 .opts{gap:.3rem}
+#q1 .opt,#q2 .opt{padding:.3rem .5rem}
+#q1 .opt .ar,#q2 .opt .ar{font-size:1.3em;line-height:1.5}
+#q1 .q,#q2 .q{gap:.35rem;padding:.6rem .7rem}
+@media (max-width:760px){
+  .rrow{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .rlab{grid-column:1/-1;flex-direction:row;align-items:baseline;gap:.6rem}
+  .rrow.later .rd{grid-column:1/-1}
+  .rd .ar{font-size:1.15rem}
+}
+</style>
+
+<div class="deck" id="deck">
+
+<!-- 1 · Kapak -->
+<section class="slide active" data-label="Kapak">
+  <div class="wrap">
+    <div class="cover">
+      <div class="copy">
+        <span class="eyebrow">Kur'an dilbilgisi · Ders 10</span>
+        <h1>Çoğulla muzâri: yaparlar, yapmazlar</h1>
+        <p class="lead">Muzârinin cem (çoğul) çekimini öğreniyoruz: ön ek yine başta, çoğulda sona da ek geliyor. Sonra fiili tek kelimeyle olumsuz yapıyoruz: “yapmaz”.</p>
+        <div class="keys small"><kbd>→</kbd><kbd>Boşluk</kbd> ilerle <kbd>←</kbd> geri <kbd>F</kbd> tam ekran</div>
+      </div>
+      <div class="star" aria-hidden="true">
+        <svg viewBox="-50 -50 100 100">
+          <g class="spin">
+            <rect x="-34" y="-34" width="68" height="68" rx="2" fill="none" stroke="var(--line)" stroke-width="1.4"/>
+            <rect x="-34" y="-34" width="68" height="68" rx="2" fill="none" stroke="var(--line)" stroke-width="1.4" transform="rotate(45)"/>
+            <rect x="-24" y="-24" width="48" height="48" fill="none" stroke="var(--tile)" stroke-width=".8" opacity=".6"/>
+            <rect x="-24" y="-24" width="48" height="48" fill="none" stroke="var(--tile)" stroke-width=".8" opacity=".6" transform="rotate(45)"/>
+          </g>
+          <circle r="27" fill="var(--surface)" stroke="var(--coral)" stroke-width=".8"/>
+        </svg>
+        <span class="ar"><span class="pfx">يَ</span><span class="r1">فْ</span><span class="r2">عَ</span><span class="r3">لُ</span><span class="sfx">ونَ</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · Yol haritası · bütün kurs -->
+<section class="slide" data-label="Yol haritası · Bütün kurs">
+  <div class="wrap">
+    <span class="eyebrow">Yol haritası · Neredeyiz?</span>
+    <h2>Kursun bütünü</h2>
+    <div class="road">
+      <div class="rrow">
+        <div class="rlab"><b>İsim</b><small>Ders 1–6</small></div>
+        <div class="rd done"><span class="rn">1</span><b>Belirlilik</b><span class="ar">الْ · ـٌ</span></div>
+        <div class="rd done"><span class="rn">2</span><b>Cinsiyet</b><span class="ar">ـَة</span></div>
+        <div class="rd done"><span class="rn">3</span><b>Sayı</b><span class="ar">ـَانِ · ـُونَ</span></div>
+        <div class="rd done"><span class="rn">4</span><b>Zamir ve işaret</b><span class="ar">هُمْ · هَٰؤُلَاءِ</span></div>
+        <div class="rd done"><span class="rn">5</span><b>İ'râb</b><span class="ar">ـُ ـَ ـِ</span></div>
+        <div class="rd done"><span class="rn">6</span><b>Sıfat ve haber</b><span class="ar">بَيْتٌ كَبِيرٌ</span></div>
+      </div>
+      <div class="rrow frag" data-step="1">
+        <div class="rlab"><b>Fiil</b><small>Ders 7–13</small></div>
+        <div class="rd done"><span class="rn">7</span><b>Kök, vezin, mâzî</b><span class="ar">فَعَلَ</span></div>
+        <div class="rd done"><span class="rn">8</span><b>Mâzî çoğul, <span class="ar" style="font-size:1.1em;line-height:1">مَا</span></b><span class="ar">فَعَلُوا</span></div>
+        <div class="rd done"><span class="rn">9</span><b>Muzâri tekil</b><span class="ar">يَفْعَلُ</span></div>
+        <div class="rd now" data-on="2"><span class="rn">10</span><span class="today">bugün</span><b>Muzâri çoğul, <span class="ar" style="font-size:1.1em;line-height:1">لَا</span></b><span class="ar">يَفْعَلُونَ</span></div>
+        <div class="rd next"><span class="rn">11</span><b>Mastar, fiil kalıpları</b><span class="ar">التَّفْعِيل</span></div>
+        <div class="rd next"><span class="rn">12</span><b>Mansûb ve meczûm</b><span class="ar">لَمْ يَفْعَلْ</span></div>
+        <div class="rd next"><span class="rn">13</span><b>Kalıplar VI–X, ikil</b><span class="ar">يَفْعَلَانِ</span></div>
+      </div>
+      <div class="rrow later frag" data-step="3">
+        <div class="rlab"><b>Sonra</b></div>
+        <div class="rd next"><b>Emir</b><span>meçhul (edilgen)</span><span>ism-i fâil (yapan)</span><span>illetli fiiller…</span></div>
+      </div>
+    </div>
+    <p class="note frag" data-step="3">Bugünün sonunda muzârinin on çekimini tanıyacak, Kur'an'daki çoğul ve olumsuz muzârileri bulacağız.</p>
+  </div>
+</section>
+
+<!-- 3 · Yol haritası · fiil ağacı -->
+<section class="slide tight" data-label="Yol haritası · Bugün nerede?">
+  <div class="wrap">
+    <span class="eyebrow">Yol haritası · Fiil ağacı</span>
+    <h2>Bugün ağacın neresindeyiz?</h2>
+    <div class="node root"><span class="ar">الْفِعْلُ</span><span class="small">Ders 7'deki ağaç · örnek kök: ك ت ب (yazmak)</span></div>
+    <div class="vtree">
+      <div class="node done"><span class="tag dn">Mâzî · Ders 7–8 ✓</span><span class="ar ex">كَتَبَ · كَتَبُوا</span><span class="small">yazdı, yazdılar</span></div>
+      <div class="node today frag" data-step="1"><span class="tag tdy">Muzâri</span>
+        <div class="subs">
+          <div class="today"><span class="ar"><span class="hv">يَكْتُب<i class="u">ُ</i></span></span><small>merfû · <b>bugün</b></small></div>
+          <div><span class="ar"><span class="hv">يَكْتُب<i class="f">َ</i></span></span><small>mansûb · Ders 12</small></div>
+          <div><span class="ar"><span class="hv">يَكْتُب<i class="s">ْ</i></span></span><small>meczûm · Ders 12</small></div>
+        </div>
+        <span class="small">üçü de “yazar”; Ders 9'da dammeli olanın tekilini çektik, bugün çoğulunu</span>
+      </div>
+      <div class="node frag" data-step="2"><span class="tag one">Emir · ileride</span><span class="ar ex">اُكْتُبْ</span><span class="small">yaz!</span></div>
+    </div>
+    <div class="duo">
+      <div class="node today frag" data-step="3"><span class="tag tdy">Olumsuz · bugün</span><span class="ar"><span class="rk">لَا</span> يَكْتُبُ</span><span class="small">“yazmaz” · mâzîde <span class="ar aw">مَا كَتَبَ</span> (Ders 8)</span></div>
+      <div class="node frag" data-step="3"><span class="tag">Mastar · Ders 11</span><span class="ar">الْكِتَابَةُ</span><span class="small">yazmak, yazı</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · Giriş · Ders 9 tekrarı -->
+<section class="slide tight" data-label="Giriş · Ders 9 tekrarı">
+  <div class="wrap">
+    <span class="eyebrow">Giriş · Ders 9'dan Ders 10'a</span>
+    <h2>Geçen ders: beş tekil çekim</h2>
+    <div class="vt" style="--vc:minmax(0,.8fr) minmax(0,1.2fr) minmax(0,1.3fr)">
+      <div class="vr head"><span>Zamir</span><span>Müfred (tekil)</span><span>Türkçe</span></div>
+      <div class="vr"><span class="ar pn">هُوَ</span><span class="ar"><span class="pfx">يَ</span>فْعَلُ</span><span>o yapar</span></div>
+      <div class="vr"><span class="ar pn">هِيَ</span><span class="ar"><span class="pfx">تَ</span>فْعَلُ</span><span>o (kadın) yapar</span></div>
+      <div class="vr"><span class="ar pn">أَنْتَ</span><span class="ar"><span class="pfx">تَ</span>فْعَلُ</span><span>sen yaparsın</span></div>
+      <div class="vr"><span class="ar pn">أَنْتِ</span><span class="ar"><span class="pfx">تَ</span>فْعَلِ<span class="sfx">ينَ</span></span><span>sen (kadın) yaparsın</span></div>
+      <div class="vr"><span class="ar pn">أَنَا</span><span class="ar"><span class="pfx">أَ</span>فْعَلُ</span><span>ben yaparım</span></div>
+    </div>
+    <p class="frag" data-step="1">Kimin yaptığını baştaki ön ek söylüyordu; yalnız <span class="ar aw">أَنْتِ</span> çekiminde sona da <span class="ar aw sfx">ـِينَ</span> geliyordu.</p>
+    <p class="note frag" data-step="2">Bugün yanına cem (çoğul) sütununu koyuyoruz. Ön ek yine başta; çoğulda sona da bakacağız.</p>
+  </div>
+</section>
+
+<!-- 5 · Muzâri · çoğul çekim -->
+<section class="slide tight" data-label="Muzâri · Çoğul çekim">
+  <div class="wrap">
+    <span class="eyebrow">Muzâri · Bab I · Cem (çoğul)</span>
+    <h2>“Yaparlar, yaparsınız, yaparız”</h2>
+    <div class="vt" style="--vc:minmax(0,.8fr) minmax(0,1.1fr) minmax(0,1.1fr) minmax(0,1.3fr)">
+      <div class="vr head"><span>Zamir</span><span>Fiil</span><span>Ön ek · son</span><span>Türkçe</span></div>
+      <div class="vr"><span class="ar pn">هُمْ</span><span class="ar"><span class="pfx">يَ</span>فْعَلُ<span class="sfx">ونَ</span></span><span class="tr"><span class="ar aw sfx">يَـ</span> + <span class="ar aw sfx">ـُونَ</span></span><span>onlar yapar</span></div>
+      <div class="vr frag" data-step="1"><span class="ar pn">هُنَّ</span><span class="ar"><span class="pfx">يَ</span>فْعَلْ<span class="sfx">نَ</span></span><span class="tr"><span class="ar aw sfx">يَـ</span> + <span class="ar aw sfx">ـْنَ</span></span><span>onlar (kadınlar) yapar</span></div>
+      <div class="vr frag" data-step="2"><span class="ar pn">أَنْتُمْ</span><span class="ar"><span class="pfx">تَ</span>فْعَلُ<span class="sfx">ونَ</span></span><span class="tr"><span class="ar aw sfx">تَـ</span> + <span class="ar aw sfx">ـُونَ</span></span><span>siz yaparsınız</span></div>
+      <div class="vr frag" data-step="3"><span class="ar pn">أَنْتُنَّ</span><span class="ar"><span class="pfx">تَ</span>فْعَلْ<span class="sfx">نَ</span></span><span class="tr"><span class="ar aw sfx">تَـ</span> + <span class="ar aw sfx">ـْنَ</span></span><span>siz (kadınlar) yaparsınız</span></div>
+      <div class="vr frag" data-step="4"><span class="ar pn">نَحْنُ</span><span class="ar"><span class="pfx">نَ</span>فْعَلُ</span><span class="tr"><span class="ar aw sfx">نَـ</span></span><span>biz yaparız</span></div>
+    </div>
+    <p class="note frag" data-step="5"><span class="ar aw sfx">ـْنَ</span> mâzîden tanıdık: <span class="ar aw">فَعَلْ<span class="sfx">نَ</span></span> (yaptılar) ↔ <span class="ar aw"><span class="pfx">يَ</span>فْعَلْ<span class="sfx">نَ</span></span> (yaparlar). Son aynı; muzâriyi baştaki <span class="ar aw sfx">يَـ</span> gösterir.</p>
+  </div>
+</section>
+
+<!-- 6 · Muzâri · üç fiil çoğul -->
+<section class="slide tight" data-label="Muzâri · Üç fiil (çoğul)">
+  <div class="wrap">
+    <span class="eyebrow">Muzâri · Bab I'in üç çeşidi · Cem (çoğul)</span>
+    <h2>Giderler, yazarlar, yönelirler</h2>
+    <div class="vt" style="--vc:minmax(0,.7fr) repeat(3,minmax(0,1fr))">
+      <div class="vr head"><span>Zamir</span><span><span class="ar"><span class="hv">يَذْه<i class="f">َ</i>بُ</span></span></span><span><span class="ar"><span class="hv">يَكْت<i class="u">ُ</i>بُ</span></span></span><span><span class="ar"><span class="hv">يَقْص<i class="k">ِ</i>دُ</span></span></span></div>
+      <div class="vr"><span class="ar pn">هُمْ</span><span class="ar"><span class="pfx">يَ</span>ذْهَبُ<span class="sfx">ونَ</span></span><span class="ar"><span class="pfx">يَ</span>كْتُبُ<span class="sfx">ونَ</span></span><span class="ar"><span class="pfx">يَ</span>قْصِدُ<span class="sfx">ونَ</span></span></div>
+      <div class="vr frag" data-step="1"><span class="ar pn">هُنَّ</span><span class="ar"><span class="pfx">يَ</span>ذْهَبْ<span class="sfx">نَ</span></span><span class="ar"><span class="pfx">يَ</span>كْتُبْ<span class="sfx">نَ</span></span><span class="ar"><span class="pfx">يَ</span>قْصِدْ<span class="sfx">نَ</span></span></div>
+      <div class="vr frag" data-step="1"><span class="ar pn">أَنْتُمْ</span><span class="ar"><span class="pfx">تَ</span>ذْهَبُ<span class="sfx">ونَ</span></span><span class="ar"><span class="pfx">تَ</span>كْتُبُ<span class="sfx">ونَ</span></span><span class="ar"><span class="pfx">تَ</span>قْصِدُ<span class="sfx">ونَ</span></span></div>
+      <div class="vr frag" data-step="1"><span class="ar pn">أَنْتُنَّ</span><span class="ar"><span class="pfx">تَ</span>ذْهَبْ<span class="sfx">نَ</span></span><span class="ar"><span class="pfx">تَ</span>كْتُبْ<span class="sfx">نَ</span></span><span class="ar"><span class="pfx">تَ</span>قْصِدْ<span class="sfx">نَ</span></span></div>
+      <div class="vr frag" data-step="1"><span class="ar pn">نَحْنُ</span><span class="ar"><span class="pfx">نَ</span>ذْهَبُ</span><span class="ar"><span class="pfx">نَ</span>كْتُبُ</span><span class="ar"><span class="pfx">نَ</span>قْصِدُ</span></div>
+    </div>
+    <p class="note frag" data-step="2">Yine orta hareke kalır. Değişen yalnız ön ek ve son.</p>
+  </div>
+</section>
+
+<!-- 7 · Muzâri · on çekim -->
+<section class="slide tight" data-label="Muzâri · On çekim">
+  <div class="wrap">
+    <span class="eyebrow">Muzâri · Tekil ve çoğul bir arada</span>
+    <h2>Bütün tablo</h2>
+    <div class="vt" style="--vc:minmax(0,.7fr) minmax(0,1fr) minmax(0,.7fr) minmax(0,1fr)">
+      <div class="vr head"><span>Zamir</span><span>Müfred (tekil)</span><span>Zamir</span><span>Cem (çoğul)</span></div>
+      <div class="vr"><span class="ar pn">هُوَ</span><span class="ar"><span class="pfx">يَ</span>فْعَلُ</span><span class="ar pn">هُمْ</span><span class="ar"><span class="pfx">يَ</span>فْعَلُ<span class="sfx">ونَ</span></span></div>
+      <div class="vr"><span class="ar pn">هِيَ</span><span class="ar"><span class="pfx">تَ</span>فْعَلُ</span><span class="ar pn">هُنَّ</span><span class="ar"><span class="pfx">يَ</span>فْعَلْ<span class="sfx">نَ</span></span></div>
+      <div class="vr"><span class="ar pn">أَنْتَ</span><span class="ar"><span class="pfx">تَ</span>فْعَلُ</span><span class="ar pn">أَنْتُمْ</span><span class="ar"><span class="pfx">تَ</span>فْعَلُ<span class="sfx">ونَ</span></span></div>
+      <div class="vr"><span class="ar pn">أَنْتِ</span><span class="ar"><span class="pfx">تَ</span>فْعَلِ<span class="sfx">ينَ</span></span><span class="ar pn">أَنْتُنَّ</span><span class="ar"><span class="pfx">تَ</span>فْعَلْ<span class="sfx">نَ</span></span></div>
+      <div class="vr"><span class="ar pn">أَنَا</span><span class="ar"><span class="pfx">أَ</span>فْعَلُ</span><span class="ar pn">نَحْنُ</span><span class="ar"><span class="pfx">نَ</span>فْعَلُ</span></div>
+    </div>
+    <p class="frag" data-step="1">Satır satır okuyun: <i>huve yef'alu, hum yef'alûne · hiye tef'alu, hunne yef'alne · ente tef'alu, entum tef'alûne…</i></p>
+    <p class="note frag" data-step="2">Bu tabloyu kâğıda birkaç kez yazın. <span class="ar aw">فَعَلَ يَفْعَلُ</span>'nun çekimini oturtan her fiili çeker.</p>
+  </div>
+</section>
+
+<!-- 8 · Muzâri · ön ek harfleri -->
+<section class="slide" data-label="Muzâri · Ön ek harfleri">
+  <div class="wrap">
+    <span class="eyebrow">Muzâri · Gözlem · Ön ek</span>
+    <h2>Dört ön ek, bir kelime: <span class="ar">أَنَيْتُ</span></h2>
+    <div class="rootbox"><span>أ</span><span>ن</span><span>ي</span><span>ت</span></div>
+    <p class="frag" data-step="1">Her muzâri bu dört harften biriyle başlar. Sarf kitapları onları <span class="ar aw">أَنَيْتُ</span> (eneytu) kelimesinde toplar ve <b>hurûfu'l-muzâraa</b> (<span class="ar aw">حُرُوفُ الْمُضَارَعَةِ</span>, muzâri harfleri) diye adlandırır.</p>
+    <div class="rhyme frag" data-step="2">
+      <div class="rh"><span class="ar"><span class="sfx">أَ</span>نَا ← <span class="pfx">أَ</span>فْعَلُ</span><span class="tr"><b>e</b>ne → <b>e</b>f'alu</span></div>
+      <div class="rh"><span class="ar"><span class="sfx">نَ</span>حْنُ ← <span class="pfx">نَ</span>فْعَلُ</span><span class="tr"><b>na</b>hnu → <b>ne</b>f'alu</span></div>
+      <div class="rh"><span class="ar">أَنْ<span class="sfx">تَ</span> ← <span class="pfx">تَ</span>فْعَلُ</span><span class="tr">en<b>te</b> → <b>te</b>f'alu</span></div>
+    </div>
+    <p class="small frag" data-step="2">Ön ek zamire benzer: ezberi kolaylaştırır.</p>
+    <p class="note blue frag" data-step="3">Dikkat: Bu harflerle başlayan her fiil muzâri değildir. <span class="ar aw">أَخَذَ</span> (aldı), <span class="ar aw">نَصَرَ</span> (yardım etti), <span class="ar aw">تَرَكَ</span> (bıraktı) mâzîdir; baştaki harf kökün kendisi.</p>
+  </div>
+</section>
+
+<!-- 9 · Muzâri · merfû alâmeti -->
+<section class="slide" data-label="Muzâri · Merfû alâmeti">
+  <div class="wrap">
+    <span class="eyebrow">Muzâri · Gözlem · Merfû alâmeti</span>
+    <h2>Merfû olduğunu ne gösterir?</h2>
+    <div class="trio">
+      <div class="card"><span class="tag">Son harfte damme</span><span class="ar mid">يَفْعَلُ · أَفْعَلُ · نَفْعَلُ</span><p class="small"><span class="ar" style="font-size:1.1rem">هُوَ، هِيَ، أَنْتَ، أَنَا، نَحْنُ</span></p></div>
+      <div class="card frag" data-step="1"><span class="tag">Sonda fethalı ن</span><span class="ar mid">يَفْعَلُونَ · تَفْعَلِينَ</span><p class="small"><span class="ar" style="font-size:1.1rem">هُمْ، أَنْتُمْ، أَنْتِ</span> · bu ن mansûb ve meczûmda düşer (Ders 12)</p></div>
+      <div class="card frag" data-step="2"><span class="tag one">Sabit ن</span><span class="ar mid">يَفْعَلْنَ · تَفْعَلْنَ</span><p class="small"><span class="ar" style="font-size:1.1rem">هُنَّ، أَنْتُنَّ</span> · hiç değişmez</p></div>
+    </div>
+    <p class="frag" data-step="3">Eril çoğul kolay: tekile <span class="ar aw sfx">ـُونَ</span> ekleyin. <span class="ar aw">يَفْعَلُ</span> → <span class="ar aw">يَفْعَلُ<span class="sfx">ونَ</span></span>, <span class="ar aw">تَفْعَلُ</span> → <span class="ar aw">تَفْعَلُ<span class="sfx">ونَ</span></span>.</p>
+    <p class="note frag" data-step="4"><span class="ar aw">هُنَّ</span> ve <span class="ar aw">أَنْتُنَّ</span> çekimleri üç hâlde de aynı kalır. Bu yüzden onlara “merfû” denmez, yalnız “muzâri” denir.</p>
+  </div>
+</section>
+
+<!-- 10 · Muzâri · سمع -->
+<section class="slide tight" data-label="Muzâri · يَسْمَعُ tam çekim">
+  <div class="wrap">
+    <span class="eyebrow">Muzâri · Gerçek fiil · <span class="ar" style="font-size:1.2em">سَمِعَ يَسْمَعُ</span></span>
+    <h2><span class="ar">يَسْمَعُ</span>: işitir</h2>
+    <div class="vt" style="--vc:minmax(0,.55fr) minmax(0,1fr) minmax(0,.55fr) minmax(0,1fr)">
+      <div class="vr head"><span>Zamir</span><span>Müfred (tekil)</span><span>Zamir</span><span>Cem (çoğul)</span></div>
+      <div class="vr"><span class="ar pn">هُوَ</span><span class="vf"><span class="ar"><span class="pfx">يَ</span>سْمَعُ</span><span class="tr">işitir</span></span><span class="ar pn">هُمْ</span><span class="vf"><span class="ar"><span class="pfx">يَ</span>سْمَعُ<span class="sfx">ونَ</span></span><span class="tr">işitirler</span></span></div>
+      <div class="vr frag" data-step="1"><span class="ar pn">هِيَ</span><span class="vf"><span class="ar"><span class="pfx">تَ</span>سْمَعُ</span><span class="tr">işitir</span></span><span class="ar pn">هُنَّ</span><span class="vf"><span class="ar"><span class="pfx">يَ</span>سْمَعْ<span class="sfx">نَ</span></span><span class="tr">işitirler</span></span></div>
+      <div class="vr frag" data-step="2"><span class="ar pn">أَنْتَ</span><span class="vf"><span class="ar"><span class="pfx">تَ</span>سْمَعُ</span><span class="tr">işitirsin</span></span><span class="ar pn">أَنْتُمْ</span><span class="vf"><span class="ar"><span class="pfx">تَ</span>سْمَعُ<span class="sfx">ونَ</span></span><span class="tr">işitirsiniz</span></span></div>
+      <div class="vr frag" data-step="3"><span class="ar pn">أَنْتِ</span><span class="vf"><span class="ar"><span class="pfx">تَ</span>سْمَعِ<span class="sfx">ينَ</span></span><span class="tr">işitirsin</span></span><span class="ar pn">أَنْتُنَّ</span><span class="vf"><span class="ar"><span class="pfx">تَ</span>سْمَعْ<span class="sfx">نَ</span></span><span class="tr">işitirsiniz</span></span></div>
+      <div class="vr frag" data-step="4"><span class="ar pn">أَنَا</span><span class="vf"><span class="ar"><span class="pfx">أَ</span>سْمَعُ</span><span class="tr">işitirim</span></span><span class="ar pn">نَحْنُ</span><span class="vf"><span class="ar"><span class="pfx">نَ</span>سْمَعُ</span><span class="tr">işitiriz</span></span></div>
+    </div>
+    <p class="note frag" data-step="5">Mâzîde kesra, muzâride fetha. Allah'ın isimlerinden es-Semî' (işiten) bu kökten.</p>
+  </div>
+</section>
+
+<!-- 11 · Alıştırma 1 -->
+<section class="slide" data-label="Alıştırma · Kim yapıyor?">
+  <div class="wrap">
+    <span class="eyebrow">Alıştırma · Çoğul çekim</span>
+    <h2>Kim yapıyor?</h2>
+    <p class="lead">Önce başa, sonra sona bakın ve zamiri seçin. <span class="score" data-score="q1"></span></p>
+    <div class="quiz" id="q1"></div>
+  </div>
+</section>
+
+<!-- 12 · Olumsuz · لا -->
+<section class="slide" data-label="Olumsuz · لَا">
+  <div class="wrap">
+    <span class="eyebrow">Muzâri · Olumsuz</span>
+    <h2>Başına <span class="ar">لَا</span> koyun</h2>
+    <p class="lead">Muzâriyi olumsuz yapmak da kolay: önüne <span class="ar aw">لَا</span> gelir, fiil değişmez.</p>
+    <div class="xf">
+      <div class="chip"><span class="ar">يَذْهَبُ</span><span class="gloss">o gider</span></div>
+      <span class="op frag" data-step="1">→</span>
+      <div class="chip res frag" data-step="1"><span class="ar"><span class="rk">لَا</span> يَذْهَبُ</span><span class="gloss">o gitmez</span></div>
+    </div>
+    <div class="xf compact frag" data-step="2">
+      <div class="chip"><span class="ar">نَفْهَمُ الدَّرْسَ</span><span class="gloss">dersi anlıyoruz</span></div>
+      <span class="op">→</span>
+      <div class="chip res"><span class="ar"><span class="rk">لَا</span> نَفْهَمُ الدَّرْسَ</span><span class="gloss">dersi anlamıyoruz</span></div>
+    </div>
+    <div class="xf compact frag" data-step="3">
+      <div class="chip"><span class="ar"><span class="rk">مَا</span> ذَهَبَ</span><span class="tr">mâzî · gitmedi · Ders 8</span></div>
+      <div class="chip res"><span class="ar"><span class="rk">لَا</span> يَذْهَبُ</span><span class="tr">muzâri · gitmez, gitmiyor</span></div>
+    </div>
+    <p class="note frag" data-step="4">Türkçede olumsuz ek zamana göre değişir: <i>git-<b>me</b>-di</i>, <i>git-<b>mez</b></i>. Arapçada değişen ayrı kelime: mâzîde <span class="ar aw">مَا</span>, muzâride <span class="ar aw">لَا</span>. Bu <span class="ar aw">لَا</span>'nın adı <b>lâ-i nâfiye</b> (olumsuzluk <span class="ar aw">لَا</span>'sı).</p>
+  </div>
+</section>
+
+<!-- 13 · Olumsuz · iki لا -->
+<section class="slide" data-label="Olumsuz · İki لَا">
+  <div class="wrap">
+    <span class="eyebrow">Olumsuz · Kur'an'da · İki ayrı <span class="ar" style="font-size:1.2em">لَا</span></span>
+    <h2>“Ortak koşmam” ile “ortak koşma”</h2>
+    <div class="ayahs">
+      <figure class="ayah">
+        <p class="ar" lang="ar">قُلْ إِنَّمَا أَدْعُو رَبِّي وَ<mark>لَا أُشْرِكُ</mark> بِهِ أَحَدًا</p>
+        <figcaption><span class="ref">Cin, 20</span><span class="meal">“De ki: Ben ancak Rabbime dua ederim ve O'na hiç kimseyi <mark>ortak koşmam</mark>.”</span></figcaption>
+      </figure>
+      <figure class="ayah frag" data-step="1">
+        <p class="ar" lang="ar">وَإِذْ قَالَ لُقْمَانُ لِابْنِهِ وَهُوَ يَعِظُهُ يَا بُنَيَّ <mark>لَا تُشْرِكْ</mark> بِاللَّهِ ۖ إِنَّ الشِّرْكَ لَظُلْمٌ عَظِيمٌ</p>
+        <figcaption><span class="ref">Lokmân, 13</span><span class="meal">“Lokmân oğluna öğüt verirken demişti ki: Yavrucuğum! Allah'a <mark>ortak koşma</mark>. Çünkü şirk büyük bir zulümdür.”</span></figcaption>
+      </figure>
+    </div>
+    <div class="xf compact frag" data-step="2">
+      <div class="chip"><span class="ar">لَا <span class="hv">أُشْرِك<i class="u">ُ</i></span></span><span class="tr">sonu damme · haber verir</span></div>
+      <div class="chip res"><span class="ar">لَا <span class="hv">تُشْرِك<i class="s">ْ</i></span></span><span class="tr">sonu sükûn · yasaklar</span></div>
+    </div>
+    <p class="note blue frag" data-step="3">Dikkat: Aynı fiil, iki ayrı <span class="ar aw">لَا</span>. Fiilin sonunu sükûnlu yapan, yasaklayan <span class="ar aw">لَا</span>'nın adı <b>lâ-i nâhiye</b> (yasak <span class="ar aw">لَا</span>'sı). Kuralları Ders 12'de; bugünkü <span class="ar aw">لَا</span> fiile dokunmaz.</p>
+  </div>
+</section>
+
+<!-- 14 · Kur'an'da · Fâtiha 5, Kâfirûn 2 -->
+<section class="slide" data-label="Kur'an'da · Fâtiha 5 ve Kâfirûn 2">
+  <div class="wrap">
+    <span class="eyebrow">Muzâri · Kur'an'da · <span class="ar" style="font-size:1.2em">نَحْنُ</span> ve <span class="ar" style="font-size:1.2em">أَنَا</span></span>
+    <h2>Her gün okuduğumuz muzâriler</h2>
+    <div class="ayahs">
+      <figure class="ayah">
+        <p class="ar" lang="ar">إِيَّاكَ <mark>نَعْبُدُ</mark> وَإِيَّاكَ <mark>نَسْتَعِينُ</mark></p>
+        <figcaption><span class="ref">Fâtiha, 5</span><span class="meal">“Yalnız Sana <mark>kulluk ederiz</mark> ve yalnız Senden <mark>yardım dileriz</mark>.”</span></figcaption>
+      </figure>
+      <figure class="ayah frag" data-step="2">
+        <p class="ar" lang="ar"><mark>لَا أَعْبُدُ</mark> مَا <mark>تَعْبُدُونَ</mark></p>
+        <figcaption><span class="ref">Kâfirûn, 2</span><span class="meal">“Ben sizin <mark>taptıklarınıza</mark> <mark>tapmam</mark>.”</span></figcaption>
+      </figure>
+    </div>
+    <div class="xf compact">
+      <div class="chip frag" data-step="1"><span class="ar">نَعْبُدُ · نَسْتَعِينُ</span><span class="tr"><span class="ar" style="font-size:1.1rem">نَـ</span> → <span class="ar" style="font-size:1.1rem">نَحْنُ</span></span></div>
+      <div class="chip frag" data-step="3"><span class="ar">لَا أَعْبُدُ · تَعْبُدُونَ</span><span class="tr"><span class="ar" style="font-size:1.1rem">أَنَا</span> · <span class="ar" style="font-size:1.1rem">أَنْتُمْ</span></span></div>
+    </div>
+    <p class="note frag" data-step="4">İki ن'yi karıştırmayın: <span class="ar aw">نَسْتَعِي<b>نُ</b></span>'nin sonundaki ن kök harfidir (ع و ن) ve damme alır. <span class="ar aw">تَعْبُدُو<b>نَ</b></span>'nin ن'si çoğul ekidir ve fetha alır. Kâfirûn 2'deki <span class="ar aw">مَا</span> ise “-dığı şey” (Ders 8).</p>
+  </div>
+</section>
+
+<!-- 15 · Kur'an'da · Nasr 2, İsrâ 85, Zuhruf 88 -->
+<section class="slide" data-label="Kur'an'da · Nasr 2, İsrâ 85, Zuhruf 88">
+  <div class="wrap">
+    <span class="eyebrow">Muzâri · Kur'an'da · <span class="ar" style="font-size:1.2em">هُمْ</span></span>
+    <h2>Girerler, soruyorlar, inanmıyorlar</h2>
+    <div class="ayahs three">
+      <figure class="ayah">
+        <p class="ar" lang="ar">وَرَأَيْتَ النَّاسَ <mark>يَدْخُلُونَ</mark> فِي دِينِ اللَّهِ أَفْوَاجًا</p>
+        <figcaption><span class="ref">Nasr, 2</span><span class="meal">“Ve insanların akın akın Allah'ın dinine <mark>girdiğini</mark> gördüğünde…”</span></figcaption>
+      </figure>
+      <figure class="ayah frag" data-step="1">
+        <p class="ar" lang="ar">وَ<mark>يَسْأَلُونَكَ</mark> عَنِ الرُّوحِ ۖ قُلِ الرُّوحُ مِنْ أَمْرِ رَبِّي</p>
+        <figcaption><span class="ref">İsrâ, 85</span><span class="meal">“Sana ruh hakkında <mark>soru soruyorlar</mark>. De ki: Ruh, Rabbimin emrindendir.”</span></figcaption>
+      </figure>
+      <figure class="ayah frag" data-step="2">
+        <p class="ar" lang="ar">يَا رَبِّ إِنَّ هَٰؤُلَاءِ قَوْمٌ <mark>لَّا يُؤْمِنُونَ</mark></p>
+        <figcaption><span class="ref">Zuhruf, 88</span><span class="meal">“Ey Rabbim! Bunlar <mark>iman etmeyen</mark> bir topluluktur.”</span></figcaption>
+      </figure>
+    </div>
+    <div class="xf compact frag" data-step="3">
+      <div class="chip"><span class="ar">يَدْخُلُونَ</span><span class="tr"><span class="ar" style="font-size:1.1rem">دَخَلَ يَدْخُلُ</span> · girerler</span></div>
+      <div class="chip"><span class="ar">يَسْأَلُونَ + كَ</span><span class="tr">sana soruyorlar</span></div>
+      <div class="chip"><span class="ar">لَا يُؤْمِنُونَ</span><span class="tr">iman etmezler</span></div>
+    </div>
+    <p class="note blue frag" data-step="4">Üçü de <span class="ar aw">هُمْ</span>. Dikkat: ön ekin harekesi her zaman fetha değildir: <span class="ar aw"><span class="pfx">يُ</span>ؤْمِنُونَ</span>, Cin 20'deki <span class="ar aw"><span class="pfx">أُ</span>شْرِكُ</span>. Bab II, III ve IV'te ön ek damme alır; ayrıntısı Ders 11'de. Nasr 2'deki <span class="ar aw">رَأَيْتَ</span> ise mâzî: “sen gördün”.</p>
+  </div>
+</section>
+
+<!-- 16 · Kur'an'da · Şûrâ 25, Nûr 24 -->
+<section class="slide" data-label="Kur'an'da · Şûrâ 25 ve Nûr 24">
+  <div class="wrap">
+    <span class="eyebrow">Muzâri · Kur'an'da · Ders 9'daki ayetlere dönüş</span>
+    <h2>Geçen ders atladığımız çoğuller</h2>
+    <div class="ayahs">
+      <figure class="ayah">
+        <p class="ar" lang="ar">وَهُوَ الَّذِي يَقْبَلُ التَّوْبَةَ عَنْ عِبَادِهِ وَيَعْفُو عَنِ السَّيِّئَاتِ وَيَعْلَمُ مَا <mark>تَفْعَلُونَ</mark></p>
+        <figcaption><span class="ref">Şûrâ, 25</span><span class="meal">“Kullarının tövbesini kabul eden, kötülükleri affeden ve <mark>yaptıklarınızı</mark> bilen O'dur.”</span></figcaption>
+      </figure>
+      <figure class="ayah frag" data-step="2">
+        <p class="ar" lang="ar">يَوْمَ تَشْهَدُ عَلَيْهِمْ أَلْسِنَتُهُمْ وَأَيْدِيهِمْ وَأَرْجُلُهُم بِمَا <mark>كَانُوا يَعْمَلُونَ</mark></p>
+        <figcaption><span class="ref">Nûr, 24</span><span class="meal">“O gün dilleri, elleri ve ayakları, <mark>yapmakta olduklarına</mark> dair aleyhlerine şahitlik eder.”</span></figcaption>
+      </figure>
+    </div>
+    <div class="xf compact">
+      <div class="chip frag" data-step="1"><span class="ar"><span class="pfx">تَ</span>فْعَلُ<span class="sfx">ونَ</span></span><span class="tr"><span class="ar" style="font-size:1.1rem">أَنْتُمْ</span> · yaparsınız</span></div>
+      <div class="chip frag" data-step="3"><span class="ar"><span class="pfx">يَ</span>عْمَلُ<span class="sfx">ونَ</span></span><span class="tr"><span class="ar" style="font-size:1.1rem">هُمْ</span> · yaparlar</span></div>
+    </div>
+    <p class="note blue frag" data-step="4">Dikkat: <span class="ar aw">كَانُوا يَعْمَلُونَ</span> = <span class="ar aw">كَانَ</span> + muzâri: “yapıyorlardı, yaparlardı”. Ders 8'de Bakara 57'de de vardı: <span class="ar aw">كَانُوا أَنْفُسَهُمْ يَظْلِمُونَ</span>.</p>
+  </div>
+</section>
+
+<!-- 17 · Kur'an'da · Rûm 23–24, Furkân 55 -->
+<section class="slide" data-label="Kur'an'da · Rûm ve Furkân">
+  <div class="wrap">
+    <span class="eyebrow">Muzâri · Kur'an'da · <span class="ar" style="font-size:1.2em">هُمْ</span></span>
+    <h2>İşiten, akleden bir topluluk</h2>
+    <div class="ayahs three">
+      <figure class="ayah">
+        <p class="ar" lang="ar">إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ <mark>يَسْمَعُونَ</mark></p>
+        <figcaption><span class="ref">Rûm, 23</span><span class="meal">“Şüphesiz bunda <mark>işiten</mark> bir topluluk için ibretler vardır.”</span></figcaption>
+      </figure>
+      <figure class="ayah frag" data-step="1">
+        <p class="ar" lang="ar">إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ <mark>يَعْقِلُونَ</mark></p>
+        <figcaption><span class="ref">Rûm, 24</span><span class="meal">“Şüphesiz bunda <mark>akleden</mark> bir topluluk için ibretler vardır.”</span></figcaption>
+      </figure>
+      <figure class="ayah frag" data-step="2">
+        <p class="ar" lang="ar">وَ<mark>يَعْبُدُونَ</mark> مِن دُونِ اللَّهِ مَا <mark class="late" data-on="3">لَا يَنفَعُهُمْ وَلَا يَضُرُّهُمْ</mark></p>
+        <figcaption><span class="ref">Furkân, 55</span><span class="meal">“Allah'ı bırakıp kendilerine <mark class="late" data-on="3">fayda da zarar da vermeyen</mark> şeylere <mark>taparlar</mark>.”</span></figcaption>
+      </figure>
+    </div>
+    <p class="frag" data-step="1">Belirsiz bir isimden sonra gelen fiil onu niteler: <span class="ar aw">قَوْمٍ يَسْمَعُونَ</span> “işiten bir topluluk”, sözcüğü sözcüğüne “işitirler”. Ders 6'daki sıfat gibi.</p>
+    <p class="note frag" data-step="3"><span class="ar aw">لَا يَنْفَعُ</span> ve <span class="ar aw">لَا يَضُرُّ</span> <span class="ar aw">هُوَ</span>'ya çekilmiş: yapan <span class="ar aw">مَا</span>, yani taptıkları şey. Sondaki <span class="ar aw">هُمْ</span> bitişik zamir: “onlara”.</p>
+  </div>
+</section>
+
+<!-- 18 · Kur'an'da · kadınlar -->
+<section class="slide" data-label="Kur'an'da · Ahzâb 29 ve Bakara 228">
+  <div class="wrap">
+    <span class="eyebrow">Muzâri · Kur'an'da · Kadınlar</span>
+    <h2>Kadınlar için: <span class="ar">ـْنَ</span></h2>
+    <div class="ayahs">
+      <figure class="ayah">
+        <p class="ar" lang="ar">وَإِن كُنتُنَّ <mark>تُرِدْنَ</mark> اللَّهَ وَرَسُولَهُ وَالدَّارَ الْآخِرَةَ</p>
+        <figcaption><span class="ref">Ahzâb, 29</span><span class="meal">“Eğer Allah'ı, Resûlünü ve âhiret yurdunu <mark>istiyorsanız</mark>…”</span></figcaption>
+      </figure>
+      <figure class="ayah frag" data-step="2">
+        <p class="ar" lang="ar">وَلَا يَحِلُّ لَهُنَّ أَن <mark>يَكْتُمْنَ</mark> مَا خَلَقَ اللَّهُ فِي أَرْحَامِهِنَّ</p>
+        <figcaption><span class="ref">Bakara, 228</span><span class="meal">“Allah'ın rahimlerinde yarattığını <mark>gizlemeleri</mark> onlara helal olmaz.”</span></figcaption>
+      </figure>
+    </div>
+    <div class="xf compact">
+      <div class="chip frag" data-step="1"><span class="ar">تُرِدْنَ</span><span class="tr"><span class="ar" style="font-size:1.1rem">أَنْتُنَّ</span> · Peygamberimizin hanımlarına</span></div>
+      <div class="chip frag" data-step="3"><span class="ar">يَكْتُمْنَ</span><span class="tr"><span class="ar" style="font-size:1.1rem">هُنَّ</span> · boşanan kadınlar</span></div>
+    </div>
+    <p class="note blue frag" data-step="4">Dikkat: <span class="ar aw">تُرِدْنَ</span>'nin fiili <span class="ar aw">أَرَادَ يُرِيدُ</span> (istedi, ister). Bu çekimde ortadaki <span class="ar aw">ي</span> düşer; nedeni ileride. Önündeki <span class="ar aw">كُنْتُنَّ</span> ise Ders 8'den tanıdık bir mâzî.</p>
+  </div>
+</section>
+
+<!-- 19 · Kur'an'da · Mümtehine 12 -->
+<section class="slide" data-label="Kur'an'da · Mümtehine 12">
+  <div class="wrap">
+    <span class="eyebrow">Muzâri · Kur'an'da · <span class="ar" style="font-size:1.2em">هُنَّ</span></span>
+    <h2>Bir ayette beş <span class="ar">ـْنَ</span></h2>
+    <figure class="ayah">
+      <p class="ar" lang="ar">إِذَا جَاءَكَ الْمُؤْمِنَاتُ <mark>يُبَايِعْنَكَ</mark> عَلَىٰ أَن لَّا <mark>يُشْرِكْنَ</mark> بِاللَّهِ شَيْئًا وَلَا <mark>يَسْرِقْنَ</mark> وَلَا <mark>يَزْنِينَ</mark> وَلَا <mark>يَقْتُلْنَ</mark> أَوْلَادَهُنَّ</p>
+      <figcaption><span class="ref">Mümtehine, 12</span><span class="meal">“Mümin kadınlar Allah'a hiçbir şeyi <mark>ortak koşmamak</mark>, <mark>hırsızlık yapmamak</mark>, <mark>zina etmemek</mark>, çocuklarını <mark>öldürmemek</mark> üzere sana <mark>biat etmeye</mark> geldiğinde…”</span></figcaption>
+    </figure>
+    <div class="xf compact frag" data-step="1">
+      <div class="chip"><span class="ar">يُبَايِعْنَ · يُشْرِكْنَ · يَسْرِقْنَ · يَزْنِينَ · يَقْتُلْنَ</span><span class="tr">başta <span class="ar" style="font-size:1.1rem">يَـ</span>, sonda <span class="ar" style="font-size:1.1rem">ـنَ</span> → <span class="ar" style="font-size:1.1rem">هُنَّ</span></span></div>
+    </div>
+    <p class="frag" data-step="2">Beşi de <span class="ar aw">ي</span> ile başlıyor, <span class="ar aw">نَ</span> ile bitiyor. Yapan <span class="ar aw">الْمُؤْمِنَاتُ</span> (mümin kadınlar).</p>
+    <p class="note frag" data-step="3"><span class="ar aw">أَنْ</span> fiilin sonunu değiştirir (Ders 12). Ama burada da, Bakara 228'de de çekim aynı kaldı: <span class="ar aw">هُنَّ</span> çekimi sabit.</p>
+  </div>
+</section>
+
+<!-- 20 · Alıştırma 2 -->
+<section class="slide" data-label="Alıştırma · Mâzî mi, muzâri mi?">
+  <div class="wrap">
+    <span class="eyebrow">Alıştırma · Ders 7–10</span>
+    <h2>Mâzî mi, muzâri mi? Kim?</h2>
+    <p class="lead">Önce başa bakın: ön ek varsa muzâri. Yoksa sondaki ek mâzînin zamirini söyler. <span class="score" data-score="q2"></span></p>
+    <div class="quiz" id="q2"></div>
+  </div>
+</section>
+
+<!-- 21 · Özet -->
+<section class="slide" data-label="Özet">
+  <div class="wrap">
+    <span class="eyebrow">Özet</span>
+    <h2>Bugün öğrendiklerimiz</h2>
+    <div class="leaves four">
+      <div class="leaf frag" data-step="1"><b>Çoğul çekim</b><span class="ar">يَفْعَلُونَ · يَفْعَلْنَ · تَفْعَلُونَ · تَفْعَلْنَ · نَفْعَلُ</span><span class="small">eril çoğul: tekile <span class="ar" style="font-size:1rem">ـُونَ</span> · <span class="ar" style="font-size:1rem">هُنَّ</span>, <span class="ar" style="font-size:1rem">أَنْتُنَّ</span> sabit</span></div>
+      <div class="leaf frag" data-step="2"><b>Dört ön ek</b><span class="ar">أَنَيْتُ</span><span class="small">her muzâri bu dört harften biriyle başlar</span></div>
+      <div class="leaf frag" data-step="3"><b>Merfû alâmeti</b><span class="ar">يَفْعَلُ · يَفْعَلُونَ</span><span class="small">sonda damme ya da fethalı <span class="ar" style="font-size:1rem">ن</span> (<span class="ar" style="font-size:1rem">ـُونَ، ـِينَ</span>)</span></div>
+      <div class="leaf frag" data-step="4"><b>Olumsuz</b><span class="ar">لَا يَفْعَلُ</span><span class="small">yapmaz · <span class="ar" style="font-size:1rem">لَا تَفْعَلْ</span> (yapma) başka, Ders 12</span></div>
+    </div>
+    <div class="hkey frag" data-step="4"><span class="small">Ön ek bulunca zamir daralır:</span><span><span class="ar aw sfx">أَ</span> → <span class="ar aw">أَنَا</span></span><span><span class="ar aw sfx">نَـ</span> → <span class="ar aw">نَحْنُ</span></span><span><span class="ar aw sfx">يَـ</span> → <span class="ar aw">هُوَ، هُمْ، هُنَّ</span></span><span><span class="ar aw sfx">تَـ</span> → <span class="ar aw">هِيَ</span> ve muhâtab</span></div>
+  </div>
+</section>
+
+<!-- 22 · Ödev -->
+<section class="slide" data-label="Ödev">
+  <div class="wrap">
+    <span class="eyebrow">Ödev · Ders 11'den önce</span>
+    <h2>Tabloyu gözünüzde canlandırın</h2>
+    <p class="lead">Çekim çok çekerek oturur. Hem yazarak hem sesli.</p>
+    <ol class="hw">
+      <li><span class="num">1</span><span><span class="ar aw">سَمِعَ يَسْمَعُ</span> ve <span class="ar aw">دَخَلَ يَدْخُلُ</span>'yu on zamire çekin; zamir yazmadan, kısa tabloyla.</span></li>
+      <li><span class="num">2</span><span>İleri-geri: zamir sütununu kapatıp fiilden zamiri bulun, sonra tersini yapın.</span></li>
+      <li><span class="num">3</span><span>“Putları kim kırdı?” metnindeki çoğul muzârileri bulun, zamirini yazın: <span class="ar aw">تَأْكُلُونَ</span>… İpucu: 13. cümledeki <span class="ar aw">لَا تَنْطِقُ</span> olumsuz; yapan putlar.</span></li>
+      <li><span class="num">4</span><span>Kur'an'dan bir sayfada <span class="ar aw">لَا</span> + muzâri olan <b>üç yer</b> bulun; zamirini yazın.</span></li>
+    </ol>
+    <p class="small">Sıradaki ders: Ders 11 · Mastar ve fiil kalıpları (bab II–V).</p>
+  </div>
+</section>
+
+<nav class="nav" aria-label="Sunum gezinmesi">
+  <div class="prog" id="prog"></div>
+  <span class="lbl" id="lbl">Ders 10 · Çoğulla muzâri</span>
+  <span class="steps" id="steps" aria-hidden="true"></span>
+  <button class="live" id="live" type="button" hidden><i></i><span></span></button>
+  <span class="cnt" id="cnt" aria-live="polite">1 / 22</span>
+  <button class="fs" id="fs" type="button" aria-label="Tam ekran" title="Tam ekran (F)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <button class="prev" id="prev" type="button" aria-label="Önceki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="next" id="next" type="button" aria-label="Sonraki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+</nav>
+<div class="livepanel" id="livepanel" role="dialog" aria-modal="true" aria-labelledby="lp-h" hidden>
+  <div class="lp-card">
+    <p class="eyebrow">Canlı sunum</p>
+    <h3 id="lp-h">Telefonla katılın</h3>
+    <div class="lp-qr" id="lp-qr"></div>
+    <p class="lp-link" id="lp-link"></p>
+    <p class="small">Kodu telefon kamerasıyla okutun. Slaytlar hocanın ekranıyla birlikte ilerler; geri dönüp bakmak serbesttir.</p>
+    <div class="lp-btns"><button class="primary" id="lp-close" type="button">Derse dön (Q)</button><button id="lp-end" type="button">Canlı yayını bitir</button></div>
+  </div>
+</div>
+</div>
+
+<script src="canli/canli.js"></script>
+<script>
+(function(){
+  // --- quizzes
+  const A=s=>`<span class=\"ar\">${s}</span>`;
+  const q1=[
+    ["يَذْهَبُونَ","hm",`${A('يَـ')} + ${A('ـُونَ')} → ${A('هُمْ')} · onlar gider`],
+    ["تَكْتُبِينَ","ti",`${A('تَـ')} + ${A('ـِينَ')} → ${A('أَنْتِ')} · sen (kadın) yazarsın`],
+    ["نَسْمَعُ","nh",`${A('نَـ')} → ${A('نَحْنُ')} · biz işitiriz`],
+    ["يَدْخُلْنَ","hn",`${A('يَـ')} + ${A('ـْنَ')} → ${A('هُنَّ')} · onlar (kadınlar) girer`],
+    ["أَجْلِسُ","na",`${A('أَ')} → ${A('أَنَا')} · ben otururum`],
+    ["تَكْتُبُونَ","tm",`${A('تَـ')} + ${A('ـُونَ')} → ${A('أَنْتُمْ')} · siz yazarsınız`],
+    ["تَذْهَبْنَ","tn",`${A('تَـ')} + ${A('ـْنَ')} → ${A('أَنْتُنَّ')} · siz (kadınlar) gidersiniz`],
+    ["تَسْمَعُ","ht",`${A('تَـ')}, sonu damme → ${A('هِيَ')} ya da ${A('أَنْتَ')} · bağlam söyler`]
+  ];
+  const q1opts=[["hm",'<span class="ar">هُمْ</span>'],["hn",'<span class="ar">هُنَّ</span>'],["tm",'<span class="ar">أَنْتُمْ</span>'],["tn",'<span class="ar">أَنْتُنَّ</span>'],
+    ["ti",'<span class="ar">أَنْتِ</span>'],["na",'<span class="ar">أَنَا</span>'],["nh",'<span class="ar">نَحْنُ</span>'],["ht",'<span class="ar">هِيَ</span> / <span class="ar">أَنْتَ</span>']];
+  const q2=[
+    ["كَتَبْنَا","z-nh",`ön ek yok, sonda ${A('ـْنَا')} → mâzî, ${A('نَحْنُ')} · yazdık`],
+    ["نَكْتُبُ","m-nh",`başta ${A('نَـ')} → muzâri, ${A('نَحْنُ')} · yazarız`],
+    ["يَكْتُبْنَ","m-hn",`başta ${A('يَـ')}, sonda ${A('ـْنَ')} → muzâri, ${A('هُنَّ')} · yazarlar`],
+    ["كَتَبْنَ","z-hn",`ön ek yok, sonda ${A('ـْنَ')} → mâzî, ${A('هُنَّ')} · yazdılar`],
+    ["تَذْهَبُونَ","m-tm",`${A('تَـ')} + ${A('ـُونَ')} → muzâri, ${A('أَنْتُمْ')} · gidersiniz`],
+    ["ذَهَبْتُمْ","z-tm",`sonda ${A('ـْتُمْ')} → mâzî, ${A('أَنْتُمْ')} · gittiniz`],
+    ["نَسْتَعِينُ","m-nh",`başta ${A('نَـ')}; sondaki ن kök harfi → muzâri, ${A('نَحْنُ')} · yardım dileriz (Fâtiha 5)`],
+    ["شَهِدْنَا","z-nh",`sonda ${A('ـْنَا')} → mâzî, ${A('نَحْنُ')} · şahit olduk`]
+  ];
+  const q2opts=[["z-nh",'mâzî · <span class="ar">نَحْنُ</span>'],["m-nh",'muzâri · <span class="ar">نَحْنُ</span>'],["z-hn",'mâzî · <span class="ar">هُنَّ</span>'],
+    ["m-hn",'muzâri · <span class="ar">هُنَّ</span>'],["z-tm",'mâzî · <span class="ar">أَنْتُمْ</span>'],["m-tm",'muzâri · <span class="ar">أَنْتُمْ</span>']];
+  // canlı derste (canli/canli.js) telefondaki tıklama oy olur; kartı hoca açar, her şıkkın altında kaç kişinin seçtiği görünür.
+  // Canlı değilken tıklama kartı hemen açar. quizCards: anahtarı "q1-3" olan kartlar (canlı katman buradan açar).
+  const quizCards={};
+  function buildQuiz(id,items,opts,render){
+    const box=document.getElementById(id); const score=document.querySelector('[data-score="'+id+'"]');
+    let done=0, right=0;
+    const upd=()=>{ score.textContent = done ? `${right} / ${items.length} doğru` : `0 / ${items.length}`; };
+    items.forEach((it,idx)=>{
+      const key=`${id}-${idx}`;
+      const q=document.createElement('div'); q.className='q'; q.dataset.k=key;
+      q.innerHTML=render.prompt(it);
+      const o=document.createElement('div'); o.className='opts';
+      const why=document.createElement('div'); why.className='why'; why.hidden=true; why.innerHTML=render.why(it);
+      let shown=false;
+      // v: değerlendirilecek seçim (null: seçim yok, yalnız doğru cevap gösterilir)
+      function reveal(v){
+        if(shown) return; shown=true;
+        const ok=v===it[1];
+        o.querySelectorAll('button').forEach(x=>{x.disabled=true; x.classList.remove('is-picked'); if(x.dataset.v===it[1]) x.classList.add('is-right');});
+        if(v!=null){ if(!ok) document.getElementById(`${key}-${v}`).classList.add('is-wrong'); q.classList.add(ok?'right':'wrong'); }
+        why.hidden=false;
+        if(v!=null){ done++; if(ok) right++; upd(); }
+        if(render.after) render.after(q,it);
+      }
+      opts.forEach(([v,label,color])=>{
+        const b=document.createElement('button'); b.type='button'; b.className='opt'; b.id=`${key}-${v}`; b.dataset.v=v;
+        b.innerHTML=(color?`<span class="dot" style="background:${color}"></span>`:'')+label.replace('ال','<span class="ar" style="font-size:1.15em">ال</span>');
+        b.addEventListener('click',()=>{ if(live&&live.pick&&live.pick(key,v)) return; reveal(v); });
+        o.appendChild(b);
+      });
+      q.append(o,why); box.appendChild(q);
+      quizCards[key]={q,o,why,reveal,get shown(){ return shown; }};
+    });
+    upd();
+  }
+  buildQuiz('q1',q1,q1opts,{
+    prompt:it=>`<span class="ar">${it[0]}</span>`,
+    why:it=>it[2]
+  });
+  buildQuiz('q2',q2,q2opts,{
+    prompt:it=>`<span class="ar">${it[0]}</span>`,
+    why:it=>it[2]
+  });
+
+  // fetha tenvin before an elif that stands alone (after ر ز د ذ و ا): the font shapes that elif differently with and without the mark,
+  // so the coloured layer's elif showed beside the ink one. Moving the mark after the elif keeps both layers identical.
+  document.querySelectorAll('.hv i').forEach(i=>{
+    const n=i.nextSibling, p=i.previousSibling, base=p && p.nodeType===3 ? p.data.replace(/[ً-ٰٟ]/g,'').slice(-1) : '';
+    if(i.textContent.includes('ً') && n && n.nodeType===3 && n.data[0]==='ا' && 'رزدذوأإآا'.includes(base)){ n.data=n.data.slice(1); i.before('ا'); }
+  });
+  // coloured harakat: <span class="hv">word<i class="k">mark</i></span> becomes one coloured layer per colour under the plain word
+  document.querySelectorAll('.hv').forEach(h=>{
+    const cols=[...new Set([...h.querySelectorAll('i')].map(i=>i.className))];
+    const top=h.cloneNode(true); top.querySelectorAll('i').forEach(i=>i.remove());
+    const layer=c=>{ const l=h.cloneNode(true); l.querySelectorAll('i').forEach(i=>{ if(i.className===c) i.replaceWith(i.textContent); else i.remove(); });
+      const sp=document.createElement('span'); sp.className='hl '+c; sp.setAttribute('aria-hidden','true'); sp.innerHTML=l.innerHTML; return sp; };
+    const t=document.createElement('span'); t.className='ht'; t.innerHTML=top.innerHTML;
+    h.replaceChildren(...cols.map(layer),t);
+  });
+
+  // --- deck engine
+  const slides=[...document.querySelectorAll('.slide')];
+  const prevB=document.getElementById('prev'), nextB=document.getElementById('next'), fsB=document.getElementById('fs');
+  const cnt=document.getElementById('cnt'), prog=document.getElementById('prog'), lbl=document.getElementById('lbl'), stepsEl=document.getElementById('steps');
+  let i=0, step=0, remote=false, live=null;
+  const maxStep=s=>Math.max(0,...[...s.querySelectorAll('[data-step],[data-on]')].map(e=>+(e.dataset.step||e.dataset.on)));
+
+  function render(){
+    slides.forEach((s,k)=>{
+      s.classList.toggle('active',k===i); s.classList.toggle('past',k<i);
+      s.setAttribute('aria-hidden',k===i?'false':'true'); s.inert = k!==i;
+    });
+    const s=slides[i];
+    s.querySelectorAll('[data-step]').forEach(e=>e.classList.toggle('shown',+e.dataset.step<=step));
+    s.querySelectorAll('[data-on]').forEach(e=>e.classList.toggle('on',+e.dataset.on<=step));
+    const m=maxStep(s);
+    stepsEl.innerHTML = m ? Array.from({length:m+1},(_,k)=>`<i class="${k<=step?'on':''}"></i>`).join('') : '';
+    cnt.textContent=`${i+1} / ${slides.length}`;
+    prog.style.width=((i+ (m? step/(m+1):0) +1)/slides.length*100)+'%';
+    lbl.textContent='Ders 10 · '+(s.dataset.label||'');
+    prevB.disabled = i===0 && step===0;
+    nextB.disabled = i===slides.length-1 && step>=m;
+    if(live) live.moved(i,step,remote);
+  }
+  function next(){ const m=maxStep(slides[i]); if(step<m) step++; else if(i<slides.length-1){ i++; step=0; slides[i].scrollTop=0; } render(); }
+  function prev(){ if(step>0) step--; else if(i>0){ i--; step=maxStep(slides[i]); } render(); }
+  function go(k){ i=Math.max(0,Math.min(slides.length-1,k)); step=0; render(); }
+  // a position that came from the presenter: applied without counting as the viewer's own move
+  function setPos(k,st){
+    const n=Math.max(0,Math.min(slides.length-1,k|0));
+    if(n!==i) slides[n].scrollTop=0;
+    i=n; step=Math.max(0,Math.min(maxStep(slides[i]),st|0));
+    remote=true; render(); remote=false;
+  }
+  function fullscreen(){
+    try{
+      const d=document;
+      if(d.fullscreenElement){ d.exitFullscreen().catch(()=>{}); }
+      else { const p=d.documentElement.requestFullscreen && d.documentElement.requestFullscreen(); if(p&&p.catch) p.catch(()=>{}); }
+    }catch(e){}
+  }
+
+  nextB.addEventListener('click',next); prevB.addEventListener('click',prev); fsB.addEventListener('click',fullscreen);
+  document.addEventListener('keydown',e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey) return;
+    if(e.target.closest && e.target.closest('input,textarea')) return;
+    const onBtn = e.target.closest && e.target.closest('button');
+    if(['ArrowRight','PageDown'].includes(e.key) || (!onBtn && (e.key===' '||e.key==='Enter'))){ e.preventDefault(); next(); }
+    else if(['ArrowLeft','PageUp'].includes(e.key)){ e.preventDefault(); prev(); }
+    else if(e.key==='Home'){ go(0); } else if(e.key==='End'){ go(slides.length-1); }
+    else if(e.key==='f'||e.key==='F'){ fullscreen(); }
+  });
+  let tx=null, ty=null;
+  document.addEventListener('touchstart',e=>{tx=e.touches[0].clientX; ty=e.touches[0].clientY;},{passive:true});
+  document.addEventListener('touchend',e=>{
+    if(tx===null) return; const dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty;
+    if(Math.abs(dx)>60 && Math.abs(dx)>Math.abs(dy)*1.5){ dx<0?next():prev(); } tx=null;
+  },{passive:true});
+
+  const h=/^#s(\d+)$/.exec(location.hash||''); if(h) i=Math.max(0,Math.min(slides.length-1,+h[1]-1));
+  render();
+
+  // --- canlı takip: canli/canli.js (hoca paneli, sınıf kodu, imzalı slayt konumu). Sınıf kodu olmadan açılan deste kendi başına çalışır.
+  live=window.Canli?Canli.deste({lesson:'ders10',setPos,quizCards}):null;
+  if(live) live.moved(i,step,true);
+})();
+</script>
+

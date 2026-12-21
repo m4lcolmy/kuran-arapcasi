@@ -19,17 +19,18 @@ Sunumu açmak için bağlantıya tıklamanız yeterli. Boşluk tuşu ilerletir, 
 | 6 | İsmi toparlıyoruz: tekrar, sıfat ve haber | [Aç](https://m4lcolmy.github.io/kuran-arapcasi/ders6-tekrar-sifat.html) | [PDF](ders6-tekrar-sifat.pdf) |
 | 7 | Fiile ilk adım: zamirler, kök, vezin, mâzî | [Aç](https://m4lcolmy.github.io/kuran-arapcasi/ders7-fiil-mazi.html) | [PDF](ders7-fiil-mazi.pdf) |
 | 8 | Çoğulla mâzî: çoğul zamirler ve مَا ile olumsuz | [Aç](https://m4lcolmy.github.io/kuran-arapcasi/ders8-mazi-cogul.html) | [PDF](ders8-mazi-cogul.pdf) |
-| 9 | Muzâri: şimdiki ve geniş zaman, لَا ile olumsuz | [Aç](https://m4lcolmy.github.io/kuran-arapcasi/ders9-muzari.html) | [PDF](ders9-muzari.pdf) |
+| 9 | Muzâri: şimdiki ve geniş zaman, tekil çekim | [Aç](https://m4lcolmy.github.io/kuran-arapcasi/ders9-muzari.html) | [PDF](ders9-muzari.pdf) |
+| 10 | Çoğulla muzâri: çoğul çekim ve لَا ile olumsuz | [Aç](https://m4lcolmy.github.io/kuran-arapcasi/ders10-muzari-cogul.html) | [PDF](ders10-muzari-cogul.pdf) |
 
 ### Sıradaki dersler
 
-Dersler iki bölümden oluşuyor: **isim** (Ders 1–6) ve **fiil** (Ders 7–12). Fiil bölümünde sıra:
+Dersler iki bölümden oluşuyor: **isim** (Ders 1–6) ve **fiil** (Ders 7–13). Fiil bölümünde sıra:
 
 | Ders | Konu |
 |---|---|
-| 10 | Mastar ve fiil kalıpları (bab II–V) |
-| 11 | Mu'rab ve mebnî; muzârinin mansûb ve meczûm hâlleri (أَنْ، لِ، لَمْ، lâm-ı emr) |
-| 12 | Fiil kalıpları (bab VI, VII, VIII, X), tesniye (ikil) ve ef'âl-i hamse |
+| 11 | Mastar ve fiil kalıpları (bab II–V) |
+| 12 | Mu'rab ve mebnî; muzârinin mansûb ve meczûm hâlleri (أَنْ، لِ، لَمْ، lâm-ı emr) |
+| 13 | Fiil kalıpları (bab VI, VII, VIII, X), tesniye (ikil) ve ef'âl-i hamse |
 
 ## Kelime listesi
 
