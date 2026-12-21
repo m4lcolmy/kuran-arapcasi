@@ -18,6 +18,18 @@ Sunumu açmak için bağlantıya tıklamanız yeterli. Boşluk tuşu ilerletir, 
 | 5 | İ'râb: kelimenin sonu konuşur | [Aç](https://m4lcolmy.github.io/kuran-arapcasi/ders5-irab.html) | [PDF](ders5-irab.pdf) |
 | 6 | İsmi toparlıyoruz: tekrar, sıfat ve haber | [Aç](https://m4lcolmy.github.io/kuran-arapcasi/ders6-tekrar-sifat.html) | [PDF](ders6-tekrar-sifat.pdf) |
 | 7 | Fiile ilk adım: zamirler, kök, vezin, mâzî | [Aç](https://m4lcolmy.github.io/kuran-arapcasi/ders7-fiil-mazi.html) | [PDF](ders7-fiil-mazi.pdf) |
+| 8 | Çoğulla mâzî: çoğul zamirler ve مَا ile olumsuz | [Aç](https://m4lcolmy.github.io/kuran-arapcasi/ders8-mazi-cogul.html) | [PDF](ders8-mazi-cogul.pdf) |
+
+### Sıradaki dersler
+
+Dersler iki bölümden oluşuyor: **isim** (Ders 1–6) ve **fiil** (Ders 7–12). Fiil bölümünde sıra:
+
+| Ders | Konu |
+|---|---|
+| 9 | Muzâri (şimdiki ve geniş zaman) çekimi, لَا ile olumsuz |
+| 10 | Mastar ve fiil kalıpları (bab II–V) |
+| 11 | Mu'rab ve mebnî; muzârinin mansûb ve meczûm hâlleri (أَنْ، لِ، لَمْ، lâm-ı emr) |
+| 12 | Fiil kalıpları (bab VI, VII, VIII, X), tesniye (ikil) ve ef'âl-i hamse |
 
 ## Kelime listesi
 
@@ -28,6 +40,7 @@ Sunumu açmak için bağlantıya tıklamanız yeterli. Boşluk tuşu ilerletir, 
 Dersler arasında, öğrendiklerimizi telefonla cevaplanan canlı bir sınavla tekrar ediyoruz. Her sorudan sonra o noktayı yeniden anlatan bir açıklama kartı gelir.
 
 - [Sınav 1 · Ders 1–7](https://m4lcolmy.github.io/kuran-arapcasi/sinav/)
+- [Sınav 2 · Ders 7–8](https://m4lcolmy.github.io/kuran-arapcasi/sinav/?2)
 
 Sınav hoca panelinden başlatılır; öğrenciler sınava derste okuttukları kare kodla girer.
 
