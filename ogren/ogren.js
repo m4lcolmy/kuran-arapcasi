@@ -53,7 +53,8 @@ function cizimSvg(kod,dar){
   const c=K.cizimler[kod], ust=dar?-660:K.ust, alt=dar?300:K.alt;
   return `<svg viewBox="0 ${ust} ${c.w} ${alt-ust}" role="img" aria-label="${c.metin}" lang="ar">${c.boya?`<path class="boya" d="${c.boya}"/>`:''}${Object.entries(c.parca).map(([p,d])=>`<path class="c-${p}" d="${d}"/>`).join('')}</svg>`;
 }
-const anlamYaz=o=>el('p','anlam',(o.anlam?`<span>${ar(o.anlam)}</span>`:'')+(o.alt?`<small>${ar(o.alt)}</small>`:''));
+// ar: terimin Arapçası, Türkçesinin karşısında durur
+const anlamYaz=o=>o.ar?el('p','anlam terim',`<span>${o.anlam}</span>${ar(o.ar)}`):el('p','anlam',(o.anlam?`<span>${ar(o.anlam)}</span>`:'')+(o.alt?`<small>${ar(o.alt)}</small>`:''));
 function sahneKur(o,etiket){
   sahne.replaceChildren(); sahne.classList.remove('kagit','renksiz');
   let k=null;
@@ -77,11 +78,12 @@ function satirlar(l){
 // çekim tablosu: {"baslik":[…], "satir":[[hücre…]…]}; hücre düz yazıdır ya da {"cizim","anlam"}
 function tablo(t){
   const h=x=>typeof x==='string'?ar(x):(x.cizim?cizimSvg(x.cizim,true):'')+(x.anlam?`<span>${ar(x.anlam)}</span>`:'');
-  return el('table','tablo',(t.baslik?`<thead><tr>${t.baslik.map(x=>`<th scope="col">${ar(x)}</th>`).join('')}</tr></thead>`:'')+`<tbody>${t.satir.map(s=>`<tr>${s.map((x,i)=>i?`<td>${h(x)}</td>`:`<th scope="row">${h(x)}</th>`).join('')}</tr>`).join('')}</tbody>`);
+  return el('table','tablo'+(t.satir[0].length>3?' sik':'')+(t.satir[0][0].cizim?' ortali':''),(t.baslik?`<thead><tr>${t.baslik.map(x=>`<th scope="col">${x.ad?x.ad+ar(x.ar):ar(x)}</th>`).join('')}</tr></thead>`:'')+`<tbody>${t.satir.map(s=>`<tr>${s.map((x,i)=>i?`<td>${h(x)}</td>`:`<th scope="row">${h(x)}</th>`).join('')}</tr>`).join('')}</tbody>`);
 }
 function soruYaz(a){
   is.replaceChildren(el('h1','',ar(a.soru)));
   is.firstChild.tabIndex=-1;
+  if(a.zamir) is.prepend(el('p','zamir',`${ar(a.zamir.yaz)}<small>${a.zamir.anlam}</small>`));   // sorulan kişi: Arapçası büyük, Türkçesi altında
   if(a.yonerge) is.append(el('p','yonerge',ar(a.yonerge)));
   if(a.ornekler) is.append(el('dl','ornekler',a.ornekler.map(x=>`<div><dt>${ar(x.yaz)}</dt><dd>${x.anlam}</dd></div>`).join('')));   // yan yana: alt alta dursa birinin esresi ötekinin üstünüyle karışır
 }
@@ -243,7 +245,7 @@ const TUR={
         if(s.bitti) return;
         gor(c); isaretle(b,!!c.dogru);
         if(!c.dogru) return s.yanlis(c.neden);
-        ac(); if(a.kanit){ kanitSor(); bildir('az','Doğru. Şimdi yerini göster',a.kanit.gecis); is.firstChild.focus({preventScroll:true}); } else s.dogru(a.cikis&&c.yaz);
+        ac(); if(a.kanit){ kanitSor(); bildir('az','Doğru. Şimdi yerini göster',a.kanit.gecis); is.querySelector('h1').focus({preventScroll:true}); } else s.dogru(a.cikis&&c.yaz);
       };
       p.append(b);
     }
@@ -372,7 +374,7 @@ const TUR={
   // kelimeleri tek tek grubuna ayır; gizli: anlam ancak cevaptan sonra görünür
   ayir(a){
     const goster=i=>{
-      const w=a.kelimeler[i], bas={cizim:w.cizim,anlam:a.gizli?'':w.anlam}, p=el('div','pano soz'+(a.gruplar.length>3?' dortlu':''));
+      const w=a.kelimeler[i], bas={cizim:w.cizim,anlam:a.gizli?'':w.anlam}, p=el('div',a.gruplar[0].alt?'pano':'pano soz'+(a.gruplar.length>3?' dortlu':''));
       sahneKur(bas); donut.replaceChildren(); devam.disabled=true; is.querySelector('.pano')?.remove();
       const kalan=a.kelimeler.length-1-i; let sayi=is.querySelector('.sayi'); if(!sayi) is.append(sayi=el('p','sayi'));
       sayi.textContent=`${i+1}. kelime, toplam ${a.kelimeler.length}`;
@@ -380,7 +382,7 @@ const TUR={
         ilerle=kalan?()=>goster(i+1):null; };
       const s=gidis({yardim:a.yardim,dogru:w.dogru,cikis:a.cikis,konu:w.konu},()=>{ bitir(); isaretle(p.children[w.grup],true,'Cevap'); return w.cizim; });
       a.gruplar.forEach((g,n)=>{
-        const b=el('button','',ar(g));
+        const b=el('button','',g.alt?ar(g.yaz)+`<small>${g.alt}</small>`:ar(g));
         b.onclick=()=>{
           if(s.bitti) return;
           isaretle(b,n===w.grup);
@@ -505,7 +507,7 @@ function ac(n,odak){
   const i=$('.ilerleme'); i.setAttribute('aria-valuemax',D.adimlar.length); i.setAttribute('aria-valuenow',n); i.firstChild.style.width=n/D.adimlar.length*100+'%';
   if(!tekrar) Kayit.yaz(k=>{ k.son=D.id; const p=k.parca[D.id]=k.parca[D.id]||{}; p.adim=bitti?0:Math.min(n,asil-1); p.ekran=bitti?'':D.adimlar[p.adim].soru; if(bitti){ p.bitti=p.bitti||Kayit.tarih(); delete p.konular; } });
   scrollTo(0,0);
-  if(odak) is.firstChild.focus({preventScroll:true});
+  if(odak) is.querySelector('h1').focus({preventScroll:true});
 }
 devam.onclick=()=>{ const f=ilerle; ilerle=null; f?f():ac(no+1,true); };
 geri.onclick=()=>{ no?ac(no-1,true):location.href=evi; };

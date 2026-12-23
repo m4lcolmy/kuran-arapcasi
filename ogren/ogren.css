@@ -103,6 +103,10 @@ header{position:relative;display:flex;align-items:center;min-height:3.1rem;paddi
 main{display:flex;flex-direction:column;padding:1.2rem var(--kenar) calc(1rem + env(safe-area-inset-bottom,0px));background:var(--kagit)}
 .is{width:100%;max-width:27rem;margin:0 auto}
 h1{font:700 1.6rem/1.2 var(--baslik);text-wrap:balance}
+.zamir{float:right;margin:0 0 .3rem 1rem;padding:.1rem .9rem .45rem;border-radius:.5rem;background:var(--cini);text-align:center}
+.zamir .ar{display:block;font-size:2.4rem;line-height:1.5} .zamir small{display:block;font-size:1rem;line-height:1.2;font-weight:500}
+.zamir~.pano,.zamir~.yuvalar{clear:both}
+.terim{display:flex;align-items:center;justify-content:center;gap:1.4rem} .terim .ar{font-size:1.25em;font-weight:400;line-height:1.5}
 .yonerge{margin-top:.35rem;font-size:1.05rem}
 .kural-metin{margin-top:.6rem;font-size:1.15rem;max-width:30ch}
 
@@ -186,7 +190,7 @@ h1{font:700 1.6rem/1.2 var(--baslik);text-wrap:balance}
 .tablo thead th{padding-bottom:.2rem;font:700 1.3rem/1.2 var(--baslik)}
 .tablo tbody th{text-align:left;font-weight:700}
 .tablo svg{display:block;height:2.9rem;margin:.1rem auto;overflow:visible}
-.tablo tbody th svg{margin-left:0}
+.tablo tbody th svg{margin-left:0} .sahnesiz .tablo tbody th svg{margin-left:auto} .tablo thead .ar{display:block;font-size:1.15rem;font-weight:400;line-height:1.35}
 .tablo path{fill:var(--is)}
 .tablo td span:not(.ar):not(.tek),.tablo th span:not(.ar):not(.tek){display:block}
 .tablo td.sira,.tablo td.dolu,.tablo td:last-child:not(.dolu){min-width:7.5rem}
@@ -384,3 +388,11 @@ mark{display:inline-block;padding:.06em .09em .1em;margin:0 0 0 .07em;border-rad
 .serit .kesim:active::after,.sahne .bolge:active{background:var(--cini-koyu)}
 .kagit .ayet button:not(.acik):active{background-color:var(--cini)}
 .devam:not(:disabled):active,.git:active{background-color:#2C4066}
+/* kısa telefon: zamir kartı iki satırlık başlığı geçmesin */
+@media (max-height:700px) and (max-width:819px){.zamir{padding:0 .8rem .3rem;margin-bottom:0} .zamir .ar{font-size:1.9rem;line-height:1.35} .zamir small{font-size:.95rem;line-height:1.1}}
+/* dört sütunlu tablo (tekil ve çoğul yan yana) dar telefona da sığsın */
+.tablo.sik svg{height:2.5rem;max-width:none} .tablo.sik th,.tablo.sik td{padding-left:.1rem;padding-right:.1rem} .tablo.sik thead th{font-size:1.15rem;text-align:center} .tablo.sik tbody th svg{margin-left:auto}
+/* ilk sütun da çizimse (zamir) başlığıyla aynı hizada, ortada durur */
+.tablo.ortali th{text-align:center} .tablo.ortali tbody th svg{margin-left:auto} .tablo.ortali tbody th{font-weight:inherit}
+/* 360 piksellik telefonda üç şıkta en uzun kelime (يَسْمَعُونَ) kutusundan taşmasın */
+@media (max-width:374px){.pano .ar{font-size:1.8rem;line-height:2}}

@@ -25,5 +25,12 @@
    {"id": "ders9-sin", "konu": "gelecek", "ad": "Yazacak", "yaz": "سَيَكْتُبُ"},
    {"id": "ders9-orta", "konu": "orta", "ad": "Orta hareke", "yaz": "يَدْخُلُ"},
    {"id": "ders9-karisik", "ad": "Karışık", "yaz": "؟"}]},
-  {"no": 10, "ad": "Muzâri, çoğul", "cizim": "[ek:يَ]كْتُب[ek:ُونَ]", "anlam": "yazıyorlar", "karsi": "yazmıyorlar", "pdf": "ders10-muzari-cogul.pdf"}]}
+  {"no": 10, "ad": "Muzâri, çoğul", "cizim": "[ek:يَ]كْتُب[ek:ُونَ]", "anlam": "yazıyorlar", "karsi": "yazmıyorlar", "pdf": "ders10-muzari-cogul.pdf", "once": 9, "parcalar": [
+   {"id": "ders10-une", "konu": "d10-une", "ad": "Onlar ve siz", "yaz": "يَكْتُبُونَ"},
+   {"id": "ders10-biz", "konu": "d10-biz", "ad": "Biz", "yaz": "نَكْتُبُ"},
+   {"id": "ders10-ne", "konu": "d10-ne", "ad": "Kadınlar", "yaz": "يَكْتُبْنَ"},
+   {"id": "ders10-tablo", "konu": "d10-cekim", "ad": "Bütün tablo", "yaz": "يَفْعَلُونَ"},
+   {"id": "ders10-la", "konu": "d10-la", "ad": "Yazmıyor", "yaz": "لَا يَكْتُبُ"},
+   {"id": "ders10-yasak", "konu": "d10-yasak", "ad": "İki ayrı lâ", "yaz": "لَا تَكْتُبْ"},
+   {"id": "ders10-karisik", "ad": "Karışık", "yaz": "؟"}]}]}
 ]}
