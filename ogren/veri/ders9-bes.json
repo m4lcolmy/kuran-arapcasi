@@ -137,7 +137,7 @@
    "soru": "Fiili bu zamire uydur.",
    "basamak": [
      {"soru": "Baştaki yâ hangi harfe döner?", "sahne": {"cizim": "أَنْتِ [ek:تَ]عْلَمُ"}, "secenek": [{"yaz": "أَ", "neden": "Hemze “ben” demektir."}, {"yaz": "تَ", "dogru": true}], "yardim": "“Sen” diyen ön ek hangisiydi?"},
-     {"soru": "Kelime nasıl biter?", "sahne": {"cizim": "أَنْتِ [ek:تَ]عْلَم[ek:ِينَ]", "anlam": "sen (kadın) biliyorsun"}, "secenek": [{"yaz": "مِينَ", "dogru": true}, {"yaz": "مُ", "neden": "Bununla “sen (erkek)” ya da “o (kadın)” olur."}, {"yaz": "مَ", "neden": "Üstün mâzînin sonunda olur."}], "yardim": "Kadına söylenen “sen” iki yerden belli olurdu: başı ve sonu."}],
+     {"soru": "Kelime nasıl biter?", "sahne": {"cizim": "أَنْتِ [ek:تَ]عْلَم[ek:ِينَ]", "anlam": "sen (kadın) biliyorsun"}, "secenek": [{"yaz": "مِينَ", "dogru": true}, {"yaz": "مُ", "neden": "Bu son, “sen (erkek)” içindir."}, {"yaz": "مَ", "neden": "Üstün mâzînin sonunda olur."}], "yardim": "Kadına söylenen “sen” iki yerden belli olurdu: başı ve sonu."}],
    "dogru": "Ta’lemîne: başta tâ, sonda “-îne”.",
    "zamir": {"yaz": "أَنْتِ", "anlam": "sen (kadın)"}}],
 

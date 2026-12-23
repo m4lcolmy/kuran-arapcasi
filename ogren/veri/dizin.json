@@ -9,7 +9,15 @@
    {"id": "ders1-semsi", "konu": "semsi", "ad": "Şemsi ve kameri", "yaz": "الشَّمْسُ"},
    {"id": "ders1-izafet", "konu": "izafet", "ad": "İzafet", "yaz": "رَسُولُ اللَّهِ"},
    {"id": "ders1-karisik", "ad": "Karışık", "yaz": "؟"}]},
-  {"no": 2, "ad": "Cinsiyet", "cizim": "كَاتِبَ[ek:ة]", "anlam": "kadın kâtip", "karsi": "kâtip", "pdf": "ders2-isim-cinsiyet.pdf"},
+  {"no": 2, "ad": "Cinsiyet", "cizim": "كَاتِبَ[ek:ة]", "anlam": "kadın kâtip", "karsi": "kâtip", "pdf": "ders2-isim-cinsiyet.pdf", "parcalar": [
+   {"id": "ders2-cins", "konu": "d2-cins", "ad": "İki cinsiyet", "yaz": "مُؤَنَّث"},
+   {"id": "ders2-te", "konu": "d2-te", "ad": "Tâ marbûta", "yaz": "شَجَرَة"},
+   {"id": "ders2-disi", "konu": "d2-disi", "ad": "Anlamı dişi, çift organ", "yaz": "عَيْن"},
+   {"id": "ders2-ezber", "konu": "d2-ezber", "ad": "Ezberlenen müennesler", "yaz": "أَرْض"},
+   {"id": "ders2-isaret", "konu": "d2-isaret", "ad": "“Bu”: hâzâ ve hâzihî", "yaz": "هَٰذِهِ"},
+   {"id": "ders2-sifat", "konu": "d2-sifat", "ad": "Sıfat da uyar", "yaz": "قَرْيَةٌ كَبِيرَةٌ"},
+   {"id": "ders2-zamir", "konu": "d2-zamir", "ad": "Zamir", "yaz": "كِتَابُهُ"},
+   {"id": "ders2-karisik", "ad": "Karışık", "yaz": "؟"}]},
   {"no": 3, "ad": "Sayı", "cizim": "كَاتِب[ek:ُونَ]", "anlam": "kâtipler", "karsi": "iki kâtip", "pdf": "ders3-isim-sayi.pdf"},
   {"no": 4, "ad": "Zamir ve işaret", "cizim": "كِتَابُ[ek:هُمْ]", "anlam": "onların kitabı", "karsi": "bu kitap", "pdf": "ders4-cogul-zamirler.pdf"},
   {"no": 5, "ad": "İ'râb", "cizim": "الْكِتَاب[ek:ُ]", "anlam": "kitap", "karsi": "kitabı, kitabın", "pdf": "ders5-irab.pdf"},
@@ -32,5 +40,4 @@
    {"id": "ders10-tablo", "konu": "d10-cekim", "ad": "Bütün tablo", "yaz": "يَفْعَلُونَ"},
    {"id": "ders10-la", "konu": "d10-la", "ad": "Yazmıyor", "yaz": "لَا يَكْتُبُ"},
    {"id": "ders10-yasak", "konu": "d10-yasak", "ad": "İki ayrı lâ", "yaz": "لَا تَكْتُبْ"},
-   {"id": "ders10-karisik", "ad": "Karışık", "yaz": "؟"}]}]}
-]}
+   {"id": "ders10-karisik", "ad": "Karışık", "yaz": "؟"}]}]}]}

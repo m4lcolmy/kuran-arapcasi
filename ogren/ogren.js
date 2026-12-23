@@ -547,6 +547,8 @@ Promise.all([al('kelimeler'),al('ayetler'),al('tekrar'),al('dizin'),tekrar?null:
     D={id:'tekrar',adimlar:l.map(soruAl),son:{sahne:{anlam:'Bugünlük bu kadar'},soru:l.length?'Tekrarı bitirdin.':'Bugün tekrar yok.',metin:l.length?'Yapamadıkların yarın, yaptıkların birkaç gün sonra başka örneklerle gelir.':'Bir parça bitirdiğinde soruları ertesi gün buraya gelir.'}};
   } else { D=d; ders=Z.bolumler.flatMap(b=>b.dersler).find(x=>x.parcalar&&x.parcalar.some(p=>p.id===d.id)); if(ders) evi='./?ders='+ders.no; }
   cik.href=evi;
+  // doğru şık hep aynı yerde durmasın: şıklar her açılışta karışır (dosyadaki sıra önemsizdir)
+  if(!tekrar) for(const a of D.adimlar) for(const o of [a,...(a.bosluk||[]),...(a.basamak||[]),...(a.tur==='bol'?a.parca:[])]) if(o.secenek) o.secenek=karistir(o.secenek);
   asil=D.adimlar.length;
   $('.yer').innerHTML=tekrar?'Bugünkü tekrar':`${d.ders}, ${ar(d.baslik)}`;
   document.title=(tekrar?'Bugünkü tekrar':`${d.baslik} (${d.ders})`)+", Kur'an Arapçası";
