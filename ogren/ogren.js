@@ -17,6 +17,7 @@ let ilerle=null;                        // ekran kendi içinde ilerliyorsa "Deva
 let konular={}, ek=0;                   // bu oturumda sorulan konular (true = hepsi iyi), sona eklenen soru sayısı
 const tekrar=new URLSearchParams(location.search).has('tekrar');
 const karistir=l=>{ l=[...l]; for(let i=l.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [l[i],l[j]]=[l[j],l[i]]; } return l; };
+const refYaz=r=>r.replace(/ \(\d\)$/,'');   // “Nûr, 35 (2)”: aynı ayetin kitaptaki ikinci parçası
 const soruAl=konu=>{ const q=B[konu][Kayit.siradaki(konu,B[konu].length)]; return {tur:'sec',...q,konu,cikis:true,...(q.secenek&&{secenek:karistir(q.secenek)})}; };
 
 // ------------------------------------------------------------------ büyük kelime
@@ -306,7 +307,7 @@ const TUR={
       };
       p.append(b,' ');
     });
-    sahne.append(p,m,el('p','ref',a.ref));
+    sahne.append(p,m,el('p','ref',refYaz(a.ref)));
   },
 
   // mealdeki boşluğu doldur: işaretli Arapça kelime ne diyor? Ayet renksiz gelir, her boşluk dolunca o kelimenin rengi açılır
@@ -315,7 +316,7 @@ const TUR={
     sahne.replaceChildren(); sahne.classList.add('kagit','renksiz');
     const v=A[a.ref], g={...a}, l=a.bosluk, p=el('p','ar ayet',v.ayet.map(([t,w])=>`<span class="soz${w?' w'+w:''}">${t}</span>`).join(' ')); p.lang='ar';
     const m=el('p','meal','“'+v.meal.map(([t,w])=>l.some(b=>b.w===w)?`<span class="bosluk w${w}">?</span>`:w?`<span class="w${w}">${t}</span>`:t).join('')+'”');
-    sahne.append(p,m,el('p','ref',a.ref));
+    sahne.append(p,m,el('p','ref',refYaz(a.ref)));
     const yer=n=>[p.querySelectorAll('.w'+l[n].w),m.querySelector('.w'+l[n].w)], pano=el('div','pano soz'); let n=0; is.append(pano);
     const koy=()=>{
       const [k,b]=yer(n); b.textContent=v.meal.find(x=>x[1]===l[n].w)[0]; b.classList.remove('bosluk','soran'); b.classList.add('acik'); k.forEach(x=>{ x.classList.remove('soran'); x.classList.add('acik'); });
@@ -380,7 +381,7 @@ const TUR={
       sayi.textContent=`${i+1}. kelime, toplam ${a.kelimeler.length}`;
       const bitir=()=>{ if(a.gizli||w.isaret) sahneKur({cizim:w.isaret||w.cizim,anlam:w.anlam});   // isaret: aynı kelime, cevabı söyleyen yeri lekeli ya da renkli
         ilerle=kalan?()=>goster(i+1):null; };
-      const s=gidis({yardim:a.yardim,dogru:w.dogru,cikis:a.cikis,konu:w.konu},()=>{ bitir(); isaretle(p.children[w.grup],true,'Cevap'); return w.cizim; });
+      const s=gidis({yardim:a.yardim,dogru:w.dogru,cikis:a.cikis,konu:w.konu||a.konu},()=>{ bitir(); isaretle(p.children[w.grup],true,'Cevap'); return w.cizim; });
       a.gruplar.forEach((g,n)=>{
         const b=el('button','',g.alt?ar(g.yaz)+`<small>${g.alt}</small>`:ar(g));
         b.onclick=()=>{
@@ -469,7 +470,7 @@ const TUR={
     if(a.ayet){
       const v=A[a.ayet.ref], p=el('p','ar ayet'), b=el('button','goster','Meali göster'); let i=0; p.lang='ar';
       p.innerHTML=v.ayet.map(([t])=>`<span class="soz${a.ayet.goster.includes(t)?` tani" style="--sira:${i++}`:''}">${t}</span>`).join(' ');
-      const alt=el('div','alt-satir'); alt.append(el('p','ref',a.ayet.ref),b);
+      const alt=el('div','alt-satir'); alt.append(el('p','ref',refYaz(a.ayet.ref)),b);
       b.onclick=()=>{ b.remove(); alt.before(el('p','meal','“'+v.meal.map(x=>x[0]).join('')+'”')); };
       sahne.replaceChildren(p,alt); sahne.classList.remove('kagit','renksiz');
     } else sahneKur(a.sahne,false);
