@@ -1,5 +1,5 @@
 /* Etkileşimli ders oynatıcısı. Bir parça = veri/<id>.json içindeki adımlar; her adımın türü aşağıdaki TUR tablosunda.
-   Büyük kelimeler veri/kelimeler.json'dan çizilir (araclar/ogren-kelime.py), ayetler veri/ayetler.json'dan gelir (araclar/ogren-ayet.py).
+   Büyük kelimeler veri/kelimeler.json ve veri/cizim/<parça>.json'dan çizilir (araclar/ogren-kelime.py), ayetler veri/ayetler.json'dan gelir (araclar/ogren-ayet.py).
    ders.html?p=<id> bir parçayı, ders.html?tekrar o günün tekrar sorularını açar. */
 (function(){
 'use strict';
@@ -539,10 +539,10 @@ let ders=null, evi='./';                // parçanın dersi (dizinden) ve o ders
 let asil=0;                             // eklenen sorular hariç adım sayısı
 const id=(new URLSearchParams(location.search).get('p')||'ders1-tur').replace(/[^\w-]/g,'');
 const al=f=>fetch('veri/'+f+'.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw r.status; return r.json(); });
-Promise.all([al('kelimeler'),al('ayetler'),al('tekrar'),al('dizin'),tekrar?null:al(id)]).then(([k,a,b,z,d])=>{
-  K=k; A=a; B=b; Z=z;
+Promise.all([al('kelimeler'),al('ayetler'),al('tekrar'),al('dizin'),tekrar?null:al(id),tekrar?null:al('cizim/'+id)]).then(async([k,a,b,z,d,c])=>{
+  K=k; A=a; B=b; Z=z; K.cizimler=c||{};
   if(tekrar){
-    const l=Kayit.bugun(Object.keys(B));
+    const l=Kayit.bugun(Object.keys(B)); Object.assign(K.cizimler,...await Promise.all(l.map(x=>al('cizim/t-'+x))));
     D={id:'tekrar',adimlar:l.map(soruAl),son:{sahne:{anlam:'Bugünlük bu kadar'},soru:l.length?'Tekrarı bitirdin.':'Bugün tekrar yok.',metin:l.length?'Yapamadıkların yarın, yaptıkların birkaç gün sonra başka örneklerle gelir.':'Bir parça bitirdiğinde soruları ertesi gün buraya gelir.'}};
   } else { D=d; ders=Z.bolumler.flatMap(b=>b.dersler).find(x=>x.parcalar&&x.parcalar.some(p=>p.id===d.id)); if(ders) evi='./?ders='+ders.no; }
   cik.href=evi;
