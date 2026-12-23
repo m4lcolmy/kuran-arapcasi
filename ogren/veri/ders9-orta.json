@@ -12,7 +12,7 @@
    "dar": true,
    "sahne": {"anlam": "üstün, ötre, esre"},
    "soru": "Orta hareke fiille birlikte ezberlenir.",
-   "metin": "Muzâride orta harf bu üçünden birini alır. Hangisi olduğu tahmin edilemez.",
+   "metin": "Mâzîde orta harf üstünse muzârisi tahmin edilemez. Esreyse muzâride hemen hep üstün olur: rakibe, yerkebu.",
    "tablo": {"satir": [["üstün", {"cizim": "يَرْ[ek:كَ]بُ", "anlam": "biniyor"}], ["ötre", {"cizim": "يَدْ[ek:خُ]لُ", "anlam": "giriyor"}], ["esre", {"cizim": "يَجْ[ek:لِ]سُ", "anlam": "oturuyor"}]]}},
 
   {"tur": "anlat",
@@ -28,7 +28,7 @@
      {"yaz": "يَجْلَسُ", "neden": "Orta harfte üstün var. Bu fiilde esre olur."},
      {"yaz": "يَجْلِسُ", "dogru": true, "sahne": {"cizim": "يَجْ[ek:لِ]سُ", "anlam": "oturuyor"}},
      {"yaz": "يَجْلُسُ", "neden": "Orta harfte ötre var. Bu fiilde esre olur."}],
-   "yardim": "Meclis kelimesini düşün: ortasında “li” var.",
+   "yardim": "Tablodaki çifti hatırla: celese, yec…",
    "dogru": "Celese, yeclisu: üstün esreye döndü."},
 
   {"tur": "sec",
@@ -38,7 +38,7 @@
      {"yaz": "يَرْكَبُ", "dogru": true, "sahne": {"cizim": "يَرْ[ek:كَ]بُ", "anlam": "biniyor"}},
      {"yaz": "يَرْكِبُ", "neden": "Esre mâzîde vardı. Muzâride üstün olur."},
      {"yaz": "يَرْكُبُ", "neden": "Orta harfte ötre var. Bu fiilde üstün olur."}],
-   "yardim": "Merkep kelimesini düşün.",
+   "yardim": "Mâzîde ortası esre. Öyleyse muzâride ne olur?",
    "dogru": "Rakibe, yerkebu: esre üstüne döndü."},
 
   {"tur": "anlat",
@@ -87,7 +87,7 @@
      {"yaz": "أَدْخِلُ", "neden": "Orta harfte esre var. Bu fiilde ötre olur."},
      {"yaz": "أَدْخُلُ", "dogru": true, "sahne": {"cizim": "أَدْ[ek:خُ]لُ", "anlam": "giriyorum"}}],
    "yardim": "“Giriyor” kelimesinin ortasını hatırla: yedhulu.",
-   "dogru": "Ortadaki ötre bütün çekimlerde kalır."}
+   "dogru": "Ötre bütün çekimlerde kalır. “Dâhil” kelimesi kökü hatırlatır, orta harekeyi değil."}
  ],
  "son": {"sahne": {"anlam": "çift ezberle"},
    "soru": "Orta harekeyi bitirdin.",

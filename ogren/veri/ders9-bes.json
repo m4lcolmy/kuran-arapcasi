@@ -26,7 +26,7 @@
   {"tur": "anlat",
    "sahne": {"cizim": "[ek:تَ]كْتُب[ek:ِينَ]", "anlam": "yazıyorsun", "alt": "<mark>te</mark>ktub<mark>îne</mark>"},
    "soru": "“Sen (kadın)” iki yerden belli olur.",
-   "metin": "Başta tâ var, sona da “-îne” gelir. Öteki dört çekimde son harf damme alır."},
+   "metin": "Başta tâ var, sona da “-îne” gelir. Öteki dört çekimde son harf damme alır. Bu da merfûdur; işareti damme değil, sondaki nûndur."},
 
   {"tur": "doldur",
    "dar": true,
@@ -80,10 +80,10 @@
 
   {"tur": "ayet",
    "ref": "Yûsuf, 94",
-   "soru": "Babası “ben” diyor. Muzâri olan fiile dokun.",
+   "soru": "Babaları “ben” diyor. Muzâri olan fiile dokun.",
    "hedef": ["لَأَجِدُ"],
    "ipucu": {"قَالَ": "Bu mâzî: dedi. Başında ön ek yok.", "إِنِّي": "Bu “ben” demek, ama fiil değil.", "*": "Bu fiil değil. Yapılan işi arıyorsun."},
-   "yardim": "Mealde “alıyorum” kelimesinin rengini ayette ara.",
+   "yardim": "“Ben” diyen hemzeyi ara. Önünde bir de lâm var.",
    "dogru": "“Alıyorum”. Baştaki lâm pekiştirir, ondan sonraki hemze “ben” demektir."},
 
   {"tur": "sec",
@@ -91,7 +91,7 @@
    "sahne": {"anlam": "giriyorsun", "alt": "sen (kadın)"},
    "soru": "“Sen (kadın) giriyorsun” hangisi?",
    "secenek": [
-     {"yaz": "تَدْخُلُ", "neden": "Sonda “-îne” yok. Bu erkeğe söylenir."},
+     {"yaz": "تَدْخُلُ", "neden": "Sonda “-îne” yok. Bu “sen (erkek)” ya da “o (kadın)” demek."},
      {"yaz": "تَدْخُلِينَ", "dogru": true, "sahne": {"cizim": "[ek:تَ]دْخُل[ek:ِينَ]", "anlam": "giriyorsun"}},
      {"yaz": "أَدْخُلُ", "neden": "Baştaki hemze “ben” demektir."}],
    "yardim": "İki yerden belli olurdu: başı ve sonu.",
@@ -107,7 +107,20 @@
      {"yaz": "Sen", "neden": "“Sen” için başta tâ olurdu."},
      {"yaz": "O", "dogru": true}],
    "yardim": "Kelimenin başındaki harfe bak.",
-   "dogru": "Başta yâ var: o yazıyor."}
+   "dogru": "Başta yâ var: o yazıyor."},
+
+  {"tur": "fiilkur",
+   "cikis": true,
+   "sahne": {"cizim": "يَجْلِسُ", "anlam": "oturuyor"},
+   "soru": "“Sen (kadın) oturuyorsun” yap.",
+   "basamak": [
+     {"soru": "Baştaki yâ hangi harfe döner?", "sahne": {"cizim": "[ek:تَ]جْلِسُ"},
+      "secenek": [{"yaz": "أَ", "neden": "Hemze “ben” demektir."}, {"yaz": "تَ", "dogru": true}],
+      "yardim": "“Yazıyorsun” hangi harfle başlıyordu?"},
+     {"soru": "Kelime nasıl biter?", "sahne": {"cizim": "[ek:تَ]جْلِس[ek:ِينَ]", "anlam": "oturuyorsun", "alt": "sen (kadın)"},
+      "secenek": [{"yaz": "سِينَ", "dogru": true}, {"yaz": "سُ", "neden": "Bununla “sen (erkek)” ya da “o (kadın)” olur."}, {"yaz": "سَ", "neden": "Üstün mâzînin sonunda olur."}],
+      "yardim": "“Sen (kadın)” iki yerden belli olurdu: başı ve sonu."}],
+   "dogru": "Teclisîne: başta tâ, sonda “-îne”."}
  ],
  "son": {"sahne": {"anlam": "yazmak"},
    "soru": "Beş tekil çekimi bitirdin.",

@@ -35,10 +35,10 @@
 
   {"tur": "ayet", "ref": "Bakara, 247",
    "soru": "Bu ayette bir fiil var. Ona dokun.",
-   "yonerge": "Aynı renkteki Arapça ve Türkçe birbirinin karşılığıdır.",
+   "yonerge": "Bulunca renkler açılır: aynı renk, aynı anlam.",
    "hedef": ["بَعَثَ"],
    "ipucu": {"قَدْ": "Bu bir harf. Fiilin önüne gelir, işin olup bittiğini bildirir. Fiil hemen yanında.", "لَكُمْ": "Bu “size” demek. Yapılan işi arıyorsun.", "إِنَّ": "Bu bir harf. Yapılan işi arıyorsun.", "*": "Bu bir varlığı gösteriyor: isim. Yapılan işi arıyorsun."},
-   "yardim": "Mealde yapılan işi söyleyen kelimeyi bul, sonra rengini ayette ara.",
+   "yardim": "Mealde yapılan iş “gönderdi”. Onu az önce gruplara ayırmıştın: be-a-se.",
    "dogru": "“Gönderdi”: yapılan bir iş, yani fiil."},
 
   {"tur": "sec", "cikis": true,
@@ -56,7 +56,7 @@
    "soru": "Hangisi harf?",
    "secenek": [
      {"yaz": "عَلَىٰ", "alt": "üzerinde", "dogru": true},
-     {"yaz": "أَرْضٌ", "alt": "bir yer", "neden": "Bu bir yerin adı: isim."},
+     {"yaz": "بَيْتٌ", "alt": "bir ev", "neden": "Ev bir nesne: isim."},
      {"yaz": "بَعَثَ", "alt": "gönderdi", "neden": "Bu yapılan bir iş: fiil."}],
    "yardim": "Hangisinin anlamı tek başına yarım kalıyor?",
    "dogru": "“Üzerinde” tek başına yarım kalır, kelimeleri bağlar: harf."}

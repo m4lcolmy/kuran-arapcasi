@@ -7,6 +7,15 @@
    "soru": "Fiili görünce sırayla sor.",
    "tablo": {"satir": [["Sîn, arkasında ön ek var mı?", {"cizim": "[ek:سَ]يَكْتُبُ", "anlam": "gelecek"}], ["Yalnız ön ek var mı?", {"cizim": "[ek:يَ]كْتُبُ", "anlam": "muzâri"}], ["İkisi de yoksa sona bak.", {"cizim": "كَتَبْ[ek:تُ]", "anlam": "mâzî"}]]}},
 
+  {"tur": "anlat",
+   "dar": true,
+   "sahne": {"anlam": "ek mi, kök mü?"},
+   "soru": "Baştaki harf kökten de olabilir.",
+   "metin": "O harfi çıkar. Geriye üç kök harf kalıyorsa ektir, kalmıyorsa kökün kendisidir.",
+   "satirlar": [
+     {"cizim": "[ek:أَ]كْتُبُ", "anlam": "yazıyorum", "ad": "Ek", "tanim": "k, t, b kalır"},
+     {"cizim": "أَخَذَ", "anlam": "aldı", "ad": "Kök", "tanim": "yalnız h, z kalır: mâzî"}]},
+
   {"tur": "ayir",
    "soru": "Hangi zaman?",
    "gruplar": ["Mâzî", "Muzâri", "Gelecek"],
@@ -17,18 +26,19 @@
      {"cizim": "سَمِعْتُ", "anlam": "işittim", "grup": 0, "konu": "onek", "dogru": "Baştaki sîn kökten. Kişi sonda: işittim.", "neden": "Buradaki sîn kökün ilk harfi, arkasından ön ek gelmiyor. Sona bak."},
      {"cizim": "سَأَجْلِسُ", "anlam": "oturacağım", "grup": 2, "konu": "gelecek", "dogru": "Sîn ve hemze: ben oturacağım.", "neden": "Baştaki sînden sonra ön ek var."},
      {"cizim": "يَرْكَبُ", "anlam": "biniyor", "grup": 1, "konu": "onek", "dogru": "Başta yâ: o biniyor.", "neden": "Başında yalnız ön ek var."},
+     {"cizim": "أَمَرَ", "anlam": "emretti", "grup": 0, "konu": "onek", "dogru": "Hemze kökten: emretti.", "neden": "Hemzeyi çıkar: geriye iki harf kalıyor. Demek ki hemze kökten."},
      {"cizim": "دَفَعَ", "anlam": "itti", "grup": 0, "konu": "onek", "dogru": "Ne sîn var ne ön ek: itti.", "neden": "Başta ön ek yok, dâl kökten."}]},
 
   {"tur": "ayir",
    "soru": "Kim yapıyor?",
-   "yonerge": "Mâzîde sona, muzâride başa bak.",
+   "yonerge": "Mâzîde sona bak. Muzâride önce başa, sonra sona.",
    "gruplar": ["Ben", "Sen", "O"],
    "gizli": true,
    "cikis": true,
-   "yardim": "Mâzîde sondaki eke, muzâride baştaki harfe bak.",
+   "yardim": "Mâzîde “-tu” ben, “-te” sen demek. Muzâride hemze ben, tâ sen, yâ o.",
    "kelimeler": [
      {"cizim": "أَسْمَعُ", "anlam": "işitiyorum", "grup": 0, "konu": "cekim", "dogru": "Muzâri, başta hemze: ben işitiyorum.", "neden": "Muzâri. Başındaki harf hemze."},
-     {"cizim": "دَخَلْتَ", "anlam": "girdin", "grup": 1, "konu": "onek", "dogru": "Mâzî, sonda “-te”: sen girdin.", "neden": "Mâzî. Sondaki ek “-te”."},
+     {"cizim": "دَخَلْتَ", "anlam": "girdin", "grup": 1, "konu": "onek", "dogru": "Mâzî, sonda “-te”: sen girdin.", "neden": "Mâzî. “-tu” ben, “-te” sen demek. Burada “-te” var."},
      {"cizim": "تَجْلِسِينَ", "anlam": "oturuyorsun", "grup": 1, "konu": "cekim", "dogru": "Başta tâ, sonda “-îne”: sen (kadın) oturuyorsun.", "neden": "Başta tâ, sonda “-îne” var."},
      {"cizim": "يَدْفَعُ", "anlam": "itiyor", "grup": 2, "konu": "cekim", "dogru": "Muzâri, başta yâ: o itiyor.", "neden": "Muzâri. Başındaki harf yâ."}]},
 
@@ -49,9 +59,9 @@
    "ref": "Lokmân, 34",
    "soru": "“Nefs”e ait iki fiil var. İkisine de dokun.",
    "hedef": ["تَدْرِي", "تَكْسِبُ"],
-   "bulundu": {"تَدْرِي": "“Bilir”. Sonu yâ olduğu için damme görünmez. Baştaki “mâ” onu olumsuz yapıyor.", "تَكْسِبُ": "“Kazanır”. Başta tâ, sonda damme."},
+   "bulundu": {"تَدْرِي": "“Bilir”. Sonu yâ olduğu için damme görünmez. Baştaki “mâ” onu olumsuz yapıyor.", "تَكْسِبُ": "“Kazanacak”. Sîn yok; geleceği ayetteki “yarın” kelimesi bildiriyor."},
    "ipucu": {"نَفْسٌ": "Bu “kişi”: fiil değil, işi yapan.", "*": "Bu fiil değil. Başında tâ olan fiilleri ara."},
-   "yardim": "Mealde “bilmez” ve “kazanacağını” kelimelerinin renklerini ayette ara.",
+   "yardim": "“Nefs” dişil: başında tâ olan iki fiil ara.",
    "dogru": "İkisinde de başta tâ var: yapan “nefs”, dişil."},
 
   {"tur": "sec",
@@ -88,9 +98,23 @@
    "secenek": [
      {"yaz": "يَجْلِسُ", "dogru": true, "sahne": {"cizim": "[ek:يَ]جْلِسُ", "anlam": "oturuyor"}},
      {"yaz": "يَجْلَسُ", "neden": "Orta harfte üstün var. Bu fiilde esre olur."},
-     {"yaz": "يَجْلِسْ", "neden": "Son harf sükûn almış. Olağan hâlde damme gelir."}],
+     {"yaz": "يَجْلِسْ", "neden": "Son harf sükûn almış. Bu, ancak önüne özel bir kelime gelince olur."}],
    "yardim": "Önce orta harfe, sonra son harfe bak.",
-   "dogru": "Ortada esre, sonda damme."}
+   "dogru": "Ortada esre, sonda damme."},
+
+  {"tur": "fiilkur",
+   "cikis": true,
+   "konu": "gelecek",
+   "sahne": {"cizim": "يَسْمَعُ", "anlam": "işitiyor"},
+   "soru": "“İşitiyor”u “işiteceğim” yap.",
+   "basamak": [
+     {"soru": "İşiten “ben” olsun. Yâ neye döner?", "yer": 1, "sahne": {"cizim": "[ek:أَ]سْمَعُ", "anlam": "işitiyorum"},
+      "secenek": [{"yaz": "تَ", "neden": "Tâ “sen” demektir."}, {"yaz": "أَ", "dogru": true}],
+      "yardim": "“Ben” zamiri de aynı harfle başlar."},
+     {"soru": "Gelecek zaman için öne ne gelir?", "yer": 0, "sahne": {"cizim": "[ek:سَ]أَسْمَعُ", "anlam": "işiteceğim"},
+      "secenek": [{"yaz": "سَ", "dogru": true}, {"yaz": "يَ", "neden": "Yâ “o” demektir, zaman bildirmez."}, {"yaz": "تُ", "neden": "Bu mâzînin sonuna gelir: “-tu”."}],
+      "yardim": "Türkçedeki “-ecek” yerine hangi harf geliyordu?"}],
+   "dogru": "Seesma’u: sîn gelecek zaman, hemze “ben”."}
  ],
  "son": {"dar": true,
    "sahne": {"anlam": "muzâri"},

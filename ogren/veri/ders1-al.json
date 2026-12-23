@@ -56,7 +56,7 @@
 
   {"tur": "sec", "incele": true,
    "soru": "Hangisi yanlış yazılmış?",
-   "yonerge": "Birine dokun, yukarıda büyüsün.",
+   "yonerge": "Yanlış yazılmış olana dokun.",
    "secenek": [
      {"yaz": "بَيْتٌ", "neden": "Bu doğru yazılmış: ال yok, tenvin var. Belirsiz bir isim.", "sahne": {"kelime": "beyt", "bicim": "sade", "son": "un", "ad": "ev"}},
      {"yaz": "الْمَلِكٌ", "dogru": true, "sahne": {"kelime": "melik", "bicim": "al", "son": "un"}, "sonra": {"kelime": "melik", "bicim": "al", "son": "u", "ad": "hükümdar"}},
@@ -67,12 +67,12 @@
 
   {"tur": "ayet",
    "soru": "Ayette ال almış iki isim var. İkisine de dokun.",
-   "yonerge": "Aynı renkteki Arapça ve Türkçe birbirinin karşılığıdır.",
+   "yonerge": "Bulunca renkler açılır: aynı renk, aynı anlam.",
    "ref": "A'râf, 163",
    "hedef": ["الْقَرْيَةِ", "الْبَحْرِ"],
    "bulundu": {"الْقَرْيَةِ": "Bu “kasaba”.", "الْبَحْرِ": "Bu “deniz”."},
-   "ipucu": {"الَّتِي": "Bu “ki” diye bağlayan bir kelime. Buradaki ال sonradan takılmadı, kelimenin kendi parçasıdır.", "*": "Bunun başında ال yok. Kelimelerin sağ ucuna bak."},
-   "yardim": "Mealdeki “kasaba” ve “deniz” kelimelerinin renklerini ayette ara.",
+   "ipucu": {"الَّتِي": "Bu “ki” anlamında bir isim. Buradaki ال sonradan takılmadı, kelimenin kendi parçasıdır.", "*": "Bunun başında ال yok. Kelimelerin sağ ucuna bak."},
+   "yardim": "Sağ uçta elif ve sükûnlu lâm ara. Biri ayetin ortasında, biri sonunda.",
    "dogru": "“Kasaba” ve “deniz”: başta ال, sonda tenvin yok. Sonları esre; nedeni Ders 5'te.",
    "cevap": "“Kasaba” ve “deniz”: başta ال, sonda tenvin yok. Sonları esre; nedeni Ders 5'te."},
 

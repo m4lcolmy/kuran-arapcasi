@@ -2,6 +2,21 @@
  "id": "ders1-semsi", "konu": "semsi", "ders": "Ders 1", "baslik": "Şemsi ve kameri",
  "adimlar": [
   {"tur": "cevir",
+   "soru": "Bu iki adı zaten doğru söylüyorsun.",
+   "yonerge": "İkisine de dokun. Hangisinde “l” sesi duyulmuyor?",
+   "haller": [
+     {"dugme": "Abdülkadir", "sahne": {"cizim": "عَبْدُ [al:الْ]قَادِرِ", "anlam": "Abdü<b class=\"al\">l</b>kadir", "alt": "“l” duyuluyor"}},
+     {"dugme": "Abdürrahman", "sahne": {"cizim": "عَبْدُ [al:ا][sessiz:ل]ر[al:َّ]حْمَٰنِ", "anlam": "Abdü<b class=\"al\">r</b>rahman", "alt": "“l” yok, “r” iki kez"}}]},
+
+  {"tur": "sec", "uzun": true, "sahne": {"cizim": "عَبْدُ الرَّحْمَٰنِ", "anlam": "Abdürrahman"},
+   "soru": "“Abdürrahman”da ال'ın lâmı nerede?",
+   "secenek": [
+     {"yaz": "Hiç yazılmamış", "neden": "İkinci kelimenin başına bak: eliften sonra lâm duruyor."},
+     {"yaz": "Yazılmış ama okunmuyor", "dogru": true, "sahne": {"cizim": "عَبْدُ [al:ا][sessiz:ل]ر[al:َّ]حْمَٰنِ", "anlam": "Abdürrahman", "alt": "soluk lâm okunmaz"}}],
+   "yardim": "İkinci kelimenin sağ ucuna bak: elif ve lâm orada mı?",
+   "dogru": "Lâm yerinde duruyor, ama yerine râ iki kez okunuyor."},
+
+  {"tur": "cevir",
    "soru": "Aynı ال, iki okunuş.",
    "yonerge": "İkisine de dokun. ال'ın lâmı ikisinde de okunuyor mu?",
    "haller": [
@@ -28,15 +43,22 @@
 
   {"tur": "anlat", "dar": true, "sahne": {"anlam": "28 harf, yarı yarıya"},
    "soru": "Hangisi olacağına ismin ilk harfi karar verir.",
-   "metin": "Şemsi harfler, lâm gibi, dilin ön kısmıyla söylenir.",
+   "metin": "Şemsi harfler dilin ucuna yakın söylenir. Cîm'e dikkat: Türkçede “c” de öyledir ama cîm kameridir.",
    "harfler": [
      {"ad": "Şemsi", "harf": "ت ث د ذ ر ز س ش ص ض ط ظ ل ن"},
-     {"ad": "Kameri", "harf": "ا ب ج ح خ ع غ ف ق ك م و ه ي"}]},
+     {"ad": "Kameri", "harf": "أ ب ج ح خ ع غ ف ق ك م و ه ي"}]},
+
+  {"tur": "anlat", "dar": true, "sahne": {"anlam": "bildiğin adlar"},
+   "soru": "Unutursan bu adları söyle.",
+   "tablo": {"baslik": ["Kameri", "Şemsi"], "satir": [
+     [{"cizim": "عَبْدُ [al:الْ]قَادِرِ", "anlam": "Abdülkadir"}, {"cizim": "عَبْدُ [al:ا][sessiz:ل]ر[al:َّ]حْمَٰنِ", "anlam": "Abdürrahman"}],
+     [{"cizim": "عَبْدُ [al:الْ]بَاقِي", "anlam": "Abdülbâki"}, {"cizim": "عَبْدُ [al:ا][sessiz:ل]ص[al:َّ]مَدِ", "anlam": "Abdüssamed"}],
+     [{"cizim": "عَبْدُ [al:الْ]مَلِكِ", "anlam": "Abdülmelik"}, {"cizim": "نُورُ [al:ا][sessiz:ل]د[al:ِّ]ينِ", "anlam": "Nûreddîn"}]]}},
 
   {"tur": "sec", "sahne": {"cizim": "نُور", "anlam": "nûr", "alt": "ışık"},
    "soru": "Başına ال gelince nasıl okunur?", "soz": true,
    "secenek": [
-     {"yaz": "el-nûr", "neden": "İlk harf nûn. Dilin ön kısmıyla söylenir, yani şemsidir."},
+     {"yaz": "el-nûr", "neden": "İlk harf nûn, şemsi harflerden: lâm okunmaz."},
      {"yaz": "en-nûr", "dogru": true, "sahne": {"cizim": "[al:ا][sessiz:ل]ن[al:ُّ]ورُ", "anlam": "<b class=\"al\">en</b>-nûr", "alt": "ışık"}}],
    "yardim": "İlk harf nûn: şemsi harflerden.",
    "dogru": "Nûn şemsidir: lâm okunmaz, nûn iki kez okunur."},
@@ -45,13 +67,13 @@
    "soru": "Bunun başına ال gelirse?", "soz": true,
    "secenek": [
      {"yaz": "el-kalb", "dogru": true, "sahne": {"cizim": "[al:الْ]قَلْبُ", "anlam": "<b class=\"al\">el</b>-kalb", "alt": "kalp"}},
-     {"yaz": "ek-kalb", "neden": "İlk harf kaf. Dilin arkasıyla söylenir, yani kameridir."}],
-   "yardim": "“el-kamer” ile aynı harfle başlıyor.",
+     {"yaz": "ek-kalb", "neden": "İlk harf kaf, kameri harflerden. “Abdülkadir”de de “l” duyuluyor."}],
+   "yardim": "“Abdülkadir”deki Kadir ile aynı harfle başlıyor.",
    "dogru": "Kaf kameridir: lâm olduğu gibi okunur."},
 
   {"tur": "ayet", "ref": "Haşr, 7",
    "soru": "Lâmı okunmayan kelimeye dokun.",
-   "yonerge": "Aynı renkteki Arapça ve Türkçe birbirinin karşılığıdır.",
+   "yonerge": "Bulunca renkler açılır: aynı renk, aynı anlam.",
    "hedef": ["الرَّسُولُ"],
    "ipucu": {"*": "Bunda ال takısı yok."},
    "yardim": "ال ile başlayan ve hemen ardından şedde gelen kelimeyi ara.",
@@ -61,8 +83,8 @@
    "soru": "Başına ال gelince nasıl okunur?", "soz": true,
    "secenek": [
      {"yaz": "ed-dâr", "dogru": true, "sahne": {"cizim": "[al:ا][sessiz:ل]د[al:َّ]ارُ", "anlam": "<b class=\"al\">ed</b>-dâr", "alt": "yurt"}},
-     {"yaz": "el-dâr", "neden": "İlk harf dâl. Dilin ön kısmıyla söylenir, yani şemsidir."}],
-   "yardim": "Dâl hangi gruptaydı: dilin önüyle mi, arkasıyla mı söylenir?",
+     {"yaz": "el-dâr", "neden": "İlk harf dâl, şemsi harflerden. “Nûreddîn”de de “l” duyulmuyor."}],
+   "yardim": "“Nûreddîn” adını söyle: “dîn”den önce “l” duyuyor musun?",
    "dogru": "Dâl şemsidir: lâm okunmaz, dâl iki kez okunur."},
 
   {"tur": "sec", "cikis": true, "sahne": {"anlam": "kameri", "alt": "lâm okunur"},

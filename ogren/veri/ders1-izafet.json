@@ -1,13 +1,30 @@
 {
  "id": "ders1-izafet", "konu": "izafet", "ders": "Ders 1", "baslik": "İzafet",
  "adimlar": [
+  {"tur": "cevir",
+   "soru": "Bu üç adı zaten biliyorsun.",
+   "yonerge": "Üçüne de dokun. Hangi kelime hep aynı kalıyor?",
+   "haller": [
+     {"dugme": "Abdullah", "sahne": {"cizim": "عَبْدُ [al:اللَّهِ]", "anlam": "Abdullah", "alt": "<b class=\"al\">Allah'ın</b> kulu"}},
+     {"dugme": "Resûlullah", "sahne": {"cizim": "رَسُولُ [al:اللَّهِ]", "anlam": "Resûlullah", "alt": "<b class=\"al\">Allah'ın</b> elçisi"}},
+     {"dugme": "Beytullah", "sahne": {"cizim": "بَيْتُ [al:اللَّهِ]", "anlam": "Beytullah", "alt": "<b class=\"al\">Allah'ın</b> evi"}}]},
+
+  {"tur": "sec", "uzun": true, "sahne": {"cizim": "عَبْدُ [al:اللَّهِ]", "anlam": "Abdullah"},
+   "soru": "Arapçasında hangisi önce geliyor?",
+   "yonerge": "Sağdan başlayarak oku.",
+   "secenek": [
+     {"yaz": "“Allah'ın”", "neden": "Bu Türkçedeki sıra: “Allah'ın kulu”. Arapçasında sağdaki ilk kelimeye bak."},
+     {"yaz": "“kulu”", "dogru": true}],
+   "yardim": "Adı yavaşça söyle: abdu, sonra Allah. “Abd” kul demek.",
+   "dogru": "Önce “kulu”, sonra “Allah'ın”. İki ismin böyle bağlanmasına <b>izafet</b> (tamlama) denir."},
+
   {"tur": "sec", "uzun": true, "sahne": {"cumle": "<b class=\"al\">Allah'ın</b> elçisi geldi."},
    "soru": "Hangi elçi olduğu belli mi?",
    "secenek": [
      {"yaz": "Evet, kimin elçisi olduğu söyleniyor", "dogru": true},
      {"yaz": "Hayır, herhangi bir elçi", "neden": "“Bir elçi” demiyor. Kimin elçisi olduğunu söylüyor."}],
    "yardim": "“Elçi”nin önündeki kelime neyi söylüyor?",
-   "dogru": "Belirli bir isme bağlanan isim de belirli olur. Bu bağlanmaya <b>izafet</b> (tamlama) denir."},
+   "dogru": "Belirli bir isme bağlanan isim de belirli olur. İzafet bunun için vardır."},
 
   {"tur": "cevir",
    "soru": "Elçiyi “Allah” ismine bağla.",
@@ -36,22 +53,22 @@
      {"0": "Bu tamlayan: “Allah'ın”. Arapçada sonra gelir, önce “ev” gelmeli.", "1": "Doğru kelime ama muzâf ال almaz.", "3": "Doğru kelime ama muzâf tenvin almaz."},
      {"*": "“Ev” yerinde. Şimdi kimin evi olduğunu ekle."}],
    "yardim": "Önce “ev”: ال'sız ve tenvinsiz olanı. Sonra “Allah'ın”.",
-   "dogru": "Önce ev, sonra Allah. Evin ne ال'ı ne tenvini var ama belirli."},
+   "dogru": "Önce “evi”, sonra “Allah'ın”. İlk kelimede ne ال var ne tenvin."},
 
   {"tur": "ayet", "ref": "Hucurât, 7",
    "soru": "Ayetteki izafetin iki kelimesine de dokun.",
-   "yonerge": "Aynı renkteki Arapça ve Türkçe birbirinin karşılığıdır.",
+   "yonerge": "Bulunca renkler açılır: aynı renk, aynı anlam.",
    "hedef": ["رَسُولَ", "اللَّهِ"],
    "bulundu": {"رَسُولَ": "Bu muzâf: “elçisi”.", "اللَّهِ": "Bu muzâfun ileyh: “Allah'ın”."},
    "ipucu": {"*": "“Kimin nesi?” sorusuna cevap veren iki kelimeyi ara."},
-   "yardim": "Mealde “Allah'ın Elçisi” yazıyor. İki rengini ayette ara.",
-   "dogru": "“Elçi” önce, “Allah” sonra. Elçinin sonu bu kez üstün; nedeni Ders 5'te."},
+   "yardim": "“Resûlullah”ı ara: iki kelime yan yana, ayetin sonunda.",
+   "dogru": "Önce “elçisi”, sonra “Allah'ın” gelir. İlk kelimenin sonu bu kez üstün; nedeni Ders 5'te."},
 
   {"tur": "ayet", "ref": "Yûsuf, 94",
    "soru": "“Yûsuf'un kokusu” hangi iki kelime?",
    "hedef": ["رِيحَ", "يُوسُفَ"],
    "bulundu": {"رِيحَ": "Bu “kokusu”.", "يُوسُفَ": "Bu “Yûsuf'un”."},
-   "ipucu": {"أَبُوهُمْ": "“Babaları” da bir tamlamadır ama tek kelime gibi yazılır; onu sonra göreceğiz.", "*": "Mealdeki “Yûsuf'un” ve “kokusunu” kelimelerinin rengini ara."},
+   "ipucu": {"أَبُوهُمْ": "“Babaları” da bir tamlamadır ama tek kelime gibi yazılır; onu sonra göreceğiz.", "*": "Arapçada önce “kokusu”, sonra “Yûsuf'un” gelir. İkisi yan yana."},
    "yardim": "İkisi yan yana, ayetin sonunda.",
    "dogru": "Yûsuf özel isim olduğu için belirli. Koku da ona bağlandığı için belirli oldu."},
 
@@ -75,5 +92,5 @@
  "son": {"sahne": {"cizim": "رَسُولُ [al:اللَّهِ]", "anlam": "<b class=\"al\">Allah'ın</b> elçisi"}, "soru": "İzafeti bitirdin.", "metin": "Aklında kalsın:",
    "satirlar": [
      {"yaz": "رَسُولٌ", "anlam": "<b class=\"tn\">bir</b> elçi", "ad": "Belirsiz", "tanim": "tenvin var"},
-     {"yaz": "رَسُولُ اللَّهِ", "anlam": "<b class=\"al\">Allah'ın</b> elçisi", "ad": "Belirli", "tanim": "ne ال var ne tenvin"}]}
+     {"yaz": "رَسُولُ اللَّهِ", "anlam": "<b class=\"al\">Allah'ın</b> elçisi", "ad": "Belirli", "tanim": "belirli bir isme bağlı"}]}
 }

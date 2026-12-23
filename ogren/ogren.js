@@ -17,7 +17,7 @@ let ilerle=null;                        // ekran kendi içinde ilerliyorsa "Deva
 let konular={}, ek=0;                   // bu oturumda sorulan konular (true = hepsi iyi), sona eklenen soru sayısı
 const tekrar=new URLSearchParams(location.search).has('tekrar');
 const karistir=l=>{ l=[...l]; for(let i=l.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [l[i],l[j]]=[l[j],l[i]]; } return l; };
-const soruAl=konu=>{ const q=B[konu][Kayit.siradaki(konu,B[konu].length)]; return {...q,tur:'sec',konu,cikis:true,secenek:karistir(q.secenek)}; };
+const soruAl=konu=>{ const q=B[konu][Kayit.siradaki(konu,B[konu].length)]; return {tur:'sec',...q,konu,cikis:true,...(q.secenek&&{secenek:karistir(q.secenek)})}; };
 
 // ------------------------------------------------------------------ büyük kelime
 // ال Türkçede ayrı bir kelimeyle söylenmez ("o" ya da "bu" değildir); anlamın altında ne bildirdiği yazar
@@ -55,7 +55,7 @@ function cizimSvg(kod,dar){
 }
 const anlamYaz=o=>el('p','anlam',(o.anlam?`<span>${ar(o.anlam)}</span>`:'')+(o.alt?`<small>${ar(o.alt)}</small>`:''));
 function sahneKur(o,etiket){
-  sahne.replaceChildren(); sahne.classList.remove('kagit');
+  sahne.replaceChildren(); sahne.classList.remove('kagit','renksiz');
   let k=null;
   if(o&&o.kelime){ k=kelimeKur(o); sahne.append(k.kutu,k.sozu); }
   else if(o&&o.cizim) sahne.append(cizimKur(o),anlamYaz(o));
@@ -83,7 +83,7 @@ function soruYaz(a){
   is.replaceChildren(el('h1','',ar(a.soru)));
   is.firstChild.tabIndex=-1;
   if(a.yonerge) is.append(el('p','yonerge',ar(a.yonerge)));
-  if(a.ornekler) is.append(satirlar(a.ornekler));
+  if(a.ornekler) is.append(el('dl','ornekler',a.ornekler.map(x=>`<div><dt>${ar(x.yaz)}</dt><dd>${x.anlam}</dd></div>`).join('')));   // yan yana: alt alta dursa birinin esresi ötekinin üstünüyle karışır
 }
 // tur: dogru, az (doğru ama bitmedi), yanlis, ipucu, cevap. Renk tek başına söylemesin diye her birinin simgesi ve başlığı var
 const SIMGE={dogru:'M5 12.5l4.5 4.5L19 7.5',yanlis:'M6.5 6.5l11 11M17.5 6.5l-11 11',ipucu:'M9 9.3a3 3 0 1 1 4.6 2.5c-1 .7-1.6 1.2-1.6 2.3M12 17.6v.1'}; SIMGE.az=SIMGE.cevap=SIMGE.dogru;
@@ -105,7 +105,7 @@ function gidis(a,coz){
     const konu=a.konu||D.konu, ilk=yanlis===0&&!gosterildi, iyi=ilk&&!ipucu;
     Kayit.yaz(k=>{ k.cevap.push({parca:D.id,konu,ornek,ilk,ipucu,gosterildi:!!gosterildi,gun:Kayit.tarih()}); k.cevap=k.cevap.slice(-500); });
     if(tekrar&&!a.ek&&(!(konu in konular)||!iyi)) Kayit.tekrarCevabi(konu,iyi);
-    if(!a.ek) konular[konu]=(konular[konu]!==false)&&iyi;
+    if(!a.ek){ konular[konu]=(konular[konu]!==false)&&iyi; if(!tekrar) Kayit.yaz(k=>{ (k.parca[D.id]=k.parca[D.id]||{}).konular=konular; }); }
     // yapılamayan konu, bitirmeden önce başka bir örnekle bir kez daha gelir
     if(!iyi&&!a.ek&&ek<3){ ek++; D.adimlar.push({...soruAl(konu),ek:true}); }
   };
@@ -226,28 +226,30 @@ const TUR={
   sec(a){
     let k=sahneKur(a.sahne); const bu=tur, dogru=a.secenek.find(c=>c.dogru);
     if(!a.sahne) sahne.prepend(el('p','bos','Dokunduğun kelime burada büyür.'));
-    const p=el('div','pano'+['uzun','soz','dortlu'].map(c=>a[c]?' '+c:'').join(''));
+    const p=el('div','pano'+['uzun','soz','dortlu','gizli'].map(c=>a[c]?' '+c:'').join(''));
     const gor=c=>{
       if(!c.sahne||!(c.dogru||a.incele)) return;
       if(k&&c.sahne.kelime&&a.sahne&&a.sahne.kelime===c.sahne.kelime) k.goster(c.sahne); else k=sahneKur(c.sahne);
       if(c.sonra) setTimeout(()=>{ if(bu===tur) k.goster(c.sonra); },1800);
     };
-    const s=gidis(a,()=>{ gor(dogru); isaretle(p.children[a.secenek.indexOf(dogru)],true,'Cevap'); return dogru.yaz; });
+    const ac=()=>p.classList.remove('gizli');   // gizli: şıkların Türkçesi cevabı ele verir, cevaptan sonra görünür
+    const s=gidis(a,()=>{ ac(); gor(dogru); isaretle(p.children[a.secenek.indexOf(dogru)],true,'Cevap'); return dogru.yaz; });
     for(const c of a.secenek){
       const b=el('button','',(a.uzun?`<span>${ar(c.yaz)}</span>`:ar(c.yaz))+(c.alt?`<small>${c.alt}</small>`:''));
       b.onclick=()=>{
         if(s.bitti) return;
         gor(c); isaretle(b,!!c.dogru);
-        if(c.dogru) s.dogru(a.cikis&&c.yaz); else s.yanlis(c.neden);
+        if(c.dogru){ ac(); s.dogru(a.cikis&&c.yaz); } else s.yanlis(c.neden);
       };
       p.append(b);
     }
     is.append(p);
   },
 
-  // ayette kelimelere dokun; Arapça ile mealdeki karşılığı aynı renk fosforluyla çizilidir (.w1-.w9)
+  // ayette kelimelere dokun. Ayet mushaftaki gibi renksiz gelir; kelime bulununca Arapçası ve mealdeki karşılığı
+  // aynı renkle açılır, soru bitince bütün renkler görünür (.w1-.w9). Böylece kelime renkten değil yazılışından bulunur.
   ayet(a){
-    sahne.replaceChildren(); sahne.classList.add('kagit');
+    sahne.replaceChildren(); sahne.classList.add('kagit','renksiz');
     const v=A[a.ref], hedef=a.hedef.map(h=>v.ayet.findIndex(x=>x[0]===h));
     const p=el('p','ar ayet'), bulunan=new Set(), dugme=[]; p.lang='ar';
     const m=el('p','meal','“'+v.meal.map(([t,w])=>w?`<span class="w${w}">${t}</span>`:t).join('')+'”');
@@ -256,6 +258,8 @@ const TUR={
     const bul=i=>{
       if(!bulunan.has(i)&&yuva){ const y=yuva.children[[...hedef].sort((a,b)=>a-b).indexOf(i)]; y.className='dolu'; y.innerHTML=ar(v.ayet[i][0]); }
       bulunan.add(i); dugme[i].classList.add('dogru'); dugme[i].setAttribute('aria-pressed','true');
+      sahne.querySelectorAll('.w'+v.ayet[i][1]).forEach(x=>x.classList.add('acik'));
+      if(bulunan.size===hedef.length) sahne.classList.remove('renksiz');
     };
     const s=gidis(a,()=>{ dugme.forEach(x=>x.classList.remove('degil')); hedef.forEach(bul); });
     v.ayet.forEach(([t,w],i)=>{
@@ -300,20 +304,47 @@ const TUR={
   doldur(a){
     sahneKur(a.sahne,false);
     const t=tablo({baslik:a.baslik,satir:a.satirlar.map(s=>[...s.hucre,'?'])}), p=el('div','pano dortlu tas'), yer=[...t.tBodies[0].rows].map(r=>r.lastChild);
-    let n=0; const koy=()=>{ yer[n].className='dolu'; yer[n].innerHTML=cizimSvg(a.satirlar[n].cizim,true); n++; if(yer[n]) yer[n].className='sira'; };
-    const s=gidis(a,()=>{ while(n<yer.length) koy(); p.hidden=true; });
-    yer[0].className='sira';
-    a.taslar.forEach((x,i)=>{
-      const b=el('button','',ar(x));
+    // satırlar ve taşlar her seferinde karışık gelir: sırayla basarak dolmasın
+    const sira=karistir(a.satirlar.map((_,i)=>i)); let n=0;
+    const koy=()=>{ const y=yer[sira[n]]; y.className='dolu'; y.innerHTML=cizimSvg(a.satirlar[sira[n]].cizim,true); n++; if(n<sira.length) yer[sira[n]].className='sira'; };
+    const s=gidis(a,()=>{ while(n<sira.length) koy(); p.hidden=true; });
+    yer[sira[0]].className='sira';
+    for(const i of karistir(a.taslar.map((_,i)=>i))){
+      const b=el('button','',ar(a.taslar[i]));
       b.onclick=()=>{
         if(s.bitti) return;
         [...p.children].forEach(y=>y.classList.remove('degil'));
-        if(a.satirlar[n].tas!==i){ b.classList.add('degil'); s.yanlis(a.satirlar[n].neden); return; }
-        koy(); if(n===yer.length){ p.hidden=true; s.dogru(); } else donut.replaceChildren();
+        const h=a.satirlar[sira[n]]; if(h.tas!==i){ b.classList.add('degil'); s.yanlis(h.neden); return; }
+        koy(); if(n===sira.length){ p.hidden=true; s.dogru(); } else donut.replaceChildren();
       };
       p.append(b);
-    });
+    }
     is.append(t,p);
+  },
+
+  // bir fiili basamak basamak başka bir çekime çevir: her doğru parça sahnedeki kelimeye işler, yuvada da yerini alır
+  // basamak: {soru, secenek:[{yaz,dogru,neden}], yardim, sahne}; "yer" parçanın kelimedeki sırasıdır (sağdan), yazılmazsa basamağın sırası
+  fiilkur(a){
+    sahneKur(a.sahne);
+    const g={...a}, l=a.basamak, yuva=el('ol','yuvalar',l.map(()=>'<li>?</li>').join('')), sor=el('h2','basamak'), p=el('div','pano'); let n=0;
+    const koy=()=>{
+      const y=yuva.children[l[n].yer??n]; y.className='dolu'; y.innerHTML=ar(l[n].secenek.find(c=>c.dogru).yaz);
+      sahneKur(l[n].sahne); n++; if(n<l.length) kur(); else { sor.remove(); p.remove(); }
+    };
+    const s=gidis(g,()=>{ while(n<l.length) koy(); return a.soru; });
+    function kur(){
+      const b=l[n]; sor.innerHTML=ar(b.soru); g.yardim=b.yardim; p.replaceChildren();
+      for(const c of b.secenek){
+        const d=el('button','',ar(c.yaz));
+        d.onclick=()=>{
+          if(s.bitti) return;
+          if(!c.dogru){ isaretle(d,false); s.yanlis(c.neden); return; }
+          koy(); if(n===l.length) s.dogru(a.cikis&&a.soru); else { donut.replaceChildren(); p.firstChild.focus({preventScroll:true}); }
+        };
+        p.append(d);
+      }
+    }
+    kur(); is.append(yuva,sor,p);
   },
 
   // kelimeleri sırayla dizip tamlama kur
@@ -349,6 +380,7 @@ const TUR={
     const y=el('div','yardim');
     if(!tekrar){ const b=el('button','','Baştan çalış'); b.onclick=()=>location.reload(); y.append(b); }
     if(s) y.append(el('a','','Bütün parçalar')), y.lastChild.href=evi;
+    if(tekrar&&Kayit.bekleyen(Object.keys(B))) y.append(el('a','','Tekrara devam et')), y.lastChild.href='ders.html?tekrar';
     donut.after(y);
     hazir(s?'Sıradaki: '+s.ad:'Bütün dersler');
     ilerle=()=>{ location.href=s?'ders.html?p='+s.id:'./'; };
@@ -364,10 +396,13 @@ function ac(n,odak){
   $('.ders').classList.toggle('dar',!!a.dar); $('.ders').classList.toggle('sahnesiz',a.tur==='doldur'); $('.ders').classList.toggle('bitis',a.tur==='son'); document.querySelectorAll('.yardim').forEach(y=>y.remove());
   geri.setAttribute('aria-label',n?'Önceki ekran':'Bütün parçalar');
   if(bitti&&!tekrar) Kayit.parcaBitti(konular);
-  if(bitti&&tekrar&&asil) Kayit.tekrarBitti();
+  if(bitti&&tekrar&&asil){
+    Kayit.tekrarBitti(); const n=Kayit.bekleyen(Object.keys(B));
+    if(n) Object.assign(a,{soru:`${asil} soruyu bitirdin.`,metin:`${n} konu daha bekliyor. Şimdi devam edebilir ya da yarına bırakabilirsin.`});
+  }
   soruYaz(a); TUR[a.tur](a);
   const i=$('.ilerleme'); i.setAttribute('aria-valuemax',D.adimlar.length); i.setAttribute('aria-valuenow',n); i.firstChild.style.width=n/D.adimlar.length*100+'%';
-  if(!tekrar) Kayit.yaz(k=>{ k.son=D.id; const p=k.parca[D.id]=k.parca[D.id]||{}; p.adim=bitti?0:Math.min(n,asil-1); if(bitti) p.bitti=p.bitti||Kayit.tarih(); });
+  if(!tekrar) Kayit.yaz(k=>{ k.son=D.id; const p=k.parca[D.id]=k.parca[D.id]||{}; p.adim=bitti?0:Math.min(n,asil-1); p.ekran=bitti?'':D.adimlar[p.adim].soru; if(bitti){ p.bitti=p.bitti||Kayit.tarih(); delete p.konular; } });
   scrollTo(0,0);
   if(odak) is.firstChild.focus({preventScroll:true});
 }
@@ -381,12 +416,16 @@ const al=f=>fetch('veri/'+f+'.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) thro
 Promise.all([al('kelimeler'),al('ayetler'),al('tekrar'),al('dizin'),tekrar?null:al(id)]).then(([k,a,b,z,d])=>{
   K=k; A=a; B=b; Z=z;
   if(tekrar){
-    const l=Kayit.bugun().filter(x=>B[x]);
+    const l=Kayit.bugun(Object.keys(B));
     D={id:'tekrar',adimlar:l.map(soruAl),son:{sahne:{anlam:'Bugünlük bu kadar'},soru:l.length?'Tekrarı bitirdin.':'Bugün tekrar yok.',metin:l.length?'Yapamadıkların yarın, yaptıkların birkaç gün sonra başka örneklerle gelir.':'Bir parça bitirdiğinde soruları ertesi gün buraya gelir.'}};
   } else { D=d; ders=Z.bolumler.flatMap(b=>b.dersler).find(x=>x.parcalar&&x.parcalar.some(p=>p.id===d.id)); if(ders) evi='./?ders='+ders.no; }
   asil=D.adimlar.length;
   $('.yer').innerHTML=tekrar?'Bugünkü tekrar':`${d.ders}, ${ar(d.baslik)}`;
   document.title=(tekrar?'Bugünkü tekrar':`${d.baslik} (${d.ders})`)+", Kur'an Arapçası";
-  const p=tekrar?null:Kayit.oku().parca[D.id]; ac(p&&p.adim<asil?p.adim:0,false);
-}).catch(e=>{ console.error(e); is.innerHTML='<h1>Ders açılamadı.</h1><p class="yonerge">Bağlantını kontrol edip sayfayı yenile.</p>'; });
+  const p=!tekrar&&Kayit.oku().parca[D.id]; let n=p&&p.adim>0?Math.min(p.adim,asil-1):0;
+  // kalınan ekran sorusundan bulunur: derse sonradan ekran eklenirse sıra numarası kayar
+  if(n&&p.ekran){ const l=D.adimlar.map((a,i)=>a.soru===p.ekran?i:-1).filter(i=>i>=0).sort((x,y)=>Math.abs(x-n)-Math.abs(y-n)); if(l.length) n=l[0]; }
+  if(n&&p.konular) konular={...p.konular};
+  ac(n,false);
+}).catch(e=>{ console.error(e); is.innerHTML=(e===404?'<h1>Bu ders burada değil.</h1><p class="yonerge">Adresi değişmiş olabilir.</p>':'<h1>Ders açılamadı.</h1><p class="yonerge">Bağlantını kontrol edip sayfayı yenile.</p>')+'<p class="yonerge"><a href="./">Bütün dersler</a></p>'; });
 })();

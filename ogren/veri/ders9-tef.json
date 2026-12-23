@@ -28,22 +28,22 @@
 
   {"tur": "sec",
    "soz": true,
-   "sahne": {"cizim": "مَرْيَمُ تَدْخُلُ", "anlam": "Meryem …"},
+   "sahne": {"cizim": "مَرْيَمُ تَدْخُلُ"},
    "soru": "Buradaki fiil ne demek?",
    "secenek": [
      {"yaz": "giriyor", "dogru": true, "sahne": {"cizim": "مَرْيَمُ [ek:تَ]دْخُلُ", "anlam": "Meryem giriyor."}},
      {"yaz": "giriyorsun", "neden": "Meryem’e seslenilmiyor, ondan söz ediliyor."}],
-   "yardim": "Meryem’e mi sesleniliyor, ondan mı söz ediliyor?",
+   "yardim": "Sağdaki ilk kelime Meryem. Önünde “ey” anlamındaki “yâ” var mı?",
    "dogru": "Meryem’den söz ediliyor: o giriyor."},
 
   {"tur": "sec",
    "soz": true,
-   "sahne": {"cizim": "يَا يُوسُفُ تَدْخُلُ", "anlam": "Ey Yûsuf, …"},
+   "sahne": {"cizim": "يَا يُوسُفُ تَدْخُلُ"},
    "soru": "Peki burada?",
    "secenek": [
      {"yaz": "giriyor", "neden": "“Ey Yûsuf” diye ona sesleniliyor."},
      {"yaz": "giriyorsun", "dogru": true, "sahne": {"cizim": "يَا يُوسُفُ [ek:تَ]دْخُلُ", "anlam": "Ey Yûsuf, giriyorsun."}}],
-   "yardim": "“Ey” kelimesi ne yapıyor?",
+   "yardim": "Sağdaki ilk kelime “yâ”, yani “ey”. Ne işe yarıyordu?",
    "dogru": "Yûsuf’a sesleniliyor: sen giriyorsun."},
 
   {"tur": "ayet",
@@ -51,7 +51,7 @@
    "soru": "Îsâ, Allah’a sesleniyor. “Bilirsin” hangi fiil?",
    "hedef": ["تَعْلَمُ"],
    "ipucu": {"أَعْلَمُ": "Bu hemze ile başlıyor: ben bilirim.", "*": "Bu fiil değil. Başında tâ olan fiili arıyorsun."},
-   "yardim": "Mealde “Sen” ve “bilirsin” kelimelerinin rengini ayette ara.",
+   "yardim": "“Sen” için fiilin başında tâ olurdu.",
    "dogru": "Sesleniyor, demek ki “Sen bilirsin”."},
 
   {"tur": "anlat",
@@ -64,13 +64,13 @@
    "soru": "Diller, eller ve ayaklar ne yapıyor? O fiile dokun.",
    "hedef": ["تَشْهَدُ"],
    "ipucu": {"يَعْمَلُونَ": "Bunu yapan insanlar, diller değil.", "كَانُوا": "Bu da fiil, ama yapan insanlar.", "*": "Bu fiil değil. Başında tâ olan fiili arıyorsun."},
-   "yardim": "Mealde “şahitlik eder” kelimelerinin rengini ayette ara.",
+   "yardim": "Fiil “o (kadın)” gibi çekiliyordu: başında tâ olanı ara.",
    "dogru": "Yapan diller, eller, ayaklar: fiil “o (kadın)” gibi çekildi."},
 
   {"tur": "sec",
    "cikis": true,
    "soz": true,
-   "sahne": {"cizim": "أَنْتَ تَدْخُلُ", "anlam": "sen …"},
+   "sahne": {"cizim": "أَنْتَ تَدْخُلُ"},
    "soru": "Fiil ne demek?",
    "secenek": [
      {"yaz": "giriyor", "neden": "Baştaki zamir “sen”."},
@@ -81,7 +81,7 @@
   {"tur": "sec",
    "cikis": true,
    "soz": true,
-   "sahne": {"cizim": "هِيَ تَكْتُبُ", "anlam": "o (kadın) …"},
+   "sahne": {"cizim": "هِيَ تَكْتُبُ"},
    "soru": "Fiil ne demek?",
    "secenek": [
      {"yaz": "yazıyor", "dogru": true, "sahne": {"cizim": "هِيَ [ek:تَ]كْتُبُ", "anlam": "o yazıyor"}},

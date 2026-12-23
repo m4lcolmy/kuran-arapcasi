@@ -66,6 +66,8 @@ header{position:relative;display:flex;align-items:center;min-height:3.1rem;paddi
 .w6{--fosfor:#93D5FF} .w7{--fosfor:#7FE3D2} .w8{--fosfor:#D5D98A} .w9{--fosfor:#DDBBA4}
 .ayet [class*=w],.meal [class*=w]{background:var(--fosfor)}
 .meal [class*=w]{padding:.02em .12em;border-radius:.28em}
+.ayet [class*=w],.meal [class*=w]{transition:background-color .35s ease}
+.renksiz [class*=w]:not(.acik){background-color:transparent}
 .ayet{font-size:2.15rem;line-height:2;max-width:23rem;white-space:normal;text-align:center;text-wrap:balance}
 .ayet button{border:0;padding:0 .16em .1em;margin:0;border-radius:.32em;font:inherit;line-height:1.66;min-width:2.75rem}
 .ayet button.dogru{outline:4px solid var(--yesil);outline-offset:0}
@@ -97,6 +99,8 @@ h1{font:700 1.6rem/1.2 var(--baslik);text-wrap:balance}
 .pano button.cevap{background:var(--yesil-acik);box-shadow:inset 0 0 0 3px var(--yesil)}
 .pano button.degil{background:var(--kehribar-acik)}
 .pano .dogru b{color:inherit}
+/* yer şimdiden ayrılır ki anlam görününce şıklar kaymasın */
+.pano.gizli small{visibility:hidden}
 .pano .durum{position:absolute;inset:auto 0 .35rem;font:700 .95rem/1.2 var(--govde)}
 .pano .cevap .durum{color:var(--yesil)} .pano .degil .durum{color:var(--kehribar)}
 .tak[aria-disabled=true]{color:var(--sis);cursor:default}
@@ -136,6 +140,15 @@ h1{font:700 1.6rem/1.2 var(--baslik);text-wrap:balance}
 .bildirim.yanlis{--zemin:var(--kehribar-acik);--cizgi:var(--kehribar)}
 .bildirim.ipucu{--zemin:#EDF3F6;--cizgi:var(--sis)}
 @keyframes belir{from{transform:scale(.96);opacity:.4}}
+/* yan yana iki kelime ve okunuşu */
+.ornekler{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin:.8rem 0 0;text-align:center}
+.ornekler div+div{border-left:3px solid var(--derz)}
+.ornekler dt .ar{display:block;font-size:2.6rem;line-height:1.9}
+.ornekler dd{margin:.45rem 0 0;font:500 1.35rem/1.2 var(--baslik)}
+/* fiil kurma: o anki basamağın sorusu */
+.basamak{margin:1rem 0 0;font:700 1.35rem/1.2 var(--baslik)}
+.basamak+.pano{margin-top:.6rem}
+.basamak+.pano button{min-height:4.6rem}
 /* aranan kelimelerin yuvaları */
 .yuvalar{direction:rtl;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:.6rem;margin:.8rem 0 0;padding:0;list-style:none}
 .yuvalar li{display:grid;place-items:center;min-height:3.5rem;border:3px dashed var(--sis);border-radius:.5rem;color:var(--sis);font:700 1.2rem/1.2 var(--baslik)}
@@ -176,6 +189,8 @@ h1{font:700 1.6rem/1.2 var(--baslik);text-wrap:balance}
 .terimler dd{flex:none;margin:0;text-align:center}
 .terimler dd .ar{display:block;font-size:2.3rem;line-height:1.5}
 .terimler dd span:last-child{display:block;margin-top:.2rem;font:500 1.1rem/1.2 var(--govde)}
+/* alttaki iki esre okunuşa değmesin */
+.terimler dd .ar+span:last-child{margin-top:.6rem}
 .satirlar small{display:block;font:400 .95rem/1.3 var(--govde);color:var(--sis)}
 .devam{position:sticky;bottom:calc(1rem + env(safe-area-inset-bottom,0px));width:100%;min-height:3.3rem;border:0;border-radius:.5rem;background:var(--is);color:#fff;font-weight:700;font-size:1.1rem}
 .donut+.devam{margin-top:auto}

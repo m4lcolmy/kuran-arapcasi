@@ -1,8 +1,8 @@
 {
  "id": "ders1-ozel", "konu": "ozel", "ders": "Ders 1", "baslik": "Özel isim",
  "adimlar": [
-  {"tur": "sec", "uzun": true, "sahne": {"cumle": "<b class=\"al\">Yûsuf</b> geldi."},
-   "soru": "“<b class=\"al\">Yûsuf</b>” belirli mi, belirsiz mi?",
+  {"tur": "sec", "uzun": true, "sahne": {"cumle": "Yûsuf geldi."},
+   "soru": "“Yûsuf” belirli mi, belirsiz mi?",
    "secenek": [
      {"yaz": "Belirsiz, herhangi biri", "neden": "Belirsiz olsaydı “bir adam geldi” derdik. Burada adı söyleniyor."},
      {"yaz": "Belirli, kim olduğu belli", "dogru": true}],
@@ -41,7 +41,7 @@
 
   {"tur": "ayet", "ref": "Âl-i İmrân, 144",
    "soru": "Tenvinli iki isimden belirli olana dokun.",
-   "yonerge": "Aynı renkteki Arapça ve Türkçe birbirinin karşılığıdır.",
+   "yonerge": "Bulunca renkler açılır: aynı renk, aynı anlam.",
    "hedef": ["مُحَمَّدٌ"],
    "ipucu": {"رَسُولٌ": "Bu da tenvinli ama özel isim değil: “<b class=\"tn\">bir</b> elçi”.", "*": "Bunun sonunda tenvin yok, isim de değil."},
    "yardim": "İkisinden hangisi bir kişinin adı?",
@@ -52,14 +52,14 @@
    "hedef": ["اللَّهَ", "طَالُوتَ"],
    "bulundu": {"اللَّهَ": "“Allah” özel isimdir.", "طَالُوتَ": "“Tâlût” özel isimdir."},
    "ipucu": {"مَلِكًا": "Bu “hükümdar” demek: isim ama özel değil, tenvini de var.", "*": "Bu bir varlığın adı değil."},
-   "yardim": "Mealde büyük harfle başlayan adları bul, renklerini ayette ara.",
+   "yardim": "Biri “Allah”. Öbürünü bu parçanın başında görmüştün: Tâlût, tı harfiyle başlar.",
    "dogru": "“Allah” ve “Tâlût”: ikisi de tek bir varlığın adı, ikisi de belirli."},
 
-  {"tur": "sec", "cikis": true, "sahne": {"anlam": "belirli", "alt": "hangisi belli"},
+  {"tur": "sec", "cikis": true, "gizli": true, "sahne": {"anlam": "belirli", "alt": "hangisi belli"},
    "soru": "Hangisi belirli?",
    "secenek": [
-     {"yaz": "رَجُلٌ", "alt": "adam", "neden": "Özel isim değil, tenvini var: “<b class=\"tn\">bir</b> adam”."},
-     {"yaz": "بَيْتٌ", "alt": "ev", "neden": "Özel isim değil, tenvini var: “<b class=\"tn\">bir</b> ev”."},
+     {"yaz": "رَجُلٌ", "alt": "bir adam", "neden": "Özel isim değil, tenvini var: “<b class=\"tn\">bir</b> adam”."},
+     {"yaz": "بَيْتٌ", "alt": "bir ev", "neden": "Özel isim değil, tenvini var: “<b class=\"tn\">bir</b> ev”."},
      {"yaz": "نُوحٌ", "alt": "Nûh", "dogru": true}],
    "yardim": "Üçünde de tenvin var. Hangisi özel isim?",
    "dogru": "Üçü de tenvinli ama yalnız Nûh özel isim."},

@@ -67,14 +67,14 @@
    "yardim": "Başta ön ek varsa muzâridir. Yoksa sondaki eke bak.",
    "kelimeler": [
      {"cizim": "أَكْتُبُ", "anlam": "yazıyorum", "grup": 1, "dogru": "Başta hemze var: ben yazıyorum.", "neden": "Başında hemze var. Bu bir ön ek."},
-     {"cizim": "كَتَبْتَ", "anlam": "yazdın", "grup": 0, "dogru": "Ön ek yok, kişi sonda: sen yazdın.", "neden": "Başta ön ek yok, kelime kökün ilk harfiyle başlıyor."},
+     {"cizim": "كَتَبْتَ", "anlam": "yazdın", "grup": 0, "dogru": "Ön ek yok, kişi sonda: sen yazdın.", "neden": "Başta ön ek yok: kelime doğrudan “k” ile, fiilin kendi harfiyle başlıyor."},
      {"cizim": "يَدْخُلُ", "anlam": "giriyor", "grup": 1, "dogru": "Başta yâ var: o giriyor.", "neden": "Başında yâ var. Bu bir ön ek."},
      {"cizim": "دَخَلْتُ", "anlam": "girdim", "grup": 0, "dogru": "Ön ek yok, kişi sonda: ben girdim.", "neden": "Başta ön ek yok. Sondaki ek “ben” diyor."}]},
 
   {"tur": "ayet",
    "ref": "Nâs, 1",
    "soru": "Bu ayette bir muzâri var. Ona dokun.",
-   "yonerge": "Aynı renkteki Arapça ve Türkçe birbirinin karşılığıdır.",
+   "yonerge": "Bulunca renkler açılır: aynı renk, aynı anlam.",
    "hedef": ["أَعُوذُ"],
    "ipucu": {"قُلْ": "Bu da fiil ama emir: “de ki”. Başında ön ek yok.", "*": "Bu fiil değil. Yapılan işi arıyorsun."},
    "yardim": "Başında “ben” diyen hemzeyi ara.",
@@ -86,7 +86,7 @@
    "hedef": ["قَتَلْتُ", "فَأَخَافُ"],
    "bulundu": {"قَتَلْتُ": "Mâzî: “kıydım”. Kişi sonda.", "فَأَخَافُ": "Muzâri: “korkuyorum”. Baştaki “fe” bağlaçtır, ön ek ondan sonraki hemze."},
    "ipucu": {"قَالَ": "Bu mâzî, ama yapan “o”: dedi.", "إِنِّي": "Bu “ben” demek, ama fiil değil.", "يَقْتُلُونِ": "Bu da muzâri, ama yapan “onlar”: beni öldürmeleri.", "*": "Bu fiil değil. Yapılan işi arıyorsun."},
-   "yardim": "Mealde “kıydım” ve “korkuyorum” kelimelerinin renklerini ayette ara.",
+   "yardim": "Mâzîde “-tu” sonda durur. Muzâride hemze başta, ama burada önünde bir de “fe” var.",
    "dogru": "“Kıydım” kişiyi sonda, “korkuyorum” başta söylüyor."},
 
   {"tur": "sec",

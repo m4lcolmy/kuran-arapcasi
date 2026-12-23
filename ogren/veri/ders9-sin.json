@@ -11,12 +11,12 @@
   {"tur": "anlat",
    "sahne": {"cizim": "يَكْتُبُ", "anlam": "yazıyor, yazar"},
    "soru": "Muzâri tek biçim, Türkçede iki zaman",
-   "metin": "Hangisi olduğunu cümlenin gelişi söyler. Gelecek zaman için ise başa bir harf eklenir."},
+   "metin": "Hangisi olduğunu cümlenin gelişi söyler. Yanında “yarın” gibi bir kelime varsa geleceği de anlatabilir."},
 
   {"tur": "anlat",
    "sahne": {"cizim": "[ek:سَ]يَكْتُبُ", "anlam": "yaz<mark>acak</mark>", "alt": "<mark>se</mark>yektubu"},
    "soru": "Gelecek zaman: başa sîn",
-   "metin": "Fiilin kendisi değişmez. Sîn, ön ekin de önüne gelir."},
+   "metin": "Sîn gelince anlam yalnız gelecek zaman olur. Fiilin kendisi değişmez; sîn, ön ekin de önüne gelir."},
 
   {"tur": "anlat",
    "dar": true,
@@ -51,7 +51,7 @@
    "soru": "Gelecek zamanlı fiile dokun.",
    "hedef": ["سَيَقُولُ"],
    "ipucu": {"السُّفَهَاءُ": "Bu isim: beyinsizler. Sîn var ama başında ال var.", "وَلَّاهُمْ": "Bu mâzî: çevirdi.", "كَانُوا": "Bu mâzî.", "*": "Bunun başında sîn ve yâ yok."},
-   "yardim": "Mealde “diyecekler” kelimesinin rengini ayette ara.",
+   "yardim": "Başında sîn, hemen ardından yâ olan kelimeyi ara.",
    "dogru": "Sîn ve yâ: “diyecekler”. Yapan çoğul, ama önce gelen fiil tekil kalır."},
 
   {"tur": "sec",

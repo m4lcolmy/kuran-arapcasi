@@ -11,7 +11,7 @@
   {"tur": "anlat",
    "dar": true,
    "sahne": {"anlam": "k, t, b"},
-   "soru": "Kök: hiç değişmeyen üç harf",
+   "soru": "Kök: ortak üç harf",
    "metin": "Anlamı yazmak olan kelimelerin hepsinde aynı üç harf var. Bu üç harfe <b>kök</b> denir.",
    "tablo": {"satir": [["yazdı", {"cizim": "[ek:كَتَبَ]"}], ["yazıyor", {"cizim": "يَ[ek:كْتُبُ]"}], ["kâtip", {"cizim": "[ek:كَ]ا[ek:تِب]"}]]}},
 
@@ -41,20 +41,25 @@
    "metin": "Ön ek geldi, ilk kök harf sükûn aldı, son harf damme aldı.",
    "tablo": {"baslik": ["", "Mâzî", "Muzâri"], "satir": [["yazmak", {"cizim": "كَتَبَ", "anlam": "yazdı"}, {"cizim": "[ek:يَ]كْتُب[ek:ُ]", "anlam": "yazıyor"}], ["girmek", {"cizim": "دَخَلَ", "anlam": "girdi"}, {"cizim": "[ek:يَ]دْخُل[ek:ُ]", "anlam": "giriyor"}]]}},
 
-  {"tur": "sec",
-   "sahne": {"anlam": "giriyor"},
-   "soru": "“Giriyor” hangisi?",
-   "secenek": [
-     {"yaz": "يَدَخُلُ", "neden": "İlk kök harf sükûn almalıydı, burada üstün var."},
-     {"yaz": "يَدْخُلُ", "dogru": true, "sahne": {"cizim": "[ek:يَ]دْخُل[ek:ُ]", "anlam": "giriyor"}},
-     {"yaz": "دَخَلَ", "neden": "Başta ön ek yok. Bu mâzî: girdi."}],
-   "yardim": "Üç adımı sırayla ara: ön ek, sükûn, damme.",
-   "dogru": "Ön ek, sükûn, damme: üçü de yerinde."},
+  {"tur": "fiilkur",
+   "sahne": {"cizim": "دَخَلَ", "anlam": "girdi"},
+   "soru": "“Girdi”den “giriyor”u kur.",
+   "basamak": [
+     {"soru": "Başa hangi ön ek gelir?", "sahne": {"cizim": "[ek:يَ]دَخَلَ"},
+      "secenek": [{"yaz": "أَ", "neden": "Hemze “ben” demektir. Giren “o”."}, {"yaz": "يَ", "dogru": true}, {"yaz": "تَ", "neden": "Tâ “sen” demektir. Giren “o”."}],
+      "yardim": "“Yazıyor” yâ ile başlıyordu: yektubu."},
+     {"soru": "Kökün ilk harfi ne alır?", "sahne": {"cizim": "يَ[ek:دْ]خُلَ"},
+      "secenek": [{"yaz": "دْ", "dogru": true}, {"yaz": "دَ", "neden": "Bu üstün, mâzîde vardı. Ön ek gelince değişir."}, {"yaz": "دُ", "neden": "Bu ötre. İkinci adım neydi?"}],
+      "yardim": "“Yazıyor”da kef ne almıştı? Küçük bir yuvarlak."},
+     {"soru": "Son harf ne alır?", "sahne": {"cizim": "[ek:يَ]دْخُل[ek:ُ]", "anlam": "giriyor"},
+      "secenek": [{"yaz": "لَ", "neden": "Bu üstün, mâzîde vardı."}, {"yaz": "لْ", "neden": "Sükûn ilk kök harfe geldi. Sona ne geliyordu?"}, {"yaz": "لُ", "dogru": true}],
+      "yardim": "“Yektubu” nasıl bitiyor?"}],
+   "dogru": "Ön ek, sükûn, damme. Ortadaki hareke de ötre oldu; onu “Orta hareke” parçasında göreceğiz."},
 
   {"tur": "anlat",
    "sahne": {"cizim": "يَكْتُب[ek:ُ]", "anlam": "yazıyor"},
-   "soru": "Merfû: sonu damme olan muzâri",
-   "metin": "Muzârinin olağan hâli budur. Önüne özel bir kelime gelirse son hareke değişir; onu Ders 12’de göreceğiz."},
+   "soru": "Merfû: muzârinin olağan hâli",
+   "metin": "Buradaki işareti sondaki dammedir. Önüne özel bir kelime gelirse fiilin sonu değişir; onu Ders 12’de göreceğiz."},
 
   {"tur": "sec",
    "sahne": {"cizim": "يَدْخُل", "anlam": "giriyor"},
@@ -72,7 +77,7 @@
    "hedef": ["يَقْبَلُ", "وَيَعْفُو", "وَيَعْلَمُ"],
    "bulundu": {"يَقْبَلُ": "“Kabul eder”. Başta yâ, sonda damme.", "وَيَعْفُو": "“Affeder”. Baştaki “ve” bağlaçtır. Sonu vâv olduğu için damme görünmez.", "وَيَعْلَمُ": "“Bilir”. Baştaki “ve” bağlaçtır, ön ek ondan sonraki yâ."},
    "ipucu": {"تَفْعَلُونَ": "Bu da muzâri, ama yapan “siz”. Başında yâ yok.", "وَهُوَ": "Bu “o” demek, ama fiil değil.", "*": "Bu fiil değil. Başında yâ olan fiilleri arıyorsun."},
-   "yardim": "Mealde “kabul eden”, “affeden” ve “bilen” kelimelerinin renklerini ayette ara.",
+   "yardim": "Başında yâ olanları ara. İkisinin önünde bir de “ve” var.",
    "dogru": "Kabul eder, affeder, bilir: üçünde de başta yâ var."},
 
   {"tur": "sec",
@@ -81,7 +86,7 @@
    "soru": "Hangisi “yazıyor” demek?",
    "secenek": [
      {"yaz": "كَتَبَ", "neden": "Başta ön ek yok. Bu mâzî: yazdı."},
-     {"yaz": "يَكْتُبْ", "neden": "Son harf sükûn almış. Olağan hâlde damme gelir."},
+     {"yaz": "يَكْتُبْ", "neden": "Son harf sükûn almış. Bu, ancak önüne özel bir kelime gelince olur."},
      {"yaz": "يَكْتُبُ", "dogru": true, "sahne": {"cizim": "[ek:يَ]كْتُب[ek:ُ]", "anlam": "yazıyor"}}],
    "yardim": "Başta ön ek, sonda damme olmalı.",
    "dogru": "Başta yâ, sonda damme."},
@@ -95,7 +100,23 @@
      {"yaz": "ي د خ", "neden": "Baştaki yâ ön ektir, kökten değil."},
      {"yaz": "د خ ل", "dogru": true}],
    "yardim": "Ön eki çıkar, geriye üç harf kalır.",
-   "dogru": "Ön ek çıkınca kök kalır: girmek."}
+   "dogru": "Ön ek çıkınca kök kalır: girmek."},
+
+  {"tur": "fiilkur",
+   "cikis": true,
+   "sahne": {"cizim": "جَلَسَ", "anlam": "oturdu"},
+   "soru": "“Oturdu”dan “oturuyor”u kur.",
+   "basamak": [
+     {"soru": "Başa hangi ön ek gelir?", "sahne": {"cizim": "[ek:يَ]جَلَسَ"},
+      "secenek": [{"yaz": "يَ", "dogru": true}, {"yaz": "تَ", "neden": "Tâ “sen” demektir. Oturan “o”."}, {"yaz": "أَ", "neden": "Hemze “ben” demektir. Oturan “o”."}],
+      "yardim": "“O” hangi harfti?"},
+     {"soru": "Kökün ilk harfi ne alır?", "sahne": {"cizim": "يَ[ek:جْ]لِسَ"},
+      "secenek": [{"yaz": "جَ", "neden": "Bu üstün, mâzîde vardı. Ön ek gelince değişir."}, {"yaz": "جُ", "neden": "Bu ötre. Ötre, yani damme son harfe gelir."}, {"yaz": "جْ", "dogru": true}],
+      "yardim": "Ön ekten hemen sonraki harf harekesiz kalıyordu."},
+     {"soru": "Son harf ne alır?", "sahne": {"cizim": "[ek:يَ]جْلِس[ek:ُ]", "anlam": "oturuyor"},
+      "secenek": [{"yaz": "سَ", "neden": "Bu üstün, mâzîde vardı."}, {"yaz": "سُ", "dogru": true}, {"yaz": "سْ", "neden": "Sükûn ilk kök harfe geldi. Olağan hâlde sona damme gelir."}],
+      "yardim": "Olağan hâlin işareti hangi harekeydi?"}],
+   "dogru": "Yeclisu: oturuyor. Üç adım bu fiilde de aynı."}
  ],
  "son": {"dar": true,
    "sahne": {"anlam": "yazıyor"},
@@ -103,5 +124,5 @@
    "satirlar": [
      {"cizim": "[ek:يَ]كْتُبُ", "anlam": "yektubu", "ad": "Ön ek", "tanim": "başa"},
      {"cizim": "يَ[ek:كْ]تُبُ", "anlam": "yektubu", "ad": "Sükûn", "tanim": "ilk kök harfe"},
-     {"cizim": "يَكْتُب[ek:ُ]", "anlam": "yektubu", "ad": "Damme", "tanim": "son harfe: merfû"}]}
+     {"cizim": "يَكْتُب[ek:ُ]", "anlam": "yektubu", "ad": "Damme", "tanim": "son harfe"}]}
 }
