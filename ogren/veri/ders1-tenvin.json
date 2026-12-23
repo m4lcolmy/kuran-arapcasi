@@ -34,15 +34,6 @@
    "yardim": "Çift çizgi harfin üstünde mi, altında mı?",
    "dogru": "Üstte çift çizgi iki üstündür: “-en”. Sondaki elif okunmaz."},
 
-  {"tur": "sec", "sahne": {"anlam": "tenvin", "alt": "sondaki çift hareke"},
-   "soru": "Hangisinde tenvin var?",
-   "secenek": [
-     {"yaz": "رَجُلِ", "neden": "Burada tek esre var. Tenvin çifttir."},
-     {"yaz": "رَجُلٍ", "dogru": true},
-     {"yaz": "رَجُلُ", "neden": "Burada tek ötre var. Tenvin çifttir."}],
-   "yardim": "Kelimelerin sol ucuna bak: hareke tek mi, çift mi?",
-   "dogru": "Altta çift çizgi: iki esre, “raculin”."},
-
   {"tur": "ayet", "ref": "Yûnus, 2",
    "soru": "Ayette tenvinli iki isim var. İkisine de dokun.",
    "yonerge": "Bulunca renkler açılır: aynı renk, aynı anlam.",
@@ -51,14 +42,6 @@
    "ipucu": {"*": "Bunun sonunda çift hareke yok. Kelimelerin sol ucuna bak."},
    "yardim": "Biri iki üstünlü ve sonunda elif var. Öbürü iki esreli, çift çizgi altta.",
    "dogru": "“Şaşılacak <b class=\"tn\">bir</b> şey” ve “<b class=\"tn\">bir</b> adam”: ikisi de belirsiz."},
-
-  {"tur": "ayet", "ref": "Furkân, 8",
-   "soru": "Burada da tenvinli iki kelime var.",
-   "hedef": ["رَجُلًا", "مَّسْحُورًا"],
-   "bulundu": {"رَجُلًا": "Bu “bir adam”.", "مَّسْحُورًا": "Bu “büyülenmiş”. Adamı nitelediği için o da tenvin aldı."},
-   "ipucu": {"*": "Bunun sonunda çift hareke yok. Kelimelerin sol ucuna bak."},
-   "yardim": "İkisi yan yana ve ikisi de iki üstünlü.",
-   "dogru": "“Bir adam” burada iki üstünlü. “Büyülenmiş” onu niteliyor; Türkçede “<b class=\"tn\">bir</b>” yalnız bir kez söylenir."},
 
   {"tur": "sec", "cikis": true, "sahne": {"anlam": "<b class=\"tn\">bir</b> kasaba"},
    "soru": "“<b class=\"tn\">Bir</b> kasaba” hangisi?",

@@ -1,90 +1,9 @@
-{
- "id": "ders9-sin", "konu": "gelecek", "ders": "Ders 9", "baslik": "Yazacak",
- "adimlar": [
-  {"tur": "cevir",
-   "soru": "İki anlama da dokun.",
-   "yonerge": "Arapça kelime değişiyor mu?",
-   "haller": [
-     {"dugme": "yazıyor", "sahne": {"cizim": "يَكْتُبُ", "anlam": "yazıyor", "alt": "şu an"}},
-     {"dugme": "yazar", "sahne": {"cizim": "يَكْتُبُ", "anlam": "yazar", "alt": "her zaman"}}]},
-
-  {"tur": "anlat",
-   "sahne": {"cizim": "يَكْتُبُ", "anlam": "yazıyor, yazar"},
-   "soru": "Muzâri tek biçim, Türkçede iki zaman",
-   "metin": "Hangisi olduğunu cümlenin gelişi söyler. Yanında “yarın” gibi bir kelime varsa geleceği de anlatabilir."},
-
-  {"tur": "anlat",
-   "sahne": {"cizim": "[ek:سَ]يَكْتُبُ", "anlam": "yaz<mark>acak</mark>", "alt": "<mark>se</mark>yektubu"},
-   "soru": "Gelecek zaman: başa sîn",
-   "metin": "Sîn gelince anlam yalnız gelecek zaman olur. Fiilin kendisi değişmez; sîn, ön ekin de önüne gelir."},
-
-  {"tur": "anlat",
-   "dar": true,
-   "sahne": {"anlam": "yazıyor, yazacak"},
-   "soru": "Her kişide aynı sîn",
-   "tablo": {"baslik": ["", "Muzâri", "Gelecek"], "satir": [["ben", {"cizim": "أَكْتُبُ", "anlam": "yazıyorum"}, {"cizim": "[ek:سَ]أَكْتُبُ", "anlam": "yazacağım"}], ["sen", {"cizim": "تَكْتُبُ", "anlam": "yazıyorsun"}, {"cizim": "[ek:سَ]تَكْتُبُ", "anlam": "yazacaksın"}], ["o", {"cizim": "يَكْتُبُ", "anlam": "yazıyor"}, {"cizim": "[ek:سَ]يَكْتُبُ", "anlam": "yazacak"}]]}},
-
-  {"tur": "sec",
-   "sahne": {"anlam": "girecek"},
-   "soru": "“Girecek” hangisi?",
-   "secenek": [
-     {"yaz": "دَخَلَ", "neden": "Bu mâzî: girdi."},
-     {"yaz": "سَيَدْخُلُ", "dogru": true, "sahne": {"cizim": "[ek:سَ]يَدْخُلُ", "anlam": "girecek"}},
-     {"yaz": "يَدْخُلُ", "neden": "Başta sîn yok: giriyor."}],
-   "yardim": "Gelecek zamanı hangi harf yapıyordu?",
-   "dogru": "Başta sîn, ardından ön ek."},
-
-  {"tur": "ayir",
-   "soru": "Hangi zaman?",
-   "yonerge": "Kelimenin başına bak.",
-   "gruplar": ["Mâzî", "Muzâri", "Gelecek"],
-   "gizli": true,
-   "yardim": "Başta sîn varsa gelecek, yalnız ön ek varsa muzâri. İkisi de yoksa mâzî.",
-   "kelimeler": [
-     {"cizim": "سَأَكْتُبُ", "anlam": "yazacağım", "grup": 2, "dogru": "Başta sîn, sonra hemze: ben yazacağım.", "neden": "Ön ekten önce bir harf daha var: sîn.", "isaret": "[ek:سَ]أَكْتُبُ"},
-     {"cizim": "كَتَبْتُ", "anlam": "yazdım", "grup": 0, "dogru": "Başta ön ek yok, kişi sonda: yazdım.", "neden": "Başta ne sîn var ne ön ek.", "isaret": "كَتَبْ[ek:تُ]"},
-     {"cizim": "تَدْخُلُ", "anlam": "giriyorsun ya da giriyor", "grup": 1, "dogru": "Başta yalnız ön ek var.", "neden": "Başında yalnız tâ var.", "isaret": "[ek:تَ]دْخُلُ"},
-     {"cizim": "سَتَدْخُلُ", "anlam": "gireceksin ya da girecek", "grup": 2, "dogru": "Başta sîn, sonra tâ.", "neden": "Ön ekten önce bir harf daha var: sîn.", "isaret": "[ek:سَ]تَدْخُلُ"}]},
-
-  {"tur": "ayet",
-   "ref": "Bakara, 142",
-   "soru": "Gelecek zamanlı fiile dokun.",
-   "hedef": ["سَيَقُولُ"],
-   "ipucu": {"السُّفَهَاءُ": "Bu isim: beyinsizler. Sîn var ama başında ال var.", "وَلَّاهُمْ": "Bu mâzî: çevirdi.", "كَانُوا": "Bu mâzî.", "*": "Bunun başında sîn ve yâ yok."},
-   "yardim": "Başında sîn, hemen ardından yâ olan kelimeyi ara.",
-   "dogru": "Sîn ve yâ: “diyecekler”. Yapan çoğul, ama önce gelen fiil tekil kalır."},
-
-  {"tur": "bol",
-   "cikis": true,
-   "soru": "Bu kelime üç parça. Nerelerden ayrılır?",
-   "yonerge": "Harflerin arasındaki iki yere dokun.",
-   "harf": ["سَ", "أَ", "دْ", "خُ", "لُ"],
-   "kes": [1, 2],
-   "bulundu": {"1": "Sîn tek başına bir parça.", "2": "Buradan sonrası kök."},
-   "parca": [
-     {"yardim": "Gelecek zamanı yapan harf hangisiydi?", "secenek": [{"yaz": "-ecek", "dogru": true}, {"yaz": "ve", "neden": "“Ve” bağlacı vâv harfidir. Bu sîn."}, {"yaz": "o", "neden": "“O” için yâ olurdu. Bu sîn."}]},
-     {"yardim": "“Ben” zamiri hangi harfle başlıyordu?", "secenek": [{"yaz": "o", "neden": "“O” için yâ olurdu. Bu hemze."}, {"yaz": "ben", "dogru": true}, {"yaz": "sen", "neden": "“Sen” için tâ olurdu. Bu hemze."}]},
-     {"yardim": "Aynı kökten bildiğin kelime: dâhil.", "secenek": [{"yaz": "yazmak", "neden": "Yazmak kef, tâ, bâ harfleriyledir."}, {"yaz": "girmek", "dogru": true}, {"yaz": "demek", "neden": "Demek kâf, vâv, lâm harfleriyledir."}]}],
-   "anlam": "gireceğim",
-   "yardim": "Kökü bul: girmek dâl, hı, lâm. Ondan öncekiler ektir.",
-   "kok": "Kökün içinden kestin. Dâl, hı, lâm birlikte kalır.",
-   "dogru": "Sîn “-ecek”, hemze “ben”, kök “girmek”: gireceğim."},
-
-  {"tur": "sec",
-   "cikis": true,
-   "sahne": {"anlam": "yazacak", "alt": "o"},
-   "soru": "“Yazacak” hangisi?",
-   "secenek": [
-     {"yaz": "سَيَكْتُبُ", "dogru": true, "sahne": {"cizim": "[ek:سَ]يَكْتُبُ", "anlam": "yazacak"}},
-     {"yaz": "سَأَكْتُبُ", "neden": "Sînden sonra hemze var: yazacağım."},
-     {"yaz": "يَكْتُبُ", "neden": "Başta sîn yok: yazıyor."}],
-   "yardim": "Sîn olmalı, ardından “o” diyen yâ.",
-   "dogru": "Sîn gelecek zaman, yâ “o”."}],
-
- "son": {"ayet": {"ref": "Bakara, 142", "goster": ["سَيَقُولُ"]},
-   "soru": "Gelecek zamanı bitirdin.",
-   "metin": "Kur’an’ın ikinci cüzü bu gelecek zamanla başlar: “diyecekler”.",
-   "satirlar": [
-     {"cizim": "يَكْتُبُ", "anlam": "yazıyor, yazar", "ad": "Muzâri", "tanim": "şimdiki ve geniş"},
-     {"cizim": "[ek:سَ]يَكْتُبُ", "anlam": "yazacak", "ad": "Gelecek", "tanim": "başa sîn"}]}
-}
+{"id": "ders9-sin", "konu": "gelecek", "ders": "Ders 9", "baslik": "Yazacak", "adimlar": [
+  {"tur": "anlat", "sahne": {"cizim": "يَكْتُبُ", "anlam": "yazıyor, yazar"}, "soru": "Muzâri tek biçim, Türkçede iki zaman", "metin": "Hangisi olduğunu cümlenin gelişi söyler. Yanında “yarın” gibi bir kelime varsa geleceği de anlatabilir."},
+  {"tur": "anlat", "sahne": {"cizim": "[ek:سَ]يَكْتُبُ", "anlam": "yaz<mark>acak</mark>", "alt": "<mark>se</mark>yektubu"}, "soru": "Gelecek zaman: başa sîn", "metin": "Sîn gelince anlam yalnız gelecek zaman olur. Fiilin kendisi değişmez; sîn, ön ekin de önüne gelir."},
+  {"tur": "anlat", "dar": true, "sahne": {"anlam": "yazıyor, yazacak"}, "soru": "Her kişide aynı sîn", "tablo": {"baslik": ["", "Muzâri", "Gelecek"], "satir": [["ben", {"cizim": "أَكْتُبُ", "anlam": "yazıyorum"}, {"cizim": "[ek:سَ]أَكْتُبُ", "anlam": "yazacağım"}], ["sen", {"cizim": "تَكْتُبُ", "anlam": "yazıyorsun"}, {"cizim": "[ek:سَ]تَكْتُبُ", "anlam": "yazacaksın"}], ["o", {"cizim": "يَكْتُبُ", "anlam": "yazıyor"}, {"cizim": "[ek:سَ]يَكْتُبُ", "anlam": "yazacak"}]]}},
+  {"tur": "sec", "zamir": {"yaz": "هُوَ", "anlam": "o (erkek)"}, "sahne": {"anlam": "girecek"}, "soru": "“Girecek” hangisi?", "secenek": [{"yaz": "دَخَلَ", "neden": "Bu mâzî: girdi."}, {"yaz": "سَيَدْخُلُ", "dogru": true, "sahne": {"cizim": "[ek:سَ]يَدْخُلُ", "anlam": "girecek"}}, {"yaz": "يَدْخُلُ", "neden": "Başta sîn yok: giriyor."}], "yardim": "Gelecek zamanı hangi harf yapıyordu?", "dogru": "Başta sîn, ardından ön ek."},
+  {"tur": "ayir", "soru": "Hangi zaman?", "yonerge": "Kelimenin başına bak.", "gruplar": ["Mâzî", "Muzâri", "Gelecek"], "gizli": true, "yardim": "Başta sîn varsa gelecek, yalnız ön ek varsa muzâri. İkisi de yoksa mâzî.", "kelimeler": [{"cizim": "سَأَكْتُبُ", "anlam": "yazacağım", "grup": 2, "dogru": "Başta sîn, sonra hemze: ben yazacağım.", "neden": "Ön ekten önce bir harf daha var: sîn.", "isaret": "[ek:سَ]أَكْتُبُ"}, {"cizim": "كَتَبْتُ", "anlam": "yazdım", "grup": 0, "dogru": "Başta ön ek yok, kişi sonda: yazdım.", "neden": "Başta ne sîn var ne ön ek.", "isaret": "كَتَبْ[ek:تُ]"}, {"cizim": "تَدْخُلُ", "anlam": "giriyorsun ya da giriyor", "grup": 1, "dogru": "Başta yalnız ön ek var.", "neden": "Başında yalnız tâ var.", "isaret": "[ek:تَ]دْخُلُ"}]},
+  {"tur": "ayet", "ref": "Bakara, 142", "soru": "Gelecek zamanlı fiile dokun.", "hedef": ["سَيَقُولُ"], "ipucu": {"السُّفَهَاءُ": "Bu isim: beyinsizler. Sîn var ama başında ال var.", "وَلَّاهُمْ": "Bu mâzî: çevirdi.", "كَانُوا": "Bu mâzî.", "*": "Bunun başında sîn ve yâ yok."}, "yardim": "Başında sîn, hemen ardından yâ olan kelimeyi ara.", "dogru": "Sîn ve yâ: “diyecekler”. Yapan çoğul, ama önce gelen fiil tekil kalır.", "cikis": true},
+  {"tur": "bol", "cikis": true, "soru": "Bu kelime üç parça. Nerelerden ayrılır?", "yonerge": "Harflerin arasındaki iki yere dokun.", "harf": ["سَ", "أَ", "دْ", "خُ", "لُ"], "kes": [1, 2], "bulundu": {"1": "Sîn tek başına bir parça.", "2": "Buradan sonrası kök."}, "parca": [{"yardim": "Gelecek zamanı yapan harf hangisiydi?", "secenek": [{"yaz": "-ecek", "dogru": true}, {"yaz": "ve", "neden": "“Ve” bağlacı vâv harfidir. Bu sîn."}, {"yaz": "o", "neden": "“O” için yâ olurdu. Bu sîn."}]}, {"yaz": "ben"}, {"yaz": "girmek"}], "anlam": "gireceğim", "yardim": "Kökü bul: girmek dâl, hı, lâm. Ondan öncekiler ektir.", "kok": "Kökün içinden kestin. Dâl, hı, lâm birlikte kalır.", "dogru": "Sîn “-ecek”, hemze “ben”, kök “girmek”: gireceğim."}],
+ "son": {"ayet": {"ref": "Bakara, 142", "goster": ["سَيَقُولُ"]}, "soru": "Gelecek zamanı bitirdin.", "metin": "Kur’an’ın ikinci cüzü bu gelecek zamanla başlar: “diyecekler”.", "satirlar": [{"cizim": "يَكْتُبُ", "anlam": "yazıyor, yazar", "ad": "Muzâri", "tanim": "şimdiki ve geniş"}, {"cizim": "[ek:سَ]يَكْتُبُ", "anlam": "yazacak", "ad": "Gelecek", "tanim": "başa sîn"}]}}

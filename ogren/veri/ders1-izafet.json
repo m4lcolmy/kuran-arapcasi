@@ -55,17 +55,9 @@
    "yardim": "Önce “ev”: ال'sız ve tenvinsiz olanı. Sonra “Allah'ın”.",
    "dogru": "Önce “evi”, sonra “Allah'ın”. İlk kelimede ne ال var ne tenvin."},
 
-  {"tur": "ayet", "ref": "Hucurât, 7",
-   "soru": "Ayetteki izafetin iki kelimesine de dokun.",
-   "yonerge": "Bulunca renkler açılır: aynı renk, aynı anlam.",
-   "hedef": ["رَسُولَ", "اللَّهِ"],
-   "bulundu": {"رَسُولَ": "Bu muzâf: “elçisi”.", "اللَّهِ": "Bu muzâfun ileyh: “Allah'ın”."},
-   "ipucu": {"*": "“Kimin nesi?” sorusuna cevap veren iki kelimeyi ara."},
-   "yardim": "“Resûlullah”ı ara: iki kelime yan yana, ayetin sonunda.",
-   "dogru": "Önce “elçisi”, sonra “Allah'ın” gelir. İlk kelimenin sonu bu kez üstün; nedeni Ders 5'te."},
-
   {"tur": "ayet", "ref": "Yûsuf, 94",
    "soru": "“Yûsuf'un kokusu” hangi iki kelime?",
+   "yonerge": "Bulunca renkler açılır: aynı renk, aynı anlam.",
    "hedef": ["رِيحَ", "يُوسُفَ"],
    "bulundu": {"رِيحَ": "Bu “kokusu”.", "يُوسُفَ": "Bu “Yûsuf'un”."},
    "ipucu": {"أَبُوهُمْ": "“Babaları” da bir tamlamadır ama tek kelime gibi yazılır; onu sonra göreceğiz.", "*": "Arapçada önce “kokusu”, sonra “Yûsuf'un” gelir. İkisi yan yana."},

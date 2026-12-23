@@ -9,15 +9,15 @@
    "tablo": {"baslik": ["", "Zamir", "Muzâri"], "satir": [["o (kadın)", {"cizim": "هِيَ"}, {"cizim": "[ek:تَ]كْتُبُ", "anlam": "yazıyor"}], ["sen (erkek)", {"cizim": "أَنْتَ"}, {"cizim": "[ek:تَ]كْتُبُ", "anlam": "yazıyorsun"}]]}},
 
   {"tur": "sec",
-   "uzun": true,
    "sahne": {"cizim": "[ek:تَ]كْتُبُ"},
-   "soru": "Tek başına görürsen kim yapıyor?",
+   "soru": "Tek başına görürsen hangi zamirin fiili?",
+   "uzun": true,
    "secenek": [
-     {"yaz": "Yalnız o (kadın)", "neden": "“Sen (erkek)” de aynı yazılıyordu."},
-     {"yaz": "Yalnız sen (erkek)", "neden": "“O (kadın)” da aynı yazılıyordu."},
-     {"yaz": "İkisi de olabilir", "dogru": true}],
+     {"yaz": "هِيَ", "alt": "yalnız o (kadın)", "neden": "“Sen (erkek)” de aynı yazılıyordu."},
+     {"yaz": "أَنْتَ", "alt": "yalnız sen (erkek)", "neden": "“O (kadın)” da aynı yazılıyordu."},
+     {"yaz": "هِيَ ، أَنْتَ", "alt": "ikisi de olabilir", "dogru": true}],
    "yardim": "Az önceki tabloda bu fiil kaç satırda vardı?",
-   "dogru": "İkisi de olabilir. Hangisi olduğunu cümle söyler."},
+   "dogru": "Hangisi olduğunu cümle söyler."},
 
   {"tur": "anlat",
    "dar": true,
@@ -37,6 +37,7 @@
    "dogru": "Meryem’den söz ediliyor: o giriyor."},
 
   {"tur": "sec",
+   "cikis": true,
    "soz": true,
    "sahne": {"cizim": "يَا يُوسُفُ تَدْخُلُ"},
    "soru": "Peki burada?",
@@ -55,39 +56,19 @@
    "dogru": "Sesleniyor, demek ki “Sen bilirsin”."},
 
   {"tur": "anlat",
+   "zamir": {"yaz": "هِيَ", "anlam": "o (kadın)"},
    "sahne": {"cizim": "[ek:تَ]شْهَدُ", "anlam": "şahitlik ediyor"},
    "soru": "İnsan olmayan çoğul, “o (kadın)” gibi çekilir.",
    "metin": "Diller, eller, ayaklar çoğuldur ama insan değildir. Arapçada fiilleri dişil tekil olur: başta tâ."},
 
   {"tur": "ayet",
+   "cikis": true,
    "ref": "Nûr, 24",
    "soru": "Diller, eller ve ayaklar ne yapıyor? O fiile dokun.",
    "hedef": ["تَشْهَدُ"],
    "ipucu": {"يَعْمَلُونَ": "Bunu yapan insanlar, diller değil.", "كَانُوا": "Bu da fiil, ama yapan insanlar.", "*": "Bu fiil değil. Başında tâ olan fiili arıyorsun."},
    "yardim": "Fiil “o (kadın)” gibi çekiliyordu: başında tâ olanı ara.",
-   "dogru": "Yapan diller, eller, ayaklar: fiil “o (kadın)” gibi çekildi."},
-
-  {"tur": "sec",
-   "cikis": true,
-   "soz": true,
-   "sahne": {"cizim": "أَنْتَ تَدْخُلُ"},
-   "soru": "Fiil ne demek?",
-   "secenek": [
-     {"yaz": "giriyor", "neden": "Baştaki zamir “sen”."},
-     {"yaz": "giriyorsun", "dogru": true, "sahne": {"cizim": "أَنْتَ [ek:تَ]دْخُلُ", "anlam": "sen giriyorsun"}}],
-   "yardim": "Öndeki zamir kimi söylüyor?",
-   "dogru": "Zamir “sen” olduğu için: giriyorsun."},
-
-  {"tur": "sec",
-   "cikis": true,
-   "soz": true,
-   "sahne": {"cizim": "هِيَ تَكْتُبُ"},
-   "soru": "Fiil ne demek?",
-   "secenek": [
-     {"yaz": "yazıyor", "dogru": true, "sahne": {"cizim": "هِيَ [ek:تَ]كْتُبُ", "anlam": "o yazıyor"}},
-     {"yaz": "yazıyorsun", "neden": "Öndeki zamir “o”."}],
-   "yardim": "Öndeki zamir kimi söylüyor?",
-   "dogru": "Zamir “o (kadın)” olduğu için: yazıyor."}],
+   "dogru": "Yapan diller, eller, ayaklar: fiil “o (kadın)” gibi çekildi."}],
 
  "son": {"ayet": {"ref": "Mâide, 116", "goster": ["تَعْلَمُ"]},
    "soru": "O mu, sen mi: bitirdin.",

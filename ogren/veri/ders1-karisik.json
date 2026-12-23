@@ -20,8 +20,7 @@
      {"cizim": "الْقَمَرُ", "anlam": "ay", "grup": 1, "konu": "al", "dogru": "Başında ال var.", "neden": "Kelimenin sağ ucuna, yani başına bak.", "isaret": "[al:الْ]قَمَرُ"},
      {"cizim": "نُوحٌ", "anlam": "Nûh", "grup": 0, "konu": "ozel", "dogru": "Özel isim. Tenvini belirsiz yapmaz.", "neden": "Tenvine değil kelimeye bak: bu Nûh."},
      {"cizim": "كِتَابُ اللَّهِ", "anlam": "Allah'ın kitabı", "grup": 2, "konu": "izafet", "dogru": "Kitap, “Allah” ismine bağlı.", "neden": "Bu “Allah'ın kitabı” demek. “Kitap” belirliliğini nereden alıyor?", "isaret": "كِتَابُ [al:اللَّهِ]"},
-     {"cizim": "رَسُولًا", "anlam": "bir elçi", "grup": 3, "konu": "tenvin", "dogru": "Tenvin var, üç yoldan hiçbiri yok.", "neden": "Bu “elçi”. Özel isim değil, sonunda tenvin var.", "isaret": "رَسُول[tn:ً]ا"},
-     {"cizim": "رِيحُ يُوسُفَ", "anlam": "Yûsuf'un kokusu", "grup": 2, "konu": "izafet", "dogru": "Koku, “Yûsuf” ismine bağlı.", "neden": "İlk kelime “koku”. Belirliliğini ikinci kelimeden alıyor.", "isaret": "رِيحُ [al:يُوسُفَ]"}]},
+     {"cizim": "رَسُولًا", "anlam": "bir elçi", "grup": 3, "konu": "tenvin", "dogru": "Tenvin var, üç yoldan hiçbiri yok.", "neden": "Bu “elçi”. Özel isim değil, sonunda tenvin var.", "isaret": "رَسُول[tn:ً]ا"}]},
 
   {"tur": "sec", "cikis": true, "konu": "al", "dortlu": true, "sahne": {"anlam": "biri yanlış"},
    "soru": "Hangisi yanlış yazılmış?",
@@ -40,14 +39,6 @@
    "ipucu": {"*": "Bu, aradığın iki isimden biri değil."},
    "yardim": "Özel isim “yâ”, yani “ey” kelimesinden sonra geliyor. Öbürünün başında ال var.",
    "dogru": "Biri özel isim olduğu için, biri ال aldığı için belirli."},
-
-  {"tur": "ayet", "ref": "Bakara, 259",
-   "soru": "Tenvinli iki isme dokun.",
-   "hedef": ["قَرْيَةٍ", "خَاوِيَةٌ"],
-   "bulundu": {"قَرْيَةٍ": "Bu “bir kasaba”.", "خَاوِيَةٌ": "Bu “çökmüş”. Kasabayı nitelediği için o da tenvin aldı."},
-   "ipucu": {"*": "Bunun sonunda çift hareke yok."},
-   "yardim": "Biri iki esreli, biri iki ötreli.",
-   "dogru": "İkisi de tenvinli, ikisi de belirsiz. “Çökmüş” bir nitelik bildirir; Türkçesine “bir” konmaz."},
 
   {"tur": "sec",
    "cikis": true,

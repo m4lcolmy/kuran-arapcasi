@@ -36,24 +36,15 @@
    "kelimeler": [
      {"cizim": "نُوح[tn:ٌ]", "anlam": "Nûh", "grup": 0, "dogru": "Özel isim. Tenvini olsa da belirli.", "neden": "Tenvini var ama bu bir özel isim: Nûh."},
      {"cizim": "قَرْيَة[tn:ٌ]", "anlam": "<b class=\"tn\">bir</b> kasaba", "grup": 1, "dogru": "Özel isim değil, tenvini var.", "neden": "Bu “kasaba” kelimesi, özel isim değil. Sonunda tenvin var."},
-     {"cizim": "يُوسُفُ", "anlam": "Yûsuf", "grup": 0, "dogru": "Özel isim.", "neden": "Bu bir özel isim: Yûsuf."},
-     {"cizim": "رَسُول[tn:ٌ]", "anlam": "<b class=\"tn\">bir</b> elçi", "grup": 1, "dogru": "Özel isim değil, tenvini var.", "neden": "Bu “elçi” kelimesi, özel isim değil. Sonunda tenvin var."}]},
+     {"cizim": "يُوسُفُ", "anlam": "Yûsuf", "grup": 0, "dogru": "Özel isim.", "neden": "Bu bir özel isim: Yûsuf."}]},
 
-  {"tur": "ayet", "ref": "Âl-i İmrân, 144",
+  {"tur": "ayet", "cikis": true, "ref": "Âl-i İmrân, 144",
    "soru": "Tenvinli iki isimden belirli olana dokun.",
    "yonerge": "Bulunca renkler açılır: aynı renk, aynı anlam.",
    "hedef": ["مُحَمَّدٌ"],
    "ipucu": {"رَسُولٌ": "Bu da tenvinli ama özel isim değil: “<b class=\"tn\">bir</b> elçi”.", "*": "Bunun sonunda tenvin yok, isim de değil."},
    "yardim": "İkisinden hangisi bir kişinin adı?",
    "dogru": "İkisi de tenvinli. Muhammed özel isim olduğu için belirli, elçi ise belirsiz."},
-
-  {"tur": "ayet", "ref": "Bakara, 247",
-   "soru": "Ayetteki iki özel isme dokun.",
-   "hedef": ["اللَّهَ", "طَالُوتَ"],
-   "bulundu": {"اللَّهَ": "“Allah” özel isimdir.", "طَالُوتَ": "“Tâlût” özel isimdir."},
-   "ipucu": {"مَلِكًا": "Bu “hükümdar” demek: isim ama özel değil, tenvini de var.", "*": "Bu bir varlığın adı değil."},
-   "yardim": "Biri “Allah”. Öbürünü bu parçanın başında görmüştün: Tâlût, tı harfiyle başlar.",
-   "dogru": "“Allah” ve “Tâlût”: ikisi de tek bir varlığın adı, ikisi de belirli."},
 
   {"tur": "sec",
    "cikis": true,
@@ -65,16 +56,7 @@
      {"yaz": "بَيْتٌ", "alt": "bir ev", "neden": "Özel isim değil, tenvini var: “<b class=\"tn\">bir</b> ev”."},
      {"yaz": "نُوحٌ", "alt": "Nûh", "dogru": true, "sahne": {"cizim": "نُوح[tn:ٌ]", "anlam": "Nûh", "alt": "tenvinli ama belirli"}}],
    "yardim": "Üçünde de tenvin var. Hangisi özel isim?",
-   "dogru": "Üçü de tenvinli ama yalnız Nûh özel isim."},
-
-  {"tur": "sec", "cikis": true, "uzun": true, "sahne": {"cizim": "يُوسُفُ", "anlam": "Yûsuf"},
-   "soru": "Bu isim neden belirli?",
-   "secenek": [
-     {"yaz": "Özel isim olduğu için", "dogru": true},
-     {"yaz": "Tenvini olmadığı için", "neden": "Tenvinin olmaması ismi tek başına belirli yapmaz."},
-     {"yaz": "Sonunda ötre olduğu için", "neden": "Sondaki hareke cümledeki görevi gösterir, belirliliği değil."}],
-   "yardim": "Tenvini olan Nûh da belirliydi. Ortak yanları ne?",
-   "dogru": "Tek bir varlığın adı olduğu için belirli."}],
+   "dogru": "Üçü de tenvinli ama yalnız Nûh özel isim."}],
 
  "son": {"ayet": {"ref": "Âl-i İmrân, 31", "goster": ["وَاللَّهُ"]},
    "soru": "Özel ismi bitirdin.",

@@ -19,15 +19,6 @@
    "metin": "Aynı kökten gelen kelimeler akrabadır. Bu ailenin ortak anlamı esenlik ve teslim olmaktır.",
    "tablo": {"satir": [["selam", {"cizim": "سَلَام"}], ["İslam", {"cizim": "إِسْلَام"}], ["selim", {"cizim": "سَلِيم"}], ["Müslim", {"cizim": "مُسْلِم"}]]}},
 
-  {"tur": "cevir",
-   "soru": "Dört kelimeye de dokun.",
-   "yonerge": "Hangi üç harf hepsinde var?",
-   "haller": [
-     {"dugme": "kitap", "sahne": {"cizim": "كِتَاب", "anlam": "kitap"}},
-     {"dugme": "kâtip", "sahne": {"cizim": "كَاتِب", "anlam": "kâtip"}},
-     {"dugme": "mektup", "sahne": {"cizim": "مَكْتُوب", "anlam": "mektup"}},
-     {"dugme": "mektep", "sahne": {"cizim": "مَكْتَب", "anlam": "mektep"}}]},
-
   {"tur": "sec",
    "sahne": {"cizim": "كِتَاب كَاتِب مَكْتُوب", "anlam": "kitap, kâtip, mektup"},
    "soru": "Bu ailenin kökü hangisi?",
@@ -59,19 +50,8 @@
    "yardim": "Kelimede hangi üç kök harf sırayla duruyor?",
    "kelimeler": [
      {"cizim": "مُعَلِّم", "anlam": "muallim", "grup": 1, "dogru": "Ayn, lâm, mîm: öğreten, bildiren.", "neden": "Baştaki mîm kökten değil. Kalan üç harfe bak.", "isaret": "مُ[ek:عَلِّم]"},
-     {"cizim": "سَالِم", "anlam": "sâlim", "grup": 0, "dogru": "Sîn, lâm, mîm: sağ salim.", "neden": "Elif kökten değil. Kalan üç harfe bak.", "isaret": "[ek:سَ]ا[ek:لِم]"},
      {"cizim": "كِتَابَة", "anlam": "kitâbet, yazı", "grup": 2, "dogru": "Kef, tâ, bâ: yazma işi.", "neden": "Elif ile sondaki yuvarlak tâ kökten değil. Kalana bak.", "isaret": "[ek:كِتَ]ا[ek:بَ]ة"},
      {"cizim": "تَسْلِيم", "anlam": "teslim", "grup": 0, "dogru": "Baştaki tâ ve ortadaki yâ kökten değil.", "neden": "Baştaki tâ ile yâ kökten değil. Kalan üç harfe bak.", "isaret": "تَ[ek:سْلِ]ي[ek:م]"}]},
-
-  {"tur": "sec",
-   "sahne": {"cizim": "حَمْد أَحْمَد مُحَمَّد", "anlam": "hamd, Ahmed, Muhammed"},
-   "soru": "Üçünün ortak kökü hangisi?",
-   "secenek": [
-     {"yaz": "م ح م", "neden": "“Hamd” kelimesinde hâdan önce mîm yok."},
-     {"yaz": "أ ح م", "neden": "Hemze yalnız “Ahmed” kelimesinde var."},
-     {"yaz": "ح م د", "dogru": true, "sahne": {"cizim": "مُ[ek:حَمَّد]", "anlam": "Muhammed"}}],
-   "yardim": "En kısa kelimeden başla: hamd.",
-   "dogru": "Hâ, mîm, dâl: övmekle ilgili bir aile."},
 
   {"tur": "anlat",
    "sahne": {"cizim": "مَ[ek:كْ]تُوب", "anlam": "mektup"},
@@ -88,15 +68,6 @@
    "yardim": "Akrabaları ilim ve âlim. Kökün ilk harfi hangisi?",
    "dogru": "Ayn: kökün ilk harfi."},
 
-  {"tur": "ayet",
-   "ref": "Âl-i İmrân, 7",
-   "zamir": {"yaz": "ك ت ب", "anlam": "kök"},
-   "soru": "Bu kökten gelen kelimeye dokun.",
-   "hedef": ["الْكِتَابِ"],
-   "ipucu": {"مُّحْكَمَاتٌ": "Kef var, ama bâ yok.", "أُمُّ": "Bu “ana”. Kef, tâ, bâ yok.", "*": "Bu kelimede kef yok."},
-   "yardim": "Kef, tâ, bâ harflerini sırayla ara.",
-   "dogru": "“Kitap”: kef, tâ, bâ."},
-
   {"tur": "sec",
    "cikis": true,
    "sahne": {"cizim": "خِلَاف خَلِيفَة مُخْتَلِف", "anlam": "hilaf, halife, muhtelif"},
@@ -107,17 +78,6 @@
      {"yaz": "م خ ل", "neden": "Mîm yalnız “muhtelif” kelimesinde var."}],
    "yardim": "Üç kelimede de olan harfleri say.",
    "dogru": "Hı, lâm, fe. Mîm ve tâ kökten değil."},
-
-  {"tur": "sec",
-   "cikis": true,
-   "sahne": {"cizim": "ع ل م", "anlam": "kök"},
-   "soru": "Hangi kelime bu kökten?",
-   "secenek": [
-     {"yaz": "سَالِم", "neden": "Bunda ayn yok, sîn var."},
-     {"yaz": "تَعْلِيم", "dogru": true, "sahne": {"cizim": "تَ[ek:عْلِ]ي[ek:م]", "anlam": "talim, öğretim"}},
-     {"yaz": "مُسْلِم", "neden": "Bunda ayn yok, sîn var."}],
-   "yardim": "Üç harfi sırayla ara: ayn, lâm, mîm.",
-   "dogru": "Ayn, lâm, mîm: talim, yani öğretim."},
 
   {"tur": "ayet",
    "cikis": true,

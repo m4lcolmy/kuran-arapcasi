@@ -16,32 +16,18 @@
    "soru": "Mâzî: kişi sonda",
    "metin": "Mâzî geçmiş zamandır. Arapça sağdan sola yazılır, yani kelimenin sonu soldadır. İşaretli ek “ben” demektir."},
 
-  {"tur": "cevir",
-   "soru": "Mâzîde üç kişiye de dokun.",
-   "yonerge": "Kişi değişince kelimenin hangi ucu değişiyor?",
-   "haller": [
-     {"dugme": "yazdım", "sahne": {"cizim": "كَتَبْ[ek:تُ]", "anlam": "yazdı<mark>m</mark>", "alt": "keteb<mark>tu</mark>"}},
-     {"dugme": "yazdın", "sahne": {"cizim": "كَتَبْ[ek:تَ]", "anlam": "yazdı<mark>n</mark>", "alt": "keteb<mark>te</mark>"}},
-     {"dugme": "yazdı", "sahne": {"cizim": "كَتَبَ", "anlam": "yazdı", "alt": "ketebe, eki yok"}}]},
-
   {"tur": "anlat",
    "sahne": {"cizim": "[ek:أَ]كْتُبُ", "anlam": "yazıyoru<mark>m</mark>", "alt": "<mark>e</mark>ktubu"},
    "soru": "Muzâri: kişi başta",
    "metin": "Muzâri şimdiki ve geniş zamandır: hem “yazıyorum” hem “yazarım”. Biz “yazıyorum” diyeceğiz. Başa gelen harfe <b>ön ek</b> denir. Buradaki hemze “ben” demektir."},
 
   {"tur": "cevir",
-   "soru": "Muzâride de üç kişiye dokun.",
-   "yonerge": "Bu kez hangi uç değişiyor?",
+   "soru": "Muzâride üç kişiye de dokun.",
+   "yonerge": "Kişi değişince kelimenin hangi ucu değişiyor?",
    "haller": [
      {"dugme": "yazıyorum", "sahne": {"cizim": "[ek:أَ]كْتُبُ", "anlam": "yazıyoru<mark>m</mark>", "alt": "<mark>e</mark>ktubu"}},
      {"dugme": "yazıyorsun", "sahne": {"cizim": "[ek:تَ]كْتُبُ", "anlam": "yazıyor<mark>sun</mark>", "alt": "<mark>te</mark>ktubu"}},
      {"dugme": "yazıyor", "sahne": {"cizim": "[ek:يَ]كْتُبُ", "anlam": "yazıyor", "alt": "<mark>ye</mark>ktubu"}}]},
-
-  {"tur": "anlat",
-   "dar": true,
-   "sahne": {"anlam": "kişi nerede?"},
-   "soru": "Yan yana bak: kişi yer değiştirir.",
-   "tablo": {"baslik": ["", "Mâzî", "Muzâri"], "satir": [["ben", {"cizim": "كَتَبْ[ek:تُ]", "anlam": "yazdım"}, {"cizim": "[ek:أَ]كْتُبُ", "anlam": "yazıyorum"}], ["sen", {"cizim": "كَتَبْ[ek:تَ]", "anlam": "yazdın"}, {"cizim": "[ek:تَ]كْتُبُ", "anlam": "yazıyorsun"}], ["o", {"cizim": "كَتَبَ", "anlam": "yazdı"}, {"cizim": "[ek:يَ]كْتُبُ", "anlam": "yazıyor"}]]}},
 
   {"tur": "anlat",
    "dar": true,
@@ -51,6 +37,7 @@
 
   {"tur": "sec",
    "uzun": true,
+   "zamir": {"yaz": "أَنَا", "anlam": "ben"},
    "sahne": {"cizim": "أَكْتُبُ", "anlam": "yazıyorum"},
    "soru": "Bu fiilde “ben”i söyleyen harf nerede?",
    "secenek": [
@@ -58,18 +45,6 @@
      {"yaz": "Sonda, sol uçta", "neden": "Kişiyi sonda söyleyen mâzîydi. “Yazıyorum” ise muzâri."}],
    "yardim": "“Yazıyorum” hangi zaman: mâzî mi, muzâri mi?",
    "dogru": "Muzâride kişiyi baştaki ön ek söyler."},
-
-  {"tur": "ayir",
-   "soru": "Mâzî mi, muzâri mi?",
-   "yonerge": "Önce kelimenin başına, sağ uca bak.",
-   "gruplar": ["Mâzî", "Muzâri"],
-   "gizli": true,
-   "yardim": "Başta ön ek varsa muzâridir. Yoksa sondaki eke bak.",
-   "kelimeler": [
-     {"cizim": "أَكْتُبُ", "anlam": "yazıyorum", "grup": 1, "dogru": "Başta hemze var: ben yazıyorum.", "neden": "Başında hemze var. Bu bir ön ek.", "isaret": "[ek:أَ]كْتُبُ"},
-     {"cizim": "كَتَبْتَ", "anlam": "yazdın", "grup": 0, "dogru": "Ön ek yok, kişi sonda: sen yazdın.", "neden": "Başta ön ek yok: kelime doğrudan “k” ile, fiilin kendi harfiyle başlıyor.", "isaret": "كَتَبْ[ek:تَ]"},
-     {"cizim": "يَدْخُلُ", "anlam": "giriyor", "grup": 1, "dogru": "Başta yâ var: o giriyor.", "neden": "Başında yâ var. Bu bir ön ek.", "isaret": "[ek:يَ]دْخُلُ"},
-     {"cizim": "دَخَلْتُ", "anlam": "girdim", "grup": 0, "dogru": "Ön ek yok, kişi sonda: ben girdim.", "neden": "Başta ön ek yok. Sondaki ek “ben” diyor.", "isaret": "دَخَلْ[ek:تُ]"}]},
 
   {"tur": "ayet",
    "ref": "Nâs, 1",
@@ -80,17 +55,21 @@
    "yardim": "Başında “ben” diyen hemzeyi ara.",
    "dogru": "Başta hemze var: ben sığınırım. Meallerde muzâri çoğu kez böyle geniş zamanla çevrilir."},
 
-  {"tur": "ayet",
-   "ref": "Kasas, 33",
-   "soru": "İki fiil “ben” diyor: biri mâzî, biri muzâri. İkisine de dokun.",
-   "hedef": ["قَتَلْتُ", "فَأَخَافُ"],
-   "bulundu": {"قَتَلْتُ": "Mâzî: “kıydım”. Kişi sonda.", "فَأَخَافُ": "Muzâri: “korkuyorum”. Baştaki “fe” bağlaçtır, ön ek ondan sonraki hemze."},
-   "ipucu": {"قَالَ": "Bu mâzî, ama yapan “o”: dedi.", "إِنِّي": "Bu “ben” demek, ama fiil değil.", "يَقْتُلُونِ": "Bu da muzâri, ama yapan “onlar”: beni öldürmeleri.", "*": "Bu fiil değil. Yapılan işi arıyorsun."},
-   "yardim": "Mâzîde “-tu” sonda durur. Muzâride hemze başta, ama burada önünde bir de “fe” var.",
-   "dogru": "“Kıydım” kişiyi sonda, “korkuyorum” başta söylüyor."},
+  {"tur": "ayir",
+   "soru": "Mâzî mi, muzâri mi?",
+   "yonerge": "Önce kelimenin başına, sağ uca bak.",
+   "gruplar": ["Mâzî", "Muzâri"],
+   "gizli": true,
+   "cikis": true,
+   "yardim": "Başta ön ek varsa muzâridir. Yoksa sondaki eke bak.",
+   "kelimeler": [
+     {"cizim": "كَتَبْتَ", "anlam": "yazdın", "grup": 0, "dogru": "Ön ek yok, kişi sonda: sen yazdın.", "neden": "Başta ön ek yok: kelime doğrudan “k” ile, fiilin kendi harfiyle başlıyor.", "isaret": "كَتَبْ[ek:تَ]"},
+     {"cizim": "يَدْخُلُ", "anlam": "giriyor", "grup": 1, "dogru": "Başta yâ var: o giriyor.", "neden": "Başında yâ var. Bu bir ön ek.", "isaret": "[ek:يَ]دْخُلُ"},
+     {"cizim": "دَخَلْتُ", "anlam": "girdim", "grup": 0, "dogru": "Ön ek yok, kişi sonda: ben girdim.", "neden": "Başta ön ek yok. Sondaki ek “ben” diyor.", "isaret": "دَخَلْ[ek:تُ]"}]},
 
   {"tur": "sec",
    "cikis": true,
+   "zamir": {"yaz": "أَنَا", "anlam": "ben"},
    "sahne": {"anlam": "yazıyorum"},
    "soru": "“Yazıyorum” hangisi?",
    "secenek": [
@@ -98,18 +77,7 @@
      {"yaz": "يَكْتُبُ", "neden": "Muzâri, ama baştaki yâ “o” demektir: yazıyor."},
      {"yaz": "أَكْتُبُ", "dogru": true, "sahne": {"cizim": "[ek:أَ]كْتُبُ", "anlam": "yazıyoru<mark>m</mark>"}}],
    "yardim": "Muzâride “ben” hangi harfti? Kelimenin sağ ucunda ara.",
-   "dogru": "Baştaki hemze “ben” demektir."},
-
-  {"tur": "sec",
-   "cikis": true,
-   "sahne": {"anlam": "muzâri", "alt": "şimdiki ve geniş zaman"},
-   "soru": "Hangisi muzâri?",
-   "secenek": [
-     {"yaz": "دَخَلَ", "neden": "Başta ön ek yok. Bu mâzî: girdi."},
-     {"yaz": "يَدْخُلُ", "dogru": true, "sahne": {"cizim": "[ek:يَ]دْخُلُ", "anlam": "giriyor"}},
-     {"yaz": "دَخَلْتُ", "neden": "Kişi sonda. Bu mâzî: girdim."}],
-   "yardim": "Hangisinin başında ön ek var?",
-   "dogru": "Başta yâ var: o giriyor."}],
+   "dogru": "Baştaki hemze “ben” demektir."}],
 
  "son": {"ayet": {"ref": "Felak, 1", "goster": ["أَعُوذُ"]},
    "soru": "Baştaki harfi bitirdin.",

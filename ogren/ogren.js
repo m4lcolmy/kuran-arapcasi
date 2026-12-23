@@ -340,6 +340,7 @@ const TUR={
 
   // bitişik yazılmış kelimeyi parçalarına ayır, sonra her parçanın ne dediğini seç
   // harf: harekesiyle harfler; kes: kaçıncı harften sonra ayrılır; kok: kökün içinden kesilince; parca: [{secenek, yardim}] sağdan sola
+  // secenek yerine yalnız "yaz" taşıyan parça sorulmaz: anlamı kelime ayrılınca kendiliğinden yazılır
   bol(a){
     sahne.replaceChildren(); sahne.classList.remove('kagit','renksiz');
     const h=a.harf, k=el('div','sozcuk ar',h.join('')), an=el('p','anlam'), g={...a}, kes=new Set(), l=a.parca; k.lang='ar'; sahne.append(k,an); let i=0, yuva=null;
@@ -347,8 +348,9 @@ const TUR={
     const bitmez=/^[اأإآدذرزو]/, zwj='\u200D', yaz=(b,s)=>(b&&!bitmez.test(h[b-1])?zwj:'')+h.slice(b,s).join('')+(s<h.length&&!bitmez.test(h[s-1])?zwj:'');
     const serit=el('div','serit',h.map(x=>`<span class="ar" lang="ar">${x}</span>`).join('')), pano=el('div','pano soz');
     const ciz=()=>{ const s=[0,...[...kes].sort((x,y)=>x-y),h.length]; k.replaceChildren(...s.slice(1).map((y,j)=>el('span','parca',yaz(s[j],y)))); kes.forEach(x=>serit.children[x].classList.add('ayri')); };
-    const koy=()=>{ const y=yuva.children[i]; y.className='dolu'; y.innerHTML=`<span dir="ltr">${l[i].secenek.find(c=>c.dogru).yaz}</span>`; i++; if(i<l.length) kur(); else { pano.remove(); is.querySelector('.basamak').remove(); k.querySelectorAll('.soran').forEach(x=>x.classList.remove('soran')); an.innerHTML=a.anlam; } };
-    const anlamSor=()=>{ serit.remove(); is.querySelector('.yonerge')?.remove(); yuva=el('ol','yuvalar',l.map(()=>'<li>?</li>').join('')); is.append(yuva,el('h2','basamak','İşaretli parça ne diyor?'),pano); kur(); };
+    const doldur=j=>{ const y=yuva.children[j]; y.className='dolu'; y.innerHTML=`<span dir="ltr">${l[j].yaz||l[j].secenek.find(c=>c.dogru).yaz}</span>`; }, atla=()=>{ while(i<l.length&&!l[i].secenek) i++; };
+    const koy=()=>{ doldur(i); i++; atla(); if(i<l.length) kur(); else { pano.remove(); is.querySelector('h1').innerHTML=a.soru; k.querySelectorAll('.soran').forEach(x=>x.classList.remove('soran')); an.innerHTML=a.anlam; } };
+    const anlamSor=()=>{ serit.remove(); is.querySelector('.yonerge')?.remove(); yuva=el('ol','yuvalar',l.map(()=>'<li>?</li>').join('')); is.querySelector('h1').textContent='İşaretli parça ne diyor?'; is.append(yuva,pano); l.forEach((x,j)=>x.secenek||doldur(j)); atla(); kur(); };
     const s=gidis(g,()=>{ if(!yuva){ a.kes.forEach(x=>kes.add(x)); ciz(); anlamSor(); } while(i<l.length) koy(); return a.soru; });
     for(let n=1;n<h.length;n++){
       const b=el('button','kesim'); b.style.right=n/h.length*100+'%'; b.setAttribute('aria-label',`${n}. harften sonra ayır`);
@@ -357,7 +359,7 @@ const TUR={
         serit.querySelectorAll('.kesim').forEach(x=>x.classList.remove('degil'));
         if(!a.kes.includes(n)){ b.classList.add('degil'); s.yanlis(a.kok); return; }
         kes.add(n); ciz(); b.remove();
-        if(kes.size<a.kes.length) bildir('az','Doğru. Bir yer daha var',a.bulundu[n]); else { anlamSor(); bildir('az','Doğru yerlerden ayırdın','Şimdi her parçanın ne dediğini seç.'); }
+        if(kes.size<a.kes.length) bildir('az','Doğru. Bir yer daha var',a.bulundu[n]); else { anlamSor(); bildir('az','Doğru yerlerden ayırdın',l.filter(x=>x.secenek).length>1?'Şimdi her parçanın ne dediğini seç.':'Şimdi işaretli parçanın ne dediğini seç.'); }
       };
       serit.append(b);
     }
@@ -397,12 +399,13 @@ const TUR={
     goster(0);
   },
 
-  // tabloyu doldur: sıradaki satırın fiilini aşağıdaki taşlardan seç; aynı taş iki satıra gelebilir
+  // tabloyu doldur: sıradaki satırın fiilini aşağıdaki taşlardan seç; aynı taş iki satıra gelebilir. "hazir" satır baştan doludur, sorulmaz
   doldur(a){
     sahneKur(a.sahne,false);
     const t=tablo({baslik:a.baslik,satir:a.satirlar.map(s=>[...s.hucre,'?'])}), p=el('div','pano dortlu tas'), yer=[...t.tBodies[0].rows].map(r=>r.lastChild);
     // satırlar ve taşlar her seferinde karışık gelir: sırayla basarak dolmasın
-    const sira=karistir(a.satirlar.map((_,i)=>i)); let n=0;
+    const sira=karistir(a.satirlar.map((_,i)=>i).filter(i=>!a.satirlar[i].hazir)); let n=0;
+    a.satirlar.forEach((x,i)=>{ if(x.hazir){ yer[i].className='dolu'; yer[i].innerHTML=cizimSvg(x.cizim,true); } });
     const koy=()=>{ const y=yer[sira[n]]; y.className='dolu'; y.innerHTML=cizimSvg(a.satirlar[sira[n]].cizim,true); n++; if(n<sira.length) yer[sira[n]].className='sira'; };
     const s=gidis(a,()=>{ while(n<sira.length) koy(); p.hidden=true; });
     yer[sira[0]].className='sira';
