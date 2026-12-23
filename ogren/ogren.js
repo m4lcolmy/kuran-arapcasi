@@ -4,7 +4,7 @@
 (function(){
 'use strict';
 const $=s=>document.querySelector(s);
-const sahne=$('.sahne'), is=$('.is'), donut=$('.donut'), devam=$('.devam'), geri=$('.geri');
+const sahne=$('.sahne'), is=$('.is'), donut=$('.donut'), devam=$('.devam'), geri=$('.geri'), cik=$('.cik');
 const AR=/[\u0600-\u06FF]+(?:\s+[\u0600-\u06FF]+)*/g;
 // Arapçayı kendi yazı tipi ve yönüyle sarar; “el-şems” gibi tireli okunuşlar satır sonunda bölünmez
 const ar=t=>t.replace(AR,m=>`<span class="ar" lang="ar">${m}</span>`).replace(/“[^”<>\s]*-[^”<>\s]*”/g,m=>`<span class="tek">${m}</span>`);
@@ -226,13 +226,13 @@ const TUR={
 
   // doğru şıkkı seç; seçilen kelime sahnede görünür
   sec(a){
-    let k=sahneKur(a.sahne); const bu=tur, dogru=a.secenek.find(c=>c.dogru);
+    let k=sahneKur(a.sahne); const dogru=a.secenek.find(c=>c.dogru);
     if(!a.sahne) sahne.prepend(el('p','bos','Dokunduğun kelime burada büyür.'));
     const p=el('div','pano'+['uzun','soz','dortlu','gizli'].map(c=>a[c]?' '+c:'').join(''));
     const gor=c=>{
       if(!c.sahne||!(c.dogru||a.incele)) return;
       if(k&&c.sahne.kelime&&a.sahne&&a.sahne.kelime===c.sahne.kelime) k.goster(c.sahne); else k=sahneKur(c.sahne);
-      if(c.sonra) setTimeout(()=>{ if(bu===tur) k.goster(c.sonra); },1800);
+      if(c.sonra){ const w=k; setTimeout(()=>w.goster(c.sonra),1800); }   // ekran o sırada değişse de kelime son hâlini alır
     };
     const ac=()=>p.classList.remove('gizli');   // gizli: şıkların Türkçesi cevabı ele verir, cevaptan sonra görünür
     const g={...a}, s=gidis(g,()=>{
@@ -491,26 +491,49 @@ const TUR={
 };
 
 // ------------------------------------------------------------------ akış
+// Geri dönülünce soru bırakıldığı hâliyle gelir: çözülen çözülmüş durur, yeniden sorulup yeniden kaydedilmez.
+// Anlatım ekranları saklanmaz, baştan çizilir (animasyonu yarıda kalmasın).
+const sakli=[]; let ileri=0;             // ileri: bu oturumda varılan en ileri ekran
+function sakla(){
+  const a=D.adimlar[no]; if(!tur||!a||a.tur==='anlat'||a.tur==='cevir') return;
+  sakli[no]={sahne:[...sahne.childNodes],sinif:sahne.className,is:[...is.childNodes],donut:[...donut.childNodes],yardim:$('.yardim'),yazi:devam.innerHTML,kapali:devam.disabled,ilerle};
+}
+function geriKoy(s){
+  sahne.replaceChildren(...s.sahne); sahne.className=s.sinif; is.replaceChildren(...s.is); donut.replaceChildren(...s.donut);
+  if(s.yardim) donut.after(s.yardim);
+  devam.innerHTML=s.yazi; devam.disabled=s.kapali; ilerle=s.ilerle;
+}
 function ac(n,odak){
-  no=n; tur++; ilerle=null;
+  sakla(); no=n; tur++; ilerle=null;
   const bitti=n>=D.adimlar.length, a=bitti?{...D.son,tur:'son'}:D.adimlar[n];
   devam.disabled=true; devam.textContent='Devam'; donut.replaceChildren();
   donut.hidden=['anlat','cevir','son'].includes(a.tur);      // bu ekranlarda geri bildirim yok, yer kaplamasın
   $('.ders').classList.toggle('dar',!!a.dar); $('.ders').classList.toggle('sahnesiz',a.tur==='doldur'); $('.ders').classList.toggle('bitis',a.tur==='son'); $('.ders').classList.toggle('ayetli',!!a.ayet); $('.ders').classList.toggle('ferah',!!a.ayet&&!a.tablo&&A[a.ayet.ref].ayet.length<((a.satirlar||[]).length>2?4:8)); document.querySelectorAll('.yardim').forEach(y=>y.remove());
-  geri.setAttribute('aria-label',n?'Önceki ekran':'Bütün parçalar');
+  geri.hidden=!n;
   if(bitti&&!tekrar) Kayit.parcaBitti(konular);
   if(bitti&&tekrar&&asil){
     Kayit.tekrarBitti(); const n=Kayit.bekleyen(Object.keys(B));
     if(n) Object.assign(a,{soru:`${asil} soruyu bitirdin.`,metin:`${n} konu daha bekliyor. Şimdi devam edebilir ya da yarına bırakabilirsin.`});
   }
-  soruYaz(a); TUR[a.tur](a);
+  if(sakli[n]) geriKoy(sakli[n]);
+  else { soruYaz(a); TUR[a.tur](a); if(n<ileri) hazir(); }   // daha önce geçilen ekran yolu kapatmaz
   const i=$('.ilerleme'); i.setAttribute('aria-valuemax',D.adimlar.length); i.setAttribute('aria-valuenow',n); i.firstChild.style.width=n/D.adimlar.length*100+'%';
-  if(!tekrar) Kayit.yaz(k=>{ k.son=D.id; const p=k.parca[D.id]=k.parca[D.id]||{}; p.adim=bitti?0:Math.min(n,asil-1); p.ekran=bitti?'':D.adimlar[p.adim].soru; if(bitti){ p.bitti=p.bitti||Kayit.tarih(); delete p.konular; } });
+  // geri dönüp bakmak, kalınan yeri geriye almaz
+  if(!tekrar&&n>=ileri) Kayit.yaz(k=>{ k.son=D.id; const p=k.parca[D.id]=k.parca[D.id]||{}; p.adim=bitti?0:Math.min(n,asil-1); p.ekran=bitti?'':D.adimlar[p.adim].soru; if(bitti){ p.bitti=p.bitti||Kayit.tarih(); delete p.konular; } });
+  ileri=Math.max(ileri,n);
   scrollTo(0,0);
   if(odak) is.querySelector('h1').focus({preventScroll:true});
 }
-devam.onclick=()=>{ const f=ilerle; ilerle=null; f?f():ac(no+1,true); };
-geri.onclick=()=>{ no?ac(no-1,true):location.href=evi; };
+devam.onclick=()=>{ const f=ilerle; ilerle=null; f?f():git(no+1); };
+// her ekran tarayıcı geçmişine yazılır: telefonun ve tarayıcının geri tuşu da dersten çıkmaz, önceki ekrana döner
+let derin=0;                            // geçmişte bu ekranın gerisinde kalan ders ekranı sayısı
+function git(n){ derin++; history.pushState({no:n,derin},''); ac(n,true); }
+geri.onclick=()=>{ if(derin) history.back(); else { history.replaceState({no:no-1,derin:0},''); ac(no-1,true); } };
+addEventListener('popstate',e=>{
+  const s=e.state; if(!D||!s) return;
+  if(s.no>ileri){ history.back(); return; }   // “Baştan çalış”tan önceki ekranlar
+  derin=s.derin; ac(s.no,true);
+});
 
 let ders=null, evi='./';                // parçanın dersi (dizinden) ve o dersin sayfası
 let asil=0;                             // eklenen sorular hariç adım sayısı
@@ -522,6 +545,7 @@ Promise.all([al('kelimeler'),al('ayetler'),al('tekrar'),al('dizin'),tekrar?null:
     const l=Kayit.bugun(Object.keys(B));
     D={id:'tekrar',adimlar:l.map(soruAl),son:{sahne:{anlam:'Bugünlük bu kadar'},soru:l.length?'Tekrarı bitirdin.':'Bugün tekrar yok.',metin:l.length?'Yapamadıkların yarın, yaptıkların birkaç gün sonra başka örneklerle gelir.':'Bir parça bitirdiğinde soruları ertesi gün buraya gelir.'}};
   } else { D=d; ders=Z.bolumler.flatMap(b=>b.dersler).find(x=>x.parcalar&&x.parcalar.some(p=>p.id===d.id)); if(ders) evi='./?ders='+ders.no; }
+  cik.href=evi;
   asil=D.adimlar.length;
   $('.yer').innerHTML=tekrar?'Bugünkü tekrar':`${d.ders}, ${ar(d.baslik)}`;
   document.title=(tekrar?'Bugünkü tekrar':`${d.baslik} (${d.ders})`)+", Kur'an Arapçası";
@@ -529,6 +553,6 @@ Promise.all([al('kelimeler'),al('ayetler'),al('tekrar'),al('dizin'),tekrar?null:
   // kalınan ekran sorusundan bulunur: derse sonradan ekran eklenirse sıra numarası kayar
   if(n&&p.ekran){ const l=D.adimlar.map((a,i)=>a.soru===p.ekran?i:-1).filter(i=>i>=0).sort((x,y)=>Math.abs(x-n)-Math.abs(y-n)); if(l.length) n=l[0]; }
   if(n&&p.konular) konular={...p.konular};
-  ac(n,false);
+  history.replaceState({no:n,derin:0},''); ileri=n; ac(n,false);
 }).catch(e=>{ console.error(e); is.innerHTML=(e===404?'<h1>Bu ders burada değil.</h1><p class="yonerge">Adresi değişmiş olabilir.</p>':'<h1>Ders açılamadı.</h1><p class="yonerge">Bağlantını kontrol edip sayfayı yenile.</p>')+'<p class="yonerge"><a href="./">Bütün dersler</a></p>'; });
 })();

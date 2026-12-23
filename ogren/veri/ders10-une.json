@@ -3,8 +3,8 @@
  "adimlar": [
   {"tur": "sec",
    "uzun": true,
-   "sahne": {"cumle": "O yazıyor. Onlar yazıyorlar."},
-   "soru": "Çoğul olduğunu fiilin neresi söylüyor?",
+   "sahne": {"cumle": "O yazıyor.<br>Onlar <mark>yazıyorlar</mark>."},
+   "soru": "“<mark>Yazıyorlar</mark>” kelimesinde çoğul olduğunu neresi söylüyor?",
    "secenek": [{"yaz": "Baştaki “yaz-”", "neden": "“Yazıyor”da da aynı: bu, işin kendisi."}, {"yaz": "Sondaki “-lar”", "dogru": true}],
    "yardim": "İki fiili yan yana koy. Hangi harfler fazla?",
    "dogru": "Türkçede “-lar” sona gelir. Arapçada da çoğulun eki sondadır."},
@@ -23,10 +23,10 @@
 
   {"tur": "anlat",
    "dar": true,
-   "sahne": {"anlam": "muzâri", "ar": "مُضَارِع"},
-   "soru": "Tekilin sonuna “-ûne” gelir.",
-   "metin": "Baştaki ön ek değişmez.",
-   "tablo": {"baslik": ["Zamir", "Muzâri"], "satir": [[{"cizim": "هُوَ", "anlam": "o"}, {"cizim": "[ek:يَ]كْتُبُ", "anlam": "yazıyor"}], [{"cizim": "هُمْ", "anlam": "onlar"}, {"cizim": "[ek:يَ]كْتُب[ek:ُونَ]", "anlam": "yazıyorlar"}], [{"cizim": "أَنْتَ", "anlam": "sen"}, {"cizim": "[ek:تَ]كْتُبُ", "anlam": "yazıyorsun"}], [{"cizim": "أَنْتُمْ", "anlam": "siz"}, {"cizim": "[ek:تَ]كْتُب[ek:ُونَ]", "anlam": "yazıyorsunuz"}]]}},
+   "sahne": {"anlam": "-ûne", "ar": "ـُونَ"},
+   "soru": "Fiil çoğul olunca sonuna “-ûne” eklenir.",
+   "metin": "Türkçede “yazıyor” fiilinin “yazıyorlar” olması gibi. Baştaki harf aynı kalır.",
+   "tablo": {"baslik": ["Tekil", "Çoğul"], "satir": [[{"cizim": "هُوَ يَكْتُبُ", "anlam": "o yazıyor"}, {"cizim": "هُمْ يَكْتُب[ek:ُونَ]", "anlam": "onlar yazıyorlar"}], [{"cizim": "أَنْتَ تَكْتُبُ", "anlam": "sen yazıyorsun"}, {"cizim": "أَنْتُمْ تَكْتُب[ek:ُونَ]", "anlam": "siz yazıyorsunuz"}]]}},
 
   {"tur": "sec",
    "sahne": {"cizim": "هُمْ"},

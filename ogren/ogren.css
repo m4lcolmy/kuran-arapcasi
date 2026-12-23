@@ -26,7 +26,7 @@ h1:focus{outline:none}
 
 /* üst çizgi */
 header{position:relative;display:flex;align-items:center;min-height:3.1rem;padding:env(safe-area-inset-top,0px) var(--kenar) 0;background:var(--cini)}
-.geri{display:grid;place-items:center;width:2.75rem;height:2.75rem;margin-left:-.75rem;border:0;background:none}
+.cik{display:grid;place-items:center;width:2.75rem;height:2.75rem;margin-left:-.75rem;color:inherit}
 .yer{font-weight:500}
 .ilerleme{position:absolute;inset:auto 0 0;height:4px;background:var(--cini-koyu)}
 .ilerleme i{display:block;height:100%;width:0;background:var(--is);transition:width .35s ease}
@@ -151,7 +151,7 @@ h1{font:700 1.6rem/1.2 var(--baslik);text-wrap:balance}
 
 /* geri bildirim ve devam */
 .alt{display:contents}
-.donut,.devam{align-self:center;max-width:27rem}
+.donut,.dugmeler{align-self:center;max-width:27rem}
 /* geri bildirim sorunun hemen altında durur, boş alan onun altında kalır */
 .donut{width:100%;margin:1rem 0 .7rem}
 .donut:empty{margin:0}
@@ -221,9 +221,11 @@ h1{font:700 1.6rem/1.2 var(--baslik);text-wrap:balance}
 /* alttaki iki esre okunuşa değmesin */
 .terimler dd .ar+span:last-child{margin-top:.6rem}
 .satirlar small{display:block;font:400 .95rem/1.3 var(--govde);color:var(--sis)}
-.devam{position:sticky;bottom:calc(1rem + env(safe-area-inset-bottom,0px));width:100%;min-height:3.3rem;border:0;border-radius:.5rem;background:var(--is);color:#fff;font-weight:700;font-size:1.1rem}
-.donut+.devam{margin-top:auto}
-.yardim+.devam:disabled{position:static}
+.dugmeler{position:sticky;bottom:calc(1rem + env(safe-area-inset-bottom,0px));display:flex;gap:.6rem;width:100%}
+.geri{flex:none;display:flex;align-items:center;gap:.2rem;padding:0 1.1rem 0 .7rem;border:3px solid var(--is);border-radius:.5rem;background:var(--kagit);font-weight:700;font-size:1.1rem}
+.devam{flex:1;min-width:0;min-height:3.3rem;border:0;border-radius:.5rem;background:var(--is);color:#fff;font-weight:700;font-size:1.1rem}
+.donut+.dugmeler{margin-top:auto}
+.yardim+.dugmeler:has(.devam:disabled){position:static}
 .devam:disabled{background:#E6ECF0;color:var(--sis);cursor:default}
 
 /* içeriği uzun ekran: çini alan yalnız başlık kadar; tablo doldururken hiç yok, fiilin adı başlıkta */
@@ -241,14 +243,14 @@ h1{font:700 1.6rem/1.2 var(--baslik);text-wrap:balance}
   main{justify-content:center;padding:2rem 2.5rem}
   .is{margin-bottom:.6rem}
   .donut{min-height:7rem} .donut:empty{margin:1rem 0 .7rem}
-  .yardim,.donut+.devam{margin-top:0}
+  .yardim,.donut+.dugmeler{margin-top:0}
   .sahnesiz main{padding-top:1rem;padding-bottom:1rem} .sahnesiz .donut:empty{margin:.6rem 0 .3rem}
   .sahnesiz .tablo svg{height:2.1rem} .sahnesiz .tablo th,.sahnesiz .tablo td{padding:.12rem .25rem} .sahnesiz .tas button{min-height:2.7rem}
 }
 /* orta boy telefon: her şey biraz sıkışır ki düğme ekranda kalsın */
 @media (max-height:820px) and (max-width:819px){
   .ders.bitis{--s:9.4rem} .ders.dar{--s:5.2rem} .ders.ayetli{--s:0rem} .bitis .kelime{height:5.2rem}
-  main{padding-top:.8rem;padding-bottom:calc(.7rem + env(safe-area-inset-bottom,0px))} .devam{bottom:calc(.7rem + env(safe-area-inset-bottom,0px))}
+  main{padding-top:.8rem;padding-bottom:calc(.7rem + env(safe-area-inset-bottom,0px))} .dugmeler{bottom:calc(.7rem + env(safe-area-inset-bottom,0px))}
   h1{font-size:1.5rem;line-height:1.15} .pano{margin-top:.75rem} .pano.uzun button{min-height:2.9rem;padding-top:.3rem;padding-bottom:.3rem}
   .donut{margin:.75rem 0 .55rem} .bildirim{padding:.5rem .8rem .55rem;gap:.7rem} .bildirim svg{width:2.1rem;height:2.1rem}
   .bildirim strong{font-size:1.22rem} .bildirim span:not(.ar):not(.tek){font-size:1.04rem;line-height:1.3}
@@ -259,7 +261,7 @@ h1{font:700 1.6rem/1.2 var(--baslik);text-wrap:balance}
 /* kısa telefon */
 @media (max-height:700px) and (max-width:819px){
   .ders{--s:11.7rem} .ders.bitis{--s:8.6rem} .ders.dar.bitis{--s:4.2rem} .ders.ayetli{--s:0rem} .bitis .sahne{padding-top:.2rem}
-  main{padding-top:.7rem;padding-bottom:calc(.6rem + env(safe-area-inset-bottom,0px))} .devam{bottom:calc(.6rem + env(safe-area-inset-bottom,0px))}
+  main{padding-top:.7rem;padding-bottom:calc(.6rem + env(safe-area-inset-bottom,0px))} .dugmeler{bottom:calc(.6rem + env(safe-area-inset-bottom,0px))}
   .anlam{font-size:1.4rem} .anlam small{font-size:1.05rem} .ayet{font-size:1.9rem}
   .pano{margin-top:.7rem} .pano.uzun button{min-height:2.75rem;padding-top:.25rem;padding-bottom:.25rem} .pano.soz.dortlu button{min-height:3.6rem;padding-top:.35rem} .pano.tas button{min-height:2.9rem}
   .donut{margin:.7rem 0 .5rem} .bildirim{padding:.45rem .8rem .5rem} .bildirim svg{width:2rem;height:2rem} .bildirim strong{font-size:1.2rem} .bildirim span:not(.ar):not(.tek){font-size:1.02rem}
@@ -358,7 +360,7 @@ mark{display:inline-block;padding:.06em .09em .1em;margin:0 0 0 .07em;border-rad
 .kapak svg{display:block;height:min(11.5rem,27vh);max-width:100%;overflow:visible}
 .kapak h1{margin-top:.3rem;font-size:2.3rem;line-height:1.1}
 .kapak .ne{font-size:1.3rem;line-height:1.3;font-weight:500}
-.kapak .devam{position:static;display:grid;place-items:center;max-width:20rem;margin-top:1.1rem;text-decoration:none}
+.kapak .devam{flex:none;width:100%;display:grid;place-items:center;max-width:20rem;margin-top:1.1rem;text-decoration:none}
 .ders-sayfasi main{display:block}
 .ic{width:100%;max-width:34rem;margin:0 auto}
 .once{margin:0 0 .6rem;font-size:1.08rem}
@@ -388,6 +390,7 @@ mark{display:inline-block;padding:.06em .09em .1em;margin:0 0 0 .07em;border-rad
 .serit .kesim:active::after,.sahne .bolge:active{background:var(--cini-koyu)}
 .kagit .ayet button:not(.acik):active{background-color:var(--cini)}
 .devam:not(:disabled):active,.git:active{background-color:#2C4066}
+.geri:active{background-color:var(--cini)}
 /* kısa telefon: zamir kartı iki satırlık başlığı geçmesin */
 @media (max-height:700px) and (max-width:819px){.zamir{padding:0 .8rem .3rem;margin-bottom:0} .zamir .ar{font-size:1.9rem;line-height:1.35} .zamir small{font-size:.95rem;line-height:1.1}}
 /* dört sütunlu tablo (tekil ve çoğul yan yana) dar telefona da sığsın */
