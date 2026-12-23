@@ -76,15 +76,19 @@
    "dogru": "“Kasaba” ve “deniz”: başta ال, sonda tenvin yok. Sonları esre; nedeni Ders 5'te.",
    "cevap": "“Kasaba” ve “deniz”: başta ال, sonda tenvin yok. Sonları esre; nedeni Ders 5'te."},
 
-  {"tur": "sec", "cikis": true, "sahne": {"kelime": "kalb", "bicim": "sade", "son": "un", "ad": "kalp"},
-   "soru": "Bunun belirli hâli hangisi?",
-   "secenek": [
-     {"yaz": "قَلْبُ", "neden": "Tenvin gitmiş ama ال gelmemiş. Tenvinin olmaması ismi tek başına belirli yapmaz."},
-     {"yaz": "الْقَلْبٌ", "neden": "ال gelmiş ama tenvin duruyor."},
-     {"yaz": "الْقَلْبُ", "dogru": true, "sahne": {"kelime": "kalb", "bicim": "al", "son": "u", "ad": "kalp"}}],
+  {"tur": "kur",
+   "cikis": true,
+   "kelime": "kalb",
+   "ad": "kalp",
+   "harf": "ب",
+   "soru": "“Kalp”i belirli yap.",
+   "yonerge": "Şimdi “<b class=\"tn\">bir</b> kalp” diyor.",
+   "tak": "Başına ال tak",
+   "sonsoru": "Şimdi sonunu seç.",
    "yardim": "İki şey birden olmalı: biri başta, biri sonda.",
+   "ipucu": {"un": "ال gelmiş ama tenvin duruyor.", "in": "Bu da tenvin, yalnız altta."},
    "dogru": "ال geldi, tenvin gitti.",
-   "cevap": "Başta ال olan ve sonunda tek hareke kalan kelime."},
+   "cevap": "Başta ال olur, sonunda tek hareke kalır."},
 
   {"tur": "sec", "cikis": true, "sahne": {"anlam": "<b class=\"tn\">bir</b> kul"},
    "soru": "“<b class=\"tn\">Bir</b> kul” hangisi?",
@@ -94,9 +98,11 @@
      {"yaz": "الْعَبْدٌ", "neden": "Bu yazım yanlış: ال ile tenvin bir arada."}],
    "yardim": "“<b class=\"tn\">Bir</b>” anlamını kelimenin neresi veriyordu?",
    "dogru": "ال yok, tenvin var: belirsiz.",
-   "cevap": "“<b class=\"tn\">Bir</b>” anlamını sondaki tenvin verir, başta da ال bulunmaz."}
- ],
- "son": {"sahne": {"kelime": "karye", "bicim": "al", "son": "u", "ad": "kasaba"}, "soru": "ال takısını bitirdin.", "metin": "Aklında kalsın:",
+   "cevap": "“<b class=\"tn\">Bir</b>” anlamını sondaki tenvin verir, başta da ال bulunmaz."}],
+
+ "son": {"ayet": {"ref": "Tîn, 3", "goster": ["الْبَلَدِ", "الْأَمِينِ"]},
+   "soru": "ال takısını bitirdin.",
+   "metin": "Tîn suresinde “şehir” de “güvenli” de ال almış, ikisinde de tenvin yok.",
    "satirlar": [
      {"yaz": "قَرْيَةٌ", "anlam": "<b class=\"tn\">bir</b> kasaba", "ad": "Belirsiz", "tanim": "tenvin var"},
      {"yaz": "الْقَرْيَةُ", "anlam": "kasaba", "ad": "Belirli", "tanim": "ال var, tenvin yok"}]}

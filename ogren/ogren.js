@@ -61,7 +61,7 @@ function sahneKur(o,etiket){
   else if(o&&o.cizim) sahne.append(cizimKur(o),anlamYaz(o));
   else if(o&&o.anlam){ sahne.append(anlamYaz(o)); return null; }
   else if(o&&o.cumle){ sahne.append(el('p','cumle',o.cumle)); return null; }
-  if(etiket!==false) sahne.append(el('p','tur'+(((o&&o.anlam)||'').length>12?' alta':''),'Alıştırma örneği'));   // uzun anlam köşedeki yazıya değmesin
+  if(etiket!==false) sahne.append(el('p','tur','Alıştırma örneği'));
   return k;
 }
 
@@ -208,13 +208,13 @@ const TUR={
     // anlam yazısı, kelime tamamlanana kadar boş kalır
     const goster=e=>k.goster({kelime:a.kelime,bicim:'al',son:e,ad:e==='u'?a.ad:''});
     const tak=()=>{ t.remove(); is.querySelector('.yonerge').textContent=a.sonsoru; is.append(p); };
-    const s=gidis(a,()=>{ if(t.isConnected) tak(); goster('u'); isaretle(dugme.u,true,'Cevap'); });
+    const s=gidis(a,()=>{ if(t.isConnected) tak(); goster('u'); isaretle(dugme.u,true,'Cevap'); return a.kelime; });
     for(const e of ['un','in','u']){
       const b=dugme[e]=el('button','',`<span class="ar" lang="ar">${a.harf+ISARET[e]}</span>`); b.setAttribute('aria-label',ISARET_AD[e]);
       b.onclick=()=>{
         if(s.bitti) return;
         goster(e); isaretle(b,e==='u'); b.setAttribute('aria-label',ISARET_AD[e]+', '+(e==='u'?'doğru':'olmadı'));
-        if(e==='u') s.dogru(); else s.yanlis(a.ipucu[e]);
+        if(e==='u') s.dogru(a.cikis&&a.kelime); else s.yanlis(a.ipucu[e]);
       };
       p.append(b);
     }
@@ -233,17 +233,48 @@ const TUR={
       if(c.sonra) setTimeout(()=>{ if(bu===tur) k.goster(c.sonra); },1800);
     };
     const ac=()=>p.classList.remove('gizli');   // gizli: şıkların Türkçesi cevabı ele verir, cevaptan sonra görünür
-    const s=gidis(a,()=>{ ac(); gor(dogru); isaretle(p.children[a.secenek.indexOf(dogru)],true,'Cevap'); return dogru.yaz; });
+    const g={...a}, s=gidis(g,()=>{
+      ac(); if(a.kanit){ if(!yuva) kanitSor(); n.yer.forEach((_,i)=>bulunan.has(i)||goster(i)); }
+      else { gor(dogru); isaretle(p.children[a.secenek.indexOf(dogru)],true,'Cevap'); }
+      return dogru.yaz; });
     for(const c of a.secenek){
       const b=el('button','',(a.uzun?`<span>${ar(c.yaz)}</span>`:ar(c.yaz))+(c.alt?`<small>${c.alt}</small>`:''));
       b.onclick=()=>{
         if(s.bitti) return;
         gor(c); isaretle(b,!!c.dogru);
-        if(c.dogru){ ac(); s.dogru(a.cikis&&c.yaz); } else s.yanlis(c.neden);
+        if(!c.dogru) return s.yanlis(c.neden);
+        ac(); if(a.kanit){ kanitSor(); bildir('az','Doğru. Şimdi yerini göster',a.kanit.gecis); is.firstChild.focus({preventScroll:true}); } else s.dogru(a.cikis&&c.yaz);
       };
       p.append(b);
     }
     is.append(p);
+    // kanit: cevaptan sonra öğrenci, bunu kelimenin neresinin söylediğine dokunur
+    // {cizim: aranan yerleri [ek:…] ile işaretli yazım, yer:[{yaz,ad,bulundu}] sağdan sola, soru, yonerge, gecis, yardim, kok}
+    const bulunan=new Set(), n=a.kanit; let kutu, yuva;
+    function goster(i){
+      const r=document.createElementNS('http://www.w3.org/2000/svg','path'); r.setAttribute('class','boya'); r.setAttribute('d',K.cizimler[n.cizim].yer[i].boya);
+      kutu.querySelector('svg').prepend(r); bulunan.add(i); const y=yuva.children[i]; y.className='dolu'; y.innerHTML=ar(n.yer[i].yaz)+`<small>${n.yer[i].ad}</small>`;
+      if(bulunan.size===n.yer.length&&dogru.sahne) sahneKur(dogru.sahne);
+    }
+    function kanitSor(){
+      const c=K.cizimler[n.cizim], alan=c.yer.map((y,i)=>({i,sol:y.x[0]-20,sag:y.x[1]+20})).sort((x,y)=>x.sol-y.sol), l=[];
+      g.yardim=n.yardim; soruYaz(n); yuva=el('ol','yuvalar',n.yer.map(()=>'<li>?</li>').join('')); is.append(yuva);
+      sahneKur({cizim:n.cizim}); kutu=sahne.querySelector('.kelime'); kutu.querySelector('.boya').remove();
+      // yan yana iki yerin sınırı ortadadır; uçtakiler dışa doğru genişler, aradaki harfler köktür
+      alan.forEach((y,i)=>{ const s=alan[i+1]; if(s&&s.sol<y.sag) y.sag=s.sol=(y.sag+s.sol)/2; });
+      if(alan[0].sol<150) alan[0].sol=-120; if(alan[alan.length-1].sag>c.w-150) alan[alan.length-1].sag=c.w+120;
+      let x=-120; for(const y of alan){ if(y.sol-x>30) l.push({i:-1,sol:x,sag:y.sol}); l.push(y); x=y.sag; } if(c.w+120-x>30) l.push({i:-1,sol:x,sag:c.w+120});
+      const dugme=l.reverse().map((y,j)=>{
+        const b=el('button','bolge'); b.setAttribute('aria-label',`Kelimenin ${j+1}. yeri, sağdan`); b.style.left=y.sol/c.w*100+'%'; b.style.width=(y.sag-y.sol)/c.w*100+'%';
+        b.onclick=()=>{
+          if(s.bitti||bulunan.has(y.i)) return;
+          dugme.forEach(z=>z.classList.remove('degil'));
+          if(y.i<0){ b.classList.add('degil'); s.yanlis(n.kok); return; }
+          goster(y.i); if(bulunan.size===n.yer.length) s.dogru(a.cikis&&dogru.yaz); else bildir('az','Doğru. Bir yer daha var',n.yer[y.i].bulundu);
+        };
+        kutu.append(b); return b;
+      });
+    }
   },
 
   // ayette kelimelere dokun. Ayet mushaftaki gibi renksiz gelir; kelime bulununca Arapçası ve mealdeki karşılığı
@@ -261,7 +292,7 @@ const TUR={
       sahne.querySelectorAll('.w'+v.ayet[i][1]).forEach(x=>x.classList.add('acik'));
       if(bulunan.size===hedef.length) sahne.classList.remove('renksiz');
     };
-    const s=gidis(a,()=>{ dugme.forEach(x=>x.classList.remove('degil')); hedef.forEach(bul); });
+    const s=gidis(a,()=>{ dugme.forEach(x=>x.classList.remove('degil')); hedef.forEach(bul); return a.ref; });
     v.ayet.forEach(([t,w],i)=>{
       const b=el('button',w?'w'+w:'',t); dugme.push(b);
       b.onclick=()=>{
@@ -269,11 +300,73 @@ const TUR={
         dugme.forEach(x=>x.classList.remove('degil'));
         if(!hedef.includes(i)){ b.classList.add('degil'); s.yanlis(a.ipucu[t]||a.ipucu['*']); return; }
         bul(i);
-        if(bulunan.size===hedef.length) s.dogru(); else bildir('az',hedef.length-bulunan.size===1?'Doğru. Bir tane daha var':`Doğru. ${hedef.length-bulunan.size} tane daha var`,a.bulundu[t]);
+        if(bulunan.size===hedef.length) s.dogru(a.cikis&&a.ref); else bildir('az',hedef.length-bulunan.size===1?'Doğru. Bir tane daha var':`Doğru. ${hedef.length-bulunan.size} tane daha var`,a.bulundu[t]);
       };
       p.append(b,' ');
     });
     sahne.append(p,m,el('p','ref',a.ref));
+  },
+
+  // mealdeki boşluğu doldur: işaretli Arapça kelime ne diyor? Ayet renksiz gelir, her boşluk dolunca o kelimenin rengi açılır
+  // bosluk: [{w: ayetler.json'daki renk numarası, secenek, yardim, bulundu}]
+  meal(a){
+    sahne.replaceChildren(); sahne.classList.add('kagit','renksiz');
+    const v=A[a.ref], g={...a}, l=a.bosluk, p=el('p','ar ayet',v.ayet.map(([t,w])=>`<span class="soz${w?' w'+w:''}">${t}</span>`).join(' ')); p.lang='ar';
+    const m=el('p','meal','“'+v.meal.map(([t,w])=>l.some(b=>b.w===w)?`<span class="bosluk w${w}">?</span>`:w?`<span class="w${w}">${t}</span>`:t).join('')+'”');
+    sahne.append(p,m,el('p','ref',a.ref));
+    const yer=n=>[p.querySelectorAll('.w'+l[n].w),m.querySelector('.w'+l[n].w)], pano=el('div','pano soz'); let n=0; is.append(pano);
+    const koy=()=>{
+      const [k,b]=yer(n); b.textContent=v.meal.find(x=>x[1]===l[n].w)[0]; b.classList.remove('bosluk','soran'); b.classList.add('acik'); k.forEach(x=>{ x.classList.remove('soran'); x.classList.add('acik'); });
+      n++; if(n<l.length) kur(); else { pano.remove(); sahne.classList.remove('renksiz'); }
+    };
+    const s=gidis(g,()=>{ while(n<l.length) koy(); return a.ref; });
+    function kur(){
+      const [k,b]=yer(n); [b,...k].forEach(x=>x.classList.add('soran')); g.yardim=l[n].yardim; pano.replaceChildren();
+      for(const c of l[n].secenek){
+        const d=el('button','',c.yaz);
+        d.onclick=()=>{
+          if(s.bitti) return;
+          if(!c.dogru){ isaretle(d,false); s.yanlis(c.neden); return; }
+          const ilk=l[n].bulundu; koy(); if(n===l.length) s.dogru(a.cikis&&a.ref); else bildir('az','Doğru. Bir boşluk daha var',ilk);
+        };
+        pano.append(d);
+      }
+    }
+    kur();
+  },
+
+  // bitişik yazılmış kelimeyi parçalarına ayır, sonra her parçanın ne dediğini seç
+  // harf: harekesiyle harfler; kes: kaçıncı harften sonra ayrılır; kok: kökün içinden kesilince; parca: [{secenek, yardim}] sağdan sola
+  bol(a){
+    sahne.replaceChildren(); sahne.classList.remove('kagit','renksiz');
+    const h=a.harf, k=el('div','sozcuk ar',h.join('')), an=el('p','anlam'), g={...a}, kes=new Set(), l=a.parca; k.lang='ar'; sahne.append(k,an); let i=0, yuva=null;
+    // ayrılan parça bitişik yazılışını korusun diye görünmez birleştirici alır; elif, dâl, râ, vâv soluna bitişmez
+    const bitmez=/^[اأإآدذرزو]/, zwj='\u200D', yaz=(b,s)=>(b&&!bitmez.test(h[b-1])?zwj:'')+h.slice(b,s).join('')+(s<h.length&&!bitmez.test(h[s-1])?zwj:'');
+    const serit=el('div','serit',h.map(x=>`<span class="ar" lang="ar">${x}</span>`).join('')), pano=el('div','pano soz');
+    const ciz=()=>{ const s=[0,...[...kes].sort((x,y)=>x-y),h.length]; k.replaceChildren(...s.slice(1).map((y,j)=>el('span','parca',yaz(s[j],y)))); kes.forEach(x=>serit.children[x].classList.add('ayri')); };
+    const koy=()=>{ const y=yuva.children[i]; y.className='dolu'; y.innerHTML=`<span dir="ltr">${l[i].secenek.find(c=>c.dogru).yaz}</span>`; i++; if(i<l.length) kur(); else { pano.remove(); is.querySelector('.basamak').remove(); k.querySelectorAll('.soran').forEach(x=>x.classList.remove('soran')); an.innerHTML=a.anlam; } };
+    const anlamSor=()=>{ serit.remove(); is.querySelector('.yonerge')?.remove(); yuva=el('ol','yuvalar',l.map(()=>'<li>?</li>').join('')); is.append(yuva,el('h2','basamak','İşaretli parça ne diyor?'),pano); kur(); };
+    const s=gidis(g,()=>{ if(!yuva){ a.kes.forEach(x=>kes.add(x)); ciz(); anlamSor(); } while(i<l.length) koy(); return a.soru; });
+    for(let n=1;n<h.length;n++){
+      const b=el('button','kesim'); b.style.right=n/h.length*100+'%'; b.setAttribute('aria-label',`${n}. harften sonra ayır`);
+      b.onclick=()=>{
+        if(s.bitti) return;
+        serit.querySelectorAll('.kesim').forEach(x=>x.classList.remove('degil'));
+        if(!a.kes.includes(n)){ b.classList.add('degil'); s.yanlis(a.kok); return; }
+        kes.add(n); ciz(); b.remove();
+        if(kes.size<a.kes.length) bildir('az','Doğru. Bir yer daha var',a.bulundu[n]); else { anlamSor(); bildir('az','Doğru yerlerden ayırdın','Şimdi her parçanın ne dediğini seç.'); }
+      };
+      serit.append(b);
+    }
+    function kur(){
+      k.querySelectorAll('.parca').forEach((x,j)=>x.classList.toggle('soran',j===i)); g.yardim=l[i].yardim; pano.replaceChildren();
+      for(const c of l[i].secenek){
+        const d=el('button','',c.yaz);
+        d.onclick=()=>{ if(s.bitti) return; if(!c.dogru){ isaretle(d,false); s.yanlis(c.neden); return; } koy(); if(i===l.length) s.dogru(a.cikis&&a.soru); else donut.replaceChildren(); };
+        pano.append(d);
+      }
+    }
+    is.append(serit);
   },
 
   // kelimeleri tek tek grubuna ayır; gizli: anlam ancak cevaptan sonra görünür
@@ -283,7 +376,8 @@ const TUR={
       sahneKur(bas); donut.replaceChildren(); devam.disabled=true; is.querySelector('.pano')?.remove();
       const kalan=a.kelimeler.length-1-i; let sayi=is.querySelector('.sayi'); if(!sayi) is.append(sayi=el('p','sayi'));
       sayi.textContent=`${i+1}. kelime, toplam ${a.kelimeler.length}`;
-      const bitir=()=>{ if(a.gizli) sahneKur({cizim:w.cizim,anlam:w.anlam}); ilerle=kalan?()=>goster(i+1):null; };
+      const bitir=()=>{ if(a.gizli||w.isaret) sahneKur({cizim:w.isaret||w.cizim,anlam:w.anlam});   // isaret: aynı kelime, cevabı söyleyen yeri lekeli ya da renkli
+        ilerle=kalan?()=>goster(i+1):null; };
       const s=gidis({yardim:a.yardim,dogru:w.dogru,cikis:a.cikis,konu:w.konu},()=>{ bitir(); isaretle(p.children[w.grup],true,'Cevap'); return w.cizim; });
       a.gruplar.forEach((g,n)=>{
         const b=el('button','',ar(g));
@@ -368,8 +462,15 @@ const TUR={
     is.append(p);
   },
 
+  // parça bir ayetle biter: öğrenilen yerler sağdan sola sırayla aydınlanır, meal istenince gelir
   son(a){
-    sahneKur(a.sahne,false);
+    if(a.ayet){
+      const v=A[a.ayet.ref], p=el('p','ar ayet'), b=el('button','goster','Meali göster'); let i=0; p.lang='ar';
+      p.innerHTML=v.ayet.map(([t])=>`<span class="soz${a.ayet.goster.includes(t)?` tani" style="--sira:${i++}`:''}">${t}</span>`).join(' ');
+      const alt=el('div','alt-satir'); alt.append(el('p','ref',a.ayet.ref),b);
+      b.onclick=()=>{ b.remove(); alt.before(el('p','meal','“'+v.meal.map(x=>x[0]).join('')+'”')); };
+      sahne.replaceChildren(p,alt); sahne.classList.remove('kagit','renksiz');
+    } else sahneKur(a.sahne,false);
     if(a.metin) is.append(el('p','yonerge',ar(a.metin)));
     if(a.tablo) is.append(tablo(a.tablo));
     if(a.satirlar) is.append(satirlar(a.satirlar));
@@ -393,7 +494,7 @@ function ac(n,odak){
   const bitti=n>=D.adimlar.length, a=bitti?{...D.son,tur:'son'}:D.adimlar[n];
   devam.disabled=true; devam.textContent='Devam'; donut.replaceChildren();
   donut.hidden=['anlat','cevir','son'].includes(a.tur);      // bu ekranlarda geri bildirim yok, yer kaplamasın
-  $('.ders').classList.toggle('dar',!!a.dar); $('.ders').classList.toggle('sahnesiz',a.tur==='doldur'); $('.ders').classList.toggle('bitis',a.tur==='son'); document.querySelectorAll('.yardim').forEach(y=>y.remove());
+  $('.ders').classList.toggle('dar',!!a.dar); $('.ders').classList.toggle('sahnesiz',a.tur==='doldur'); $('.ders').classList.toggle('bitis',a.tur==='son'); $('.ders').classList.toggle('ayetli',!!a.ayet); $('.ders').classList.toggle('ferah',!!a.ayet&&!a.tablo&&A[a.ayet.ref].ayet.length<((a.satirlar||[]).length>2?4:8)); document.querySelectorAll('.yardim').forEach(y=>y.remove());
   geri.setAttribute('aria-label',n?'Önceki ekran':'Bütün parçalar');
   if(bitti&&!tekrar) Kayit.parcaBitti(konular);
   if(bitti&&tekrar&&asil){

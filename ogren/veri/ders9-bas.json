@@ -66,10 +66,10 @@
    "gizli": true,
    "yardim": "Başta ön ek varsa muzâridir. Yoksa sondaki eke bak.",
    "kelimeler": [
-     {"cizim": "أَكْتُبُ", "anlam": "yazıyorum", "grup": 1, "dogru": "Başta hemze var: ben yazıyorum.", "neden": "Başında hemze var. Bu bir ön ek."},
-     {"cizim": "كَتَبْتَ", "anlam": "yazdın", "grup": 0, "dogru": "Ön ek yok, kişi sonda: sen yazdın.", "neden": "Başta ön ek yok: kelime doğrudan “k” ile, fiilin kendi harfiyle başlıyor."},
-     {"cizim": "يَدْخُلُ", "anlam": "giriyor", "grup": 1, "dogru": "Başta yâ var: o giriyor.", "neden": "Başında yâ var. Bu bir ön ek."},
-     {"cizim": "دَخَلْتُ", "anlam": "girdim", "grup": 0, "dogru": "Ön ek yok, kişi sonda: ben girdim.", "neden": "Başta ön ek yok. Sondaki ek “ben” diyor."}]},
+     {"cizim": "أَكْتُبُ", "anlam": "yazıyorum", "grup": 1, "dogru": "Başta hemze var: ben yazıyorum.", "neden": "Başında hemze var. Bu bir ön ek.", "isaret": "[ek:أَ]كْتُبُ"},
+     {"cizim": "كَتَبْتَ", "anlam": "yazdın", "grup": 0, "dogru": "Ön ek yok, kişi sonda: sen yazdın.", "neden": "Başta ön ek yok: kelime doğrudan “k” ile, fiilin kendi harfiyle başlıyor.", "isaret": "كَتَبْ[ek:تَ]"},
+     {"cizim": "يَدْخُلُ", "anlam": "giriyor", "grup": 1, "dogru": "Başta yâ var: o giriyor.", "neden": "Başında yâ var. Bu bir ön ek.", "isaret": "[ek:يَ]دْخُلُ"},
+     {"cizim": "دَخَلْتُ", "anlam": "girdim", "grup": 0, "dogru": "Ön ek yok, kişi sonda: ben girdim.", "neden": "Başta ön ek yok. Sondaki ek “ben” diyor.", "isaret": "دَخَلْ[ek:تُ]"}]},
 
   {"tur": "ayet",
    "ref": "Nâs, 1",
@@ -109,11 +109,11 @@
      {"yaz": "يَدْخُلُ", "dogru": true, "sahne": {"cizim": "[ek:يَ]دْخُلُ", "anlam": "giriyor"}},
      {"yaz": "دَخَلْتُ", "neden": "Kişi sonda. Bu mâzî: girdim."}],
    "yardim": "Hangisinin başında ön ek var?",
-   "dogru": "Başta yâ var: o giriyor."}
- ],
- "son": {"sahne": {"cizim": "[ek:أَ]كْتُبُ", "anlam": "yazıyoru<mark>m</mark>"},
+   "dogru": "Başta yâ var: o giriyor."}],
+
+ "son": {"ayet": {"ref": "Felak, 1", "goster": ["أَعُوذُ"]},
    "soru": "Baştaki harfi bitirdin.",
-   "metin": "Aklında kalsın:",
+   "metin": "Felak suresinde baştaki hemze “ben” der: sığınırım.",
    "satirlar": [
      {"cizim": "كَتَبْ[ek:تُ]", "anlam": "yazdı<mark>m</mark>", "ad": "Mâzî", "tanim": "kişi sonda"},
      {"cizim": "[ek:أَ]كْتُبُ", "anlam": "yazıyoru<mark>m</mark>", "ad": "Muzâri", "tanim": "kişi başta"}]}

@@ -104,23 +104,17 @@
 
   {"tur": "fiilkur",
    "cikis": true,
-   "sahne": {"cizim": "جَلَسَ", "anlam": "oturdu"},
-   "soru": "“Oturdu”dan “oturuyor”u kur.",
+   "sahne": {"cizim": "عَلِمَ", "anlam": "bildi"},
+   "soru": "“Bildi”den “biliyor”u kur.",
    "basamak": [
-     {"soru": "Başa hangi ön ek gelir?", "sahne": {"cizim": "[ek:يَ]جَلَسَ"},
-      "secenek": [{"yaz": "يَ", "dogru": true}, {"yaz": "تَ", "neden": "Tâ “sen” demektir. Oturan “o”."}, {"yaz": "أَ", "neden": "Hemze “ben” demektir. Oturan “o”."}],
-      "yardim": "“O” hangi harfti?"},
-     {"soru": "Kökün ilk harfi ne alır?", "sahne": {"cizim": "يَ[ek:جْ]لِسَ"},
-      "secenek": [{"yaz": "جَ", "neden": "Bu üstün, mâzîde vardı. Ön ek gelince değişir."}, {"yaz": "جُ", "neden": "Bu ötre. Ötre, yani damme son harfe gelir."}, {"yaz": "جْ", "dogru": true}],
-      "yardim": "Ön ekten hemen sonraki harf harekesiz kalıyordu."},
-     {"soru": "Son harf ne alır?", "sahne": {"cizim": "[ek:يَ]جْلِس[ek:ُ]", "anlam": "oturuyor"},
-      "secenek": [{"yaz": "سَ", "neden": "Bu üstün, mâzîde vardı."}, {"yaz": "سُ", "dogru": true}, {"yaz": "سْ", "neden": "Sükûn ilk kök harfe geldi. Olağan hâlde sona damme gelir."}],
-      "yardim": "Olağan hâlin işareti hangi harekeydi?"}],
-   "dogru": "Yeclisu: oturuyor. Üç adım bu fiilde de aynı."}
- ],
- "son": {"dar": true,
-   "sahne": {"anlam": "yazıyor"},
+     {"soru": "Başa hangi ön ek gelir?", "sahne": {"cizim": "[ek:يَ]عَلِمَ"}, "secenek": [{"yaz": "يَ", "dogru": true}, {"yaz": "تَ", "neden": "Tâ “sen” demektir. Bilen “o”."}, {"yaz": "أَ", "neden": "Hemze “ben” demektir. Bilen “o”."}], "yardim": "“O” hangi harfti?"},
+     {"soru": "Kökün ilk harfi ne alır?", "sahne": {"cizim": "يَ[ek:عْ]لَمَ"}, "secenek": [{"yaz": "عَ", "neden": "Bu üstün, mâzîde vardı. Ön ek gelince değişir."}, {"yaz": "عُ", "neden": "Bu ötre. Ötre, yani damme son harfe gelir."}, {"yaz": "عْ", "dogru": true}], "yardim": "Ön ekten hemen sonraki harf harekesiz kalıyordu."},
+     {"soru": "Son harf ne alır?", "sahne": {"cizim": "[ek:يَ]عْلَم[ek:ُ]", "anlam": "biliyor"}, "secenek": [{"yaz": "مَ", "neden": "Bu üstün, mâzîde vardı."}, {"yaz": "مُ", "dogru": true}, {"yaz": "مْ", "neden": "Sükûn ilk kök harfe geldi. Olağan hâlde sona damme gelir."}], "yardim": "Olağan hâlin işareti hangi harekeydi?"}],
+   "dogru": "Ya’lemu: biliyor. Şûrâ 25’teki “bilir” bu fiildi."}],
+
+ "son": {"ayet": {"ref": "Bakara, 216", "goster": ["يَعْلَمُ"]},
    "soru": "Muzâriyi kurmayı bitirdin.",
+   "metin": "Ön ek, sükûn, damme: üçü de işaretli kelimede, “bilir”de.",
    "satirlar": [
      {"cizim": "[ek:يَ]كْتُبُ", "anlam": "yektubu", "ad": "Ön ek", "tanim": "başa"},
      {"cizim": "يَ[ek:كْ]تُبُ", "anlam": "yektubu", "ad": "Sükûn", "tanim": "ilk kök harfe"},

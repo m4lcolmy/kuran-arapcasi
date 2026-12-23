@@ -9,14 +9,19 @@
      {"yaz": "الرَّسُولُ", "anlam": "Başında ال var mı?"},
      {"yaz": "رَسُولُ اللَّهِ", "anlam": "Belirli bir isme bağlı mı?"}]},
 
-  {"tur": "ayir", "soru": "Belirli mi? Hangi yolla?", "yonerge": "İki kelime varsa ilkine bak.", "gruplar": ["Özel isim", "ال ile", "İzafetle", "Belirsiz"], "gizli": true, "cikis": true,
+  {"tur": "ayir",
+   "soru": "Belirli mi? Hangi yolla?",
+   "yonerge": "İki kelime varsa ilkine bak.",
+   "gruplar": ["Özel isim", "ال ile", "İzafetle", "Belirsiz"],
+   "gizli": true,
+   "cikis": true,
    "yardim": "Sırayla sor: özel isim mi, başında ال var mı, ardından bağlandığı bir isim geliyor mu?",
    "kelimeler": [
-     {"cizim": "الْقَمَرُ", "anlam": "ay", "grup": 1, "konu": "al", "dogru": "Başında ال var.", "neden": "Kelimenin sağ ucuna, yani başına bak."},
+     {"cizim": "الْقَمَرُ", "anlam": "ay", "grup": 1, "konu": "al", "dogru": "Başında ال var.", "neden": "Kelimenin sağ ucuna, yani başına bak.", "isaret": "[al:الْ]قَمَرُ"},
      {"cizim": "نُوحٌ", "anlam": "Nûh", "grup": 0, "konu": "ozel", "dogru": "Özel isim. Tenvini belirsiz yapmaz.", "neden": "Tenvine değil kelimeye bak: bu Nûh."},
-     {"cizim": "كِتَابُ اللَّهِ", "anlam": "Allah'ın kitabı", "grup": 2, "konu": "izafet", "dogru": "Kitap, “Allah” ismine bağlı.", "neden": "Bu “Allah'ın kitabı” demek. “Kitap” belirliliğini nereden alıyor?"},
-     {"cizim": "رَسُولًا", "anlam": "bir elçi", "grup": 3, "konu": "tenvin", "dogru": "Tenvin var, üç yoldan hiçbiri yok.", "neden": "Bu “elçi”. Özel isim değil, sonunda tenvin var."},
-     {"cizim": "رِيحُ يُوسُفَ", "anlam": "Yûsuf'un kokusu", "grup": 2, "konu": "izafet", "dogru": "Koku, “Yûsuf” ismine bağlı.", "neden": "İlk kelime “koku”. Belirliliğini ikinci kelimeden alıyor."}]},
+     {"cizim": "كِتَابُ اللَّهِ", "anlam": "Allah'ın kitabı", "grup": 2, "konu": "izafet", "dogru": "Kitap, “Allah” ismine bağlı.", "neden": "Bu “Allah'ın kitabı” demek. “Kitap” belirliliğini nereden alıyor?", "isaret": "كِتَابُ [al:اللَّهِ]"},
+     {"cizim": "رَسُولًا", "anlam": "bir elçi", "grup": 3, "konu": "tenvin", "dogru": "Tenvin var, üç yoldan hiçbiri yok.", "neden": "Bu “elçi”. Özel isim değil, sonunda tenvin var.", "isaret": "رَسُول[tn:ً]ا"},
+     {"cizim": "رِيحُ يُوسُفَ", "anlam": "Yûsuf'un kokusu", "grup": 2, "konu": "izafet", "dogru": "Koku, “Yûsuf” ismine bağlı.", "neden": "İlk kelime “koku”. Belirliliğini ikinci kelimeden alıyor.", "isaret": "رِيحُ [al:يُوسُفَ]"}]},
 
   {"tur": "sec", "cikis": true, "konu": "al", "dortlu": true, "sahne": {"anlam": "biri yanlış"},
    "soru": "Hangisi yanlış yazılmış?",
@@ -44,11 +49,15 @@
    "yardim": "Biri iki esreli, biri iki ötreli.",
    "dogru": "İkisi de tenvinli, ikisi de belirsiz. “Çökmüş” bir nitelik bildirir; Türkçesine “bir” konmaz."},
 
-  {"tur": "sec", "cikis": true, "konu": "semsi", "soz": true, "sahne": {"cizim": "الصَّلَاةُ", "anlam": "namaz"},
+  {"tur": "sec",
+   "cikis": true,
+   "konu": "semsi",
+   "soz": true,
+   "sahne": {"cizim": "الصَّلَاةُ", "anlam": "namaz"},
    "soru": "Nasıl okunur?",
    "secenek": [
      {"yaz": "el-salât", "neden": "Sâdın üstünde şedde var: lâm okunmaz."},
-     {"yaz": "es-salât", "dogru": true}],
+     {"yaz": "es-salât", "dogru": true, "sahne": {"cizim": "[al:ا][sessiz:ل]ص[al:َّ]لَاةُ", "anlam": "<b class=\"al\">es</b>-salât", "alt": "namaz"}}],
    "yardim": "“Abdüssamed”deki Samed ile aynı harfle başlıyor. Lâmdan sonra şedde var mı?",
    "dogru": "Sâd şemsidir: lâm okunmaz."},
 
@@ -61,7 +70,9 @@
      {"yaz": "Biri belirli, biri belirsiz", "neden": "İkisinde de tenvin var, ikisi de belirsiz."},
      {"yaz": "Cümledeki görevleri ayrı", "dogru": true}],
    "yardim": "Tenvinin üç türü de “bir adam” demekti. Türü neye göre değişiyordu?",
-   "dogru": "İkisi de “<b class=\"tn\">bir</b> adam”. Tenvinin türünü cümledeki görev belirler."}
- ],
- "son": {"sahne": {"anlam": "Ders 1 bitti", "alt": "İsim ve belirlilik"}, "soru": "Bir ismin belirli olup olmadığını artık bulabilirsin.", "metin": "Mushaftan bir sayfa aç; tenvinli beş isim, ال almış beş isim ve iki izafet bul."}
+   "dogru": "İkisi de “<b class=\"tn\">bir</b> adam”. Tenvinin türünü cümledeki görev belirler."}],
+
+ "son": {"ayet": {"ref": "Nasr, 2", "goster": ["النَّاسَ", "دِينِ", "اللَّهِ", "أَفْوَاجًا"]},
+   "soru": "Bir ismin belirli olup olmadığını artık bulabilirsin.",
+   "metin": "Nasr suresinde üçü bir arada: ال almış “insanlar”, izafetle “Allah'ın dini” ve tenvinli “akın akın”. Ders 1 bitti. Şimdi mushaftan bir sayfa aç; tenvinli beş isim, ال almış beş isim ve iki izafet bul."}
 }

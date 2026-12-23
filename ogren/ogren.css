@@ -20,8 +20,9 @@ h1:focus{outline:none}
 .tek{white-space:nowrap}
 .al{color:var(--mercan)} b.tn{color:var(--kobalt)}
 
-.ders{min-height:100vh;min-height:100dvh;display:grid;grid-template-rows:auto minmax(15.5rem,auto) 1fr}
-.sahne{min-height:min(34vh,24rem)}
+/* --s çini alanın yüksekliği: ekrandan ekrana aynı kalır, kelime ona göre ölçeklenir */
+.ders{--s:clamp(12.3rem,31vh,18.5rem);position:relative;min-height:100vh;min-height:100dvh;display:grid;grid-template-rows:auto auto 1fr}
+.sahne{min-height:var(--s)}
 
 /* üst çizgi */
 header{position:relative;display:flex;align-items:center;min-height:3.1rem;padding:env(safe-area-inset-top,0px) var(--kenar) 0;background:var(--cini)}
@@ -31,14 +32,14 @@ header{position:relative;display:flex;align-items:center;min-height:3.1rem;paddi
 .ilerleme i{display:block;height:100%;width:0;background:var(--is);transition:width .35s ease}
 
 /* çini alan */
-.sahne{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1rem;padding:.5rem var(--kenar) 1rem;background:var(--cini);text-align:center;overflow:hidden}
-.kelime{position:relative;height:min(12.5rem,30vh);max-width:100%}
+.sahne{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1rem;padding:.3rem var(--kenar) .5rem;background:var(--cini);text-align:center;overflow:hidden}
+.kelime{position:relative;height:calc(var(--s) - 4.5rem);max-width:100%}
 .kelime svg{position:relative;z-index:1;pointer-events:none;display:block;height:100%;max-width:100%;overflow:visible}
 .kelime path{fill:var(--is)}
 .kelime .p-bas path{fill:var(--mercan)}
 .kelime .p-son.tenvin path{fill:var(--kobalt)}
 .kelime.sade-renk:not(.bulundu-bas) .p-bas path{fill:var(--is)}
-.kelime .c-al{fill:var(--mercan)} .kelime .c-tn{fill:var(--kobalt)} .kelime .c-sessiz{fill:var(--is);opacity:.28}
+.kelime .c-al{fill:var(--mercan)} .kelime .c-tn{fill:var(--kobalt)} .kelime .c-sessiz{fill:var(--is);opacity:.5}
 .kelime .kay{transition:transform .45s cubic-bezier(.3,.8,.3,1)}
 .kelime .p-bas{transition:transform .45s cubic-bezier(.3,.8,.3,1),opacity .25s}
 .kelime .p-son path{transition:opacity .25s}
@@ -46,19 +47,32 @@ header{position:relative;display:flex;align-items:center;min-height:3.1rem;paddi
 .kelime.agir .p-son path{transition-duration:.6s}
 .kelime .yok{opacity:0}
 .kelime .p-bas.yok{transform:translateX(240px)}
-.anlam{min-height:1.4em;font:500 1.75rem/1.3 var(--baslik)}
+.anlam{min-height:1.4em;font:500 1.5rem/1.15 var(--baslik)}
 .anlam b{font-weight:700}
-.anlam small{display:block;font:500 1.15rem/1.3 var(--govde)}
+.anlam small{display:block;font:500 1.08rem/1.25 var(--govde)}
 /* sahnede Arapça kelime yoksa yazının kendisi baş ögedir */
 .sahne .anlam:first-child{font-size:2.2rem;font-weight:700}
 .cumle{font:500 1.75rem/1.35 var(--baslik);max-width:21rem;text-wrap:balance}
 .cumle b{font-weight:700}
 .bos{font:500 1.25rem/1.35 var(--baslik);color:#2F4A57;max-width:16rem}
-.tur{position:absolute;right:var(--kenar);bottom:.5rem;font-size:.82rem;color:#2F4A57}
-.tur.alta{position:static;align-self:flex-end}
+/* üst çizginin sağında durur, kelimeden yer almaz */
+.tur{position:absolute;top:env(safe-area-inset-top,0px);right:var(--kenar);display:flex;align-items:center;height:3.1rem;font-size:.82rem;color:#2F4A57}
 
 /* kelimenin dokunulan yerleri */
-.bolge{position:absolute;top:0;bottom:0;border:0;padding:0;background:none;border-radius:.6rem}
+.bolge{position:absolute;z-index:2;top:0;bottom:0;border:0;padding:0;background:none;border-radius:.6rem}
+.bolge.degil{outline:4px dashed var(--kehribar);outline-offset:-4px}
+/* parçalara ayrılan kelime ve harf şeridi; şeritteki yuvarlaklar kesme yeridir */
+.sozcuk{display:inline-flex;direction:rtl;font-size:5.4rem;line-height:1.7}
+.sozcuk .parca{flex:none;padding:0 .1em;border-radius:.15em}
+.sozcuk .parca+.parca{margin-right:.2em}
+.sozcuk .soran{background:var(--kagit)}
+.serit{position:relative;direction:rtl;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;margin-top:1rem;border:3px solid var(--derz);border-radius:.5rem}
+.serit .ar{display:block;padding:.1rem 0 .8rem;text-align:center;font-size:2.3rem;line-height:1.75}
+.serit .ayri{border-right:6px solid var(--yesil)}
+.kesim{position:absolute;top:-3px;bottom:-12px;width:48px;margin-right:-24px;padding:0;border:0;background:none}
+.kesim::before{content:'';position:absolute;left:50%;top:3px;bottom:12px;border-left:2px dashed var(--sis);margin-left:-1px}
+.kesim::after{content:'';position:absolute;left:50%;bottom:0;width:22px;height:22px;margin-left:-11px;border-radius:50%;border:3px solid var(--is);background:var(--kagit)}
+.kesim.degil::before{border-color:var(--kehribar)} .kesim.degil::after{border-color:var(--kehribar);background:var(--kehribar-acik)}
 
 /* ayet: yazı hep koyu, renk fosforlu kalem gibi zeminde; ince Arapça harflerde yazı rengi zor ayırt ediliyordu */
 .sahne.kagit{background:var(--kagit);border-bottom:4px solid var(--cini)}
@@ -69,9 +83,19 @@ header{position:relative;display:flex;align-items:center;min-height:3.1rem;paddi
 .ayet [class*=w],.meal [class*=w]{transition:background-color .35s ease}
 .renksiz [class*=w]:not(.acik){background-color:transparent}
 .ayet{font-size:2.15rem;line-height:2;max-width:23rem;white-space:normal;text-align:center;text-wrap:balance}
-.ayet button{border:0;padding:0 .16em .1em;margin:0;border-radius:.32em;font:inherit;line-height:1.66;min-width:2.75rem}
+.ayet button{background:none;border:0;padding:0 .16em .1em;margin:0;border-radius:.32em;font:inherit;line-height:1.66;min-width:2.75rem}
 .ayet button.dogru{outline:4px solid var(--yesil);outline-offset:0}
 .ayet button.degil{outline:4px dashed var(--kehribar);outline-offset:0}
+/* boşluğu sorulan kelime ve mealdeki yeri */
+.soz{padding:0 .16em .1em;border-radius:.32em}
+.ayet .soran{outline:3px dashed var(--is);outline-offset:-2px}
+.meal .bosluk{display:inline-block;min-width:4.6em;padding:0 .3em;border:2.5px dashed var(--sis);border-radius:.35em;text-align:center;line-height:1.3;font-weight:700}
+.meal .bosluk.soran{border-color:var(--is);background-color:var(--cini)!important}
+/* bitiş ayeti */
+.tani{background:var(--kagit);animation:tani .5s ease-out both;animation-delay:calc(.4s + var(--sira)*.45s)}
+@keyframes tani{from{background-color:transparent}}
+.alt-satir{display:flex;align-items:center;justify-content:center;gap:1.1rem}
+.goster{min-height:2.6rem;padding:0 .4rem;border:0;background:none;font-weight:500;text-decoration:underline;text-underline-offset:.2em}
 .meal{font:500 1.08rem/1.35 var(--baslik);max-width:23rem;margin-top:.35rem}
 .ref{font-size:.9rem;color:#2F4A57}
 
@@ -154,6 +178,7 @@ h1{font:700 1.6rem/1.2 var(--baslik);text-wrap:balance}
 .yuvalar li{display:grid;place-items:center;min-height:3.5rem;border:3px dashed var(--sis);border-radius:.5rem;color:var(--sis);font:700 1.2rem/1.2 var(--baslik)}
 .yuvalar .dolu{border:3px solid var(--yesil);background:var(--yesil-acik);color:var(--is)}
 .yuvalar .dolu .ar{font-size:1.9rem;line-height:1.5;font-weight:400}
+.yuvalar .dolu small{display:block;direction:ltr;margin-bottom:.15rem;font:500 1rem/1.15 var(--govde)}
 /* çekim tablosu */
 .tablo{width:100%;margin-top:.7rem;border-collapse:collapse;text-align:center}
 .tablo th,.tablo td{padding:.3rem .25rem;font-weight:500;font-size:1.08rem;line-height:1.2}
@@ -197,15 +222,17 @@ h1{font:700 1.6rem/1.2 var(--baslik);text-wrap:balance}
 .yardim+.devam:disabled{position:static}
 .devam:disabled{background:#E6ECF0;color:var(--sis);cursor:default}
 
-/* içeriği uzun ekran: çini alan yalnız başlık kadar */
-@media (max-width:819px){.ders.dar{grid-template-rows:auto 6.5rem 1fr} .dar .sahne{min-height:0}}
-/* tablo doldurma: yer tabloya kalsın, fiilin adı başlıkta */
-@media (max-width:819px){.ders.sahnesiz{grid-template-rows:auto 0 1fr} .sahnesiz .sahne{padding:0;visibility:hidden} .sahnesiz .sahne>*{display:none}}
+/* içeriği uzun ekran: çini alan yalnız başlık kadar; tablo doldururken hiç yok, fiilin adı başlıkta */
+@media (max-width:819px){
+  .ders.dar{--s:5.6rem}
+  .ders.sahnesiz .sahne{min-height:0;padding:0;visibility:hidden} .sahnesiz .sahne>*{display:none}
+}
 /* geniş ekran: kelime solda, iş sağda */
 @media (min-width:820px){
   html{font-size:19px}
   .ders{grid-template:auto 1fr / 1.15fr 1fr}
   header{grid-column:1/-1}
+  .sahne{min-height:0} .anlam{font-size:1.75rem;line-height:1.3}
   .kelime{height:min(17rem,42vh)}
   main{justify-content:center;padding:2rem 2.5rem}
   .is{margin-bottom:.6rem}
@@ -214,76 +241,111 @@ h1{font:700 1.6rem/1.2 var(--baslik);text-wrap:balance}
   .sahnesiz main{padding-top:1rem;padding-bottom:1rem} .sahnesiz .donut:empty{margin:.6rem 0 .3rem}
   .sahnesiz .tablo svg{height:2.1rem} .sahnesiz .tablo th,.sahnesiz .tablo td{padding:.12rem .25rem} .sahnesiz .tas button{min-height:2.7rem}
 }
-/* kısa telefon: çini alan küçülür ki düğme ekranda kalsın */
+/* orta boy telefon: her şey biraz sıkışır ki düğme ekranda kalsın */
+@media (max-height:820px) and (max-width:819px){
+  .ders.bitis{--s:9.4rem} .ders.dar{--s:5.2rem} .ders.ayetli{--s:0rem} .bitis .kelime{height:5.2rem}
+  main{padding-top:.8rem;padding-bottom:calc(.7rem + env(safe-area-inset-bottom,0px))} .devam{bottom:calc(.7rem + env(safe-area-inset-bottom,0px))}
+  h1{font-size:1.5rem;line-height:1.15} .pano{margin-top:.75rem} .pano.uzun button{min-height:2.9rem;padding-top:.3rem;padding-bottom:.3rem}
+  .donut{margin:.75rem 0 .55rem} .bildirim{padding:.5rem .8rem .55rem;gap:.7rem} .bildirim svg{width:2.1rem;height:2.1rem}
+  .bildirim strong{font-size:1.22rem} .bildirim span:not(.ar):not(.tek){font-size:1.04rem;line-height:1.3}
+  .ayet{font-size:1.95rem;line-height:1.9} .yuvalar{margin-top:.6rem} .yuvalar li{min-height:2.8rem} .yuvalar .dolu .ar{font-size:1.7rem;line-height:1.45}
+  .terimler div{padding:.15rem 0 .35rem} .terimler dd .ar{font-size:2.15rem;line-height:1.45} .terimler svg{height:4.1rem;margin-top:.2rem}
+  .yardim button,.yardim a{min-height:2.6rem} .tablo svg{height:2.6rem} .tablo th,.tablo td{padding:.22rem .2rem}
+}
+/* kısa telefon */
 @media (max-height:700px) and (max-width:819px){
-  .ders{grid-template-rows:auto minmax(11.4rem,auto) 1fr}
-  .sahne{min-height:0}
-  .ders.dar{grid-template-rows:auto 5.2rem 1fr}
-  .yardim button,.yardim a{min-height:2.4rem}
-  .pano.soz.dortlu button{min-height:3.6rem;padding-top:.35rem}
-  .satirlar{gap:.3rem 1.3rem}
-  .satirlar dt .ar{line-height:1.5}
-  .harfler{margin-top:.5rem}
-  .tablo{margin-top:.4rem} .tablo svg{height:2.45rem} .tablo th,.tablo td{padding:.18rem .2rem;font-size:1.02rem} .tablo thead th{font-size:1.15rem}
-  .pano.tas button{min-height:2.9rem}
-  .kelime{height:8rem}
-  .ders.bitis{grid-template-rows:auto 8.6rem 1fr}
-  .ders.dar.bitis{grid-template-rows:auto 4.2rem 1fr}
-  .ders.sahnesiz{grid-template-rows:auto 0 1fr} .sahnesiz .tablo svg{height:2.3rem}
-  .bitis .kelime{height:5.2rem}
-  .bitis .sahne{padding:.2rem var(--kenar) .5rem}
-  .terimler dd .ar{font-size:2.1rem;line-height:1.45}
-  .anlam{font-size:1.4rem;line-height:1.15}
-  .anlam small{font-size:1.05rem}
-  .terimler div{padding:.1rem 0 .3rem}
-  .ayet{font-size:1.9rem;line-height:1.9}
-  main{padding-top:.7rem;padding-bottom:calc(.6rem + env(safe-area-inset-bottom,0px))}
-  .devam{bottom:calc(.6rem + env(safe-area-inset-bottom,0px))}
-  .pano{margin-top:.7rem}
-  .pano.uzun button{min-height:2.75rem;padding-top:.25rem;padding-bottom:.25rem}
-  h1{font-size:1.5rem;line-height:1.15}
-  .sahne{padding-bottom:.5rem}
-  .donut{margin-top:.7rem}
-  .bildirim{padding:.45rem .8rem .5rem;gap:.7rem} .bildirim svg{width:2rem;height:2rem}
-  .bildirim strong{font-size:1.2rem} .bildirim span:not(.ar):not(.tek){font-size:1.02rem;line-height:1.3}
-  .donut{margin-bottom:.5rem}
-  .yuvalar{margin-top:.6rem} .yuvalar li{min-height:2.7rem} .yuvalar .dolu .ar{font-size:1.7rem;line-height:1.45}
+  .ders{--s:11.7rem} .ders.bitis{--s:8.6rem} .ders.dar.bitis{--s:4.2rem} .ders.ayetli{--s:0rem} .bitis .sahne{padding-top:.2rem}
+  main{padding-top:.7rem;padding-bottom:calc(.6rem + env(safe-area-inset-bottom,0px))} .devam{bottom:calc(.6rem + env(safe-area-inset-bottom,0px))}
+  .anlam{font-size:1.4rem} .anlam small{font-size:1.05rem} .ayet{font-size:1.9rem}
+  .pano{margin-top:.7rem} .pano.uzun button{min-height:2.75rem;padding-top:.25rem;padding-bottom:.25rem} .pano.soz.dortlu button{min-height:3.6rem;padding-top:.35rem} .pano.tas button{min-height:2.9rem}
+  .donut{margin:.7rem 0 .5rem} .bildirim{padding:.45rem .8rem .5rem} .bildirim svg{width:2rem;height:2rem} .bildirim strong{font-size:1.2rem} .bildirim span:not(.ar):not(.tek){font-size:1.02rem}
+  .yuvalar li{min-height:2.7rem} .yardim button,.yardim a{min-height:2.4rem} .harfler{margin-top:.5rem}
+  .satirlar{gap:.3rem 1.3rem} .satirlar dt .ar{line-height:1.5} .terimler div{padding:.1rem 0 .3rem} .terimler dd .ar{font-size:2.1rem}
+  .tablo{margin-top:.4rem} .tablo svg{height:2.45rem} .tablo th,.tablo td{padding:.18rem .2rem;font-size:1.02rem} .tablo thead th{font-size:1.15rem} .sahnesiz .tablo svg{height:2.3rem}
+}
+/* bitişte ayet de var: özet onun altında sık durur */
+@media (max-width:819px){
+  .ders.ayetli{--s:0rem} .ayetli .sahne{padding-top:.3rem} .ferah .sahne{padding:.8rem var(--kenar) .6rem} .ferah .ayet{font-size:2.5rem;line-height:1.8} .ayetli .yonerge{margin-top:.25rem;line-height:1.3}
+  .ayetli .terimler svg{height:3.4rem;margin-top:.1rem} .ayetli .terimler div{padding:.1rem 0 .3rem} .ayetli .terimler dd span:last-child{margin-top:.1rem} .ayetli .terimler dd .ar+span:last-child{margin-top:.45rem}
+  .ayetli .tablo{margin-top:.35rem} .ayetli .tablo svg{height:2.15rem;margin:0 auto} .ayetli .tablo th,.ayetli .tablo td{padding:.1rem .2rem .15rem}
+}
+@media (max-width:819px) and (max-height:700px){
+  .ayetli .ayet{font-size:1.7rem;line-height:1.75} .ferah .ayet{font-size:2.2rem;line-height:1.7} .ayetli h1{font-size:1.35rem} .ayetli .terimler svg{height:2.7rem} .ayetli .terimler dt{font-size:1.4rem} .ayetli .tablo svg{height:1.9rem} .ayetli .yonerge{font-size:1rem}
+  .diz{font-size:2.7rem;line-height:1.5} .pano.soz:not(.dortlu) button{min-height:3.5rem;padding-top:.35rem;padding-bottom:1.45rem} .pano.dortlu:not(.soz) button{min-height:3.7rem;padding-bottom:1.45rem} .pano.dortlu:not(.soz) .ar{font-size:1.7rem;line-height:1.35}
 }
 @media (max-width:350px){html{font-size:15px}}
+@media (max-width:400px){.ferah .ayet{font-size:2.15rem;line-height:1.75}}
+@media (min-width:820px){.ayetli .tablo svg{height:2.1rem} .ayetli .tablo th,.ayetli .tablo td{padding:.15rem .25rem}}
+/* dar telefon: “affedeceğim” gibi uzun kelimeler üçlü panoya sığsın */
+@media (max-width:400px){.pano.soz:not(.dortlu) button{font-size:1.1rem;padding-left:.1rem;padding-right:.1rem}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 
 /* işaretli kısım: yazı koyu kalır, arkasına leke konur (çini üstünde beyaz, beyaz üstünde çini) */
 svg .boya.boya{fill:var(--boya)}
 mark{display:inline-block;padding:.06em .09em .1em;margin:0 0 0 .07em;border-radius:.18em;background:var(--boya);color:inherit;line-height:.95}
 :root{--boya:var(--cini)}
-.sahne:not(.kagit),.kapak,.karo:not(.sirsiz){--boya:var(--kagit)}
+.sahne:not(.kagit),.kapak,.acilis,.karo:not(.sirsiz){--boya:var(--kagit)}
 .terimler svg{display:block;height:4.6rem;margin:.35rem auto 0;overflow:visible}
 .terimler path,.karo path,.kapak path{fill:var(--is)}
 
 /* ana sayfa: çini duvarı */
-.ana main{display:block;padding-top:calc(1.5rem + env(safe-area-inset-top,0px))}
+.ana main{display:block;padding-top:1rem}
 .duvar{max-width:68rem;margin:0 auto}
-.duvar h1{font-size:2.1rem;line-height:1.15}
-.tanit{margin-top:.35rem;font-size:1.12rem;max-width:46ch}
-.simdi{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
-.simdi a{flex:1 1 16rem;max-width:27rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:3.5rem;padding:.5rem 1.1rem;border:3px solid var(--is);border-radius:.5rem;color:inherit;text-decoration:none;font-size:1.1rem}
-.simdi .dolu{background:var(--is);color:#fff}
-.bolumler{display:grid;gap:1.7rem;margin-top:1.6rem}
-.bolumler h2{margin:0 0 .5rem;font:700 1.7rem/1.1 var(--baslik)}
+/* sıradaki tek adım */
+.acilis{display:flex;flex-direction:column;align-items:center;padding:calc(.85rem + env(safe-area-inset-top,0px)) var(--kenar) 1.35rem;background:var(--cini);text-align:center}
+.acilis path{fill:var(--is)}
+.site{align-self:flex-start;font-weight:500}
+.gorsel,.adim{width:100%;max-width:21rem;display:flex;flex-direction:column;align-items:center}
+.gorsel>svg{display:block;height:8.6rem;max-width:100%;margin-top:.4rem;overflow:visible}
+.gorsel .buyuk{font-size:6.2rem;line-height:1.6;margin:-.1rem 0 -.2rem} .gorsel .uzunca{font-size:4.6rem}
+.karsilik{margin:.1rem 0 .55rem;font-size:1.2rem;line-height:1.1;font-weight:500}
+.acilis h1{font-size:2.3rem;line-height:1.1}
+.adim h1+p{margin-top:.4rem;font-size:1.12rem;line-height:1.35;max-width:19rem;text-wrap:balance}
+.git{display:grid;place-items:center;width:100%;min-height:3.5rem;margin-top:1rem;border-radius:.5rem;background:var(--is);color:#fff;font-weight:700;font-size:1.2rem;text-decoration:none}
+.kucuk{margin-top:.55rem}
+/* parça başına bir kare: dolu bitti, yarı dolu yarıda */
+.kareler{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;width:100%;margin-top:.4rem}
+.kareler i{display:block;height:.55rem;border-radius:2px;background:var(--cini-koyu)}
+.kareler .b{background:var(--is)} .kareler .y{background:linear-gradient(90deg,var(--is) 50%,var(--cini-koyu) 50%)}
+.adim .kareler{margin-top:.8rem} .adim .kareler i{height:.7rem}
+/* tazelenecek konular */
+.uclu{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:.4rem;width:100%;margin:.5rem 0 .7rem;padding:0;list-style:none;direction:rtl}
+.uclu li{min-width:0} .uclu .ar{display:block;font-size:2.5rem;line-height:1.75}
+.uclu small{display:block;direction:ltr;font-size:1rem;font-weight:500;line-height:1.2}
+.uclu small .ar,.yan b .ar{display:inline;font-size:1.3em;line-height:1}
+.yan{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:3.7rem;max-width:27rem;padding:.5rem 1rem;border:3px solid var(--is);border-radius:.5rem;color:inherit;text-decoration:none;line-height:1.25}
+.yan b{display:block;font-size:1.15rem} .yan>.ar{font-size:2rem;line-height:1.5}
+.ozet{max-width:27rem;margin-bottom:.8rem;border-bottom:3px solid var(--derz)}
+.ozet summary{display:flex;justify-content:space-between;align-items:center;min-height:3.2rem;cursor:pointer;font-weight:700;font-size:1.1rem;list-style:none}
+.ozet summary::-webkit-details-marker{display:none}
+.ozet summary svg{width:1.4rem;height:1.4rem;transition:transform .2s} .ozet[open] summary svg{transform:rotate(180deg)}
+.ozet h3{margin:.6rem 0 0;font:500 1.05rem/1.3 var(--govde);color:var(--sis)} .ozet .terimler{margin:0 0 .6rem} .ozet dt{font-size:1.4rem}
+.bolumler{display:grid;gap:1.4rem}
+.yan+.bolumler,.ozet+.bolumler{margin-top:1.1rem}
+.bolumler section{scroll-margin-top:.6rem}
+.baslik{display:flex;justify-content:space-between;align-items:center;min-height:2.75rem;margin-bottom:.3rem}
+.baslik a{display:inline-flex;align-items:center;gap:.25rem;min-height:2.75rem;color:inherit;font-weight:500;text-underline-offset:.2em} .baslik svg{width:1.2rem;height:1.2rem}
+.isaret{margin:-.2rem 0 .7rem;line-height:1.3}
+.bolumler h2{margin:0;font:700 1.7rem/1.1 var(--baslik)}
 .karolar{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:3px;margin:0;list-style:none;background:var(--derz);border-radius:.5rem;overflow:hidden}
 .karolar li{display:grid}
 .karo{display:flex;flex-direction:column;min-width:0;padding:.7rem .8rem .8rem;background:var(--cini);color:inherit;text-decoration:none}
 .karo.sirsiz{background:var(--kagit)}
 .karo:focus-visible{outline-offset:-5px}
 .karo svg{display:block;width:100%;height:5.2rem;margin-bottom:.3rem;overflow:visible}
+.karo.burada{box-shadow:inset 0 0 0 4px var(--is)}
 .karo strong{font:700 1.3rem/1.15 var(--baslik)}
 .anlami{margin-top:.1rem;font-size:1.02rem;line-height:1.25}
 .durumu{margin-top:auto;padding-top:.45rem;font-size:.95rem;font-weight:500;line-height:1.2}
 .sirsiz .durumu{font-weight:400;text-decoration:underline;text-underline-offset:.2em}
-.cizgi{display:block;height:4px;margin-top:.35rem;background:var(--cini-koyu)}
-.cizgi i{display:block;height:100%;background:var(--is)}
+.yolda{margin-top:.9rem;font-size:1.02rem;line-height:1.35;color:var(--sis)}
 .not{margin-top:1.3rem;color:var(--sis);font-size:.95rem}
 .not a{color:inherit;text-underline-offset:.2em}
+.yolda+.not{margin-top:.8rem}
+.yedek{display:flex;gap:1.6rem}
+.yedek button,.yedek label{display:inline-flex;align-items:center;min-height:2.75rem;padding:0;border:0;background:none;font-weight:700;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+.yedek input{position:absolute;opacity:0;width:1px;height:1px} .yedek label:focus-within{outline:3px solid var(--is);outline-offset:3px}
+.yedek-sonuc:not(:empty){margin-top:.3rem;max-width:60ch}
 
 /* dersin kendi sayfası */
 .ust{background:var(--cini);padding-top:env(safe-area-inset-top,0px)}
@@ -306,11 +368,19 @@ mark{display:inline-block;padding:.06em .09em .1em;margin:0 0 0 .07em;border-rad
 .parcalar .bitti{color:var(--yesil);font-weight:700}
 .parcalar li>*>.ar{font-size:2.1rem;line-height:1.7}
 @media (min-width:820px){
-  .ana main{padding:2.6rem 2.5rem}
-  .duvar h1{font-size:2.6rem}
-  .bolumler{grid-template-columns:3fr 2fr;gap:1.4rem;margin-top:1.8rem}
+  .ana main{padding:1.6rem 2.5rem 2.6rem}
+  /* kelime solda, sıradaki adım yanında */
+  .acilis{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 3rem;padding:1rem max(2.5rem,calc((100vw - 68rem)/2)) 2rem} .site{grid-column:1/-1;text-align:left}
+  .gorsel{justify-self:end} .adim{align-items:flex-start;text-align:left} .gorsel>svg{height:11rem} .gorsel .buyuk{font-size:7.4rem} .gorsel .uzunca{font-size:5.4rem}
+  .bolumler{grid-template-columns:3fr 2fr} .baslik a{display:none}
   .karolar{grid-template-columns:repeat(3,1fr)}
   .bolumler section:last-child .karolar{grid-template-columns:repeat(2,1fr)}
   .karo{padding:.9rem 1rem 1rem}
   .karo svg{height:7rem}
 }
+
+/* basıldığı an belli olsun */
+.pano button:not(.dogru):not(.degil):not(.cevap):not([aria-pressed=true]):active,a.karo:active,.tak:active{background-color:var(--cini-koyu)}
+.serit .kesim:active::after,.sahne .bolge:active{background:var(--cini-koyu)}
+.kagit .ayet button:not(.acik):active{background-color:var(--cini)}
+.devam:not(:disabled):active,.git:active{background-color:#2C4066}

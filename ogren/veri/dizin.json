@@ -1,28 +1,29 @@
-{"bolumler": [
+{"yolda": "Ders 11, 12 ve 13 hazırlanıyor: fiil kalıpları, mansûb ve meczûm, ikil.",
+ "bolumler": [
  {"ad": "İsim", "dersler": [
-  {"no": 1, "ad": "Belirlilik", "cizim": "[ek:الْ]كِتَابُ", "anlam": "kitap", "pdf": "ders1-isim-belirlilik.pdf", "parcalar": [
-   {"id": "ders1-tur", "ad": "Üç tür kelime", "yaz": "كَلِمَة"},
-   {"id": "ders1-tenvin", "ad": "Tenvin", "yaz": "رَجُلٌ"},
-   {"id": "ders1-al", "ad": "ال takısı", "yaz": "الْكِتَابُ"},
-   {"id": "ders1-ozel", "ad": "Özel isim", "yaz": "يُوسُف"},
-   {"id": "ders1-semsi", "ad": "Şemsi ve kameri", "yaz": "الشَّمْسُ"},
-   {"id": "ders1-izafet", "ad": "İzafet", "yaz": "رَسُولُ اللَّهِ"},
+  {"no": 1, "ad": "Belirlilik", "cizim": "[ek:الْ]كِتَابُ", "anlam": "kitap", "karsi": "bir kitap", "pdf": "ders1-isim-belirlilik.pdf", "parcalar": [
+   {"id": "ders1-tur", "konu": "tur", "ad": "Üç tür kelime", "yaz": "كَلِمَة"},
+   {"id": "ders1-tenvin", "konu": "tenvin", "ad": "Tenvin", "yaz": "رَجُلٌ"},
+   {"id": "ders1-al", "konu": "al", "ad": "ال takısı", "yaz": "الْكِتَابُ"},
+   {"id": "ders1-ozel", "konu": "ozel", "ad": "Özel isim", "yaz": "يُوسُف"},
+   {"id": "ders1-semsi", "konu": "semsi", "ad": "Şemsi ve kameri", "yaz": "الشَّمْسُ"},
+   {"id": "ders1-izafet", "konu": "izafet", "ad": "İzafet", "yaz": "رَسُولُ اللَّهِ"},
    {"id": "ders1-karisik", "ad": "Karışık", "yaz": "؟"}]},
-  {"no": 2, "ad": "Cinsiyet", "cizim": "كَاتِبَ[ek:ة]", "anlam": "kadın kâtip", "pdf": "ders2-isim-cinsiyet.pdf"},
-  {"no": 3, "ad": "Sayı", "cizim": "كَاتِب[ek:ُونَ]", "anlam": "kâtipler", "pdf": "ders3-isim-sayi.pdf"},
-  {"no": 4, "ad": "Zamir ve işaret", "cizim": "كِتَابُ[ek:هُمْ]", "anlam": "onların kitabı", "pdf": "ders4-cogul-zamirler.pdf"},
-  {"no": 5, "ad": "İ'râb", "cizim": "الْكِتَاب[ek:ُ]", "anlam": "kitap", "pdf": "ders5-irab.pdf"},
-  {"no": 6, "ad": "Sıfat ve haber", "cizim": "كِتَابٌ [ek:كَبِيرٌ]", "anlam": "büyük bir kitap", "pdf": "ders6-tekrar-sifat.pdf"}]},
+  {"no": 2, "ad": "Cinsiyet", "cizim": "كَاتِبَ[ek:ة]", "anlam": "kadın kâtip", "karsi": "kâtip", "pdf": "ders2-isim-cinsiyet.pdf"},
+  {"no": 3, "ad": "Sayı", "cizim": "كَاتِب[ek:ُونَ]", "anlam": "kâtipler", "karsi": "iki kâtip", "pdf": "ders3-isim-sayi.pdf"},
+  {"no": 4, "ad": "Zamir ve işaret", "cizim": "كِتَابُ[ek:هُمْ]", "anlam": "onların kitabı", "karsi": "bu kitap", "pdf": "ders4-cogul-zamirler.pdf"},
+  {"no": 5, "ad": "İ'râb", "cizim": "الْكِتَاب[ek:ُ]", "anlam": "kitap", "karsi": "kitabı, kitabın", "pdf": "ders5-irab.pdf"},
+  {"no": 6, "ad": "Sıfat ve haber", "cizim": "كِتَابٌ [ek:كَبِيرٌ]", "anlam": "büyük bir kitap", "karsi": "kitap büyük", "pdf": "ders6-tekrar-sifat.pdf"}]},
  {"ad": "Fiil", "dersler": [
-  {"no": 7, "ad": "Mâzî", "cizim": "كَتَبْ[ek:تُ]", "anlam": "yazdım", "pdf": "ders7-fiil-mazi.pdf"},
-  {"no": 8, "ad": "Mâzî, çoğul", "cizim": "كَتَب[ek:ُوا]", "anlam": "yazdılar", "pdf": "ders8-mazi-cogul.pdf"},
-  {"no": 9, "ad": "Muzâri", "cizim": "[ek:يَ]كْتُبُ", "anlam": "yazıyor", "pdf": "ders9-muzari.pdf", "once": 7, "parcalar": [
-   {"ad": "Baştaki harf", "yaz": "أَكْتُبُ", "id": "ders9-bas"},
-   {"id": "ders9-kur", "ad": "Yazdı, yazıyor", "yaz": "يَكْتُبُ"},
-   {"id": "ders9-bes", "ad": "Beş tekil çekim", "yaz": "تَكْتُبِينَ"},
-   {"id": "ders9-tef", "ad": "O mu, sen mi?", "yaz": "تَكْتُبُ"},
-   {"id": "ders9-sin", "ad": "Yazacak", "yaz": "سَيَكْتُبُ"},
-   {"id": "ders9-orta", "ad": "Orta hareke", "yaz": "يَدْخُلُ"},
+  {"no": 7, "ad": "Mâzî", "cizim": "كَتَبْ[ek:تُ]", "anlam": "yazdım", "karsi": "yazdı", "pdf": "ders7-fiil-mazi.pdf"},
+  {"no": 8, "ad": "Mâzî, çoğul", "cizim": "كَتَب[ek:ُوا]", "anlam": "yazdılar", "karsi": "yazmadılar", "pdf": "ders8-mazi-cogul.pdf"},
+  {"no": 9, "ad": "Muzâri", "cizim": "[ek:يَ]كْتُبُ", "anlam": "yazıyor", "karsi": "yazıyorum", "pdf": "ders9-muzari.pdf", "once": 7, "parcalar": [
+   {"ad": "Baştaki harf", "yaz": "أَكْتُبُ", "id": "ders9-bas", "konu": "onek"},
+   {"id": "ders9-kur", "konu": "muzari", "ad": "Yazdı, yazıyor", "yaz": "يَكْتُبُ"},
+   {"id": "ders9-bes", "konu": "cekim", "ad": "Beş tekil çekim", "yaz": "تَكْتُبِينَ"},
+   {"id": "ders9-tef", "konu": "tef", "ad": "O mu, sen mi?", "yaz": "تَكْتُبُ"},
+   {"id": "ders9-sin", "konu": "gelecek", "ad": "Yazacak", "yaz": "سَيَكْتُبُ"},
+   {"id": "ders9-orta", "konu": "orta", "ad": "Orta hareke", "yaz": "يَدْخُلُ"},
    {"id": "ders9-karisik", "ad": "Karışık", "yaz": "؟"}]},
-  {"no": 10, "ad": "Muzâri, çoğul", "cizim": "[ek:يَ]كْتُب[ek:ُونَ]", "anlam": "yazıyorlar", "pdf": "ders10-muzari-cogul.pdf"}]}
+  {"no": 10, "ad": "Muzâri, çoğul", "cizim": "[ek:يَ]كْتُب[ek:ُونَ]", "anlam": "yazıyorlar", "karsi": "yazmıyorlar", "pdf": "ders10-muzari-cogul.pdf"}]}
 ]}

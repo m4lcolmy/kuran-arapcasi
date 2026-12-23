@@ -59,9 +59,11 @@
      {"yaz": "بَيْتٌ", "alt": "bir ev", "neden": "Ev bir nesne: isim."},
      {"yaz": "بَعَثَ", "alt": "gönderdi", "neden": "Bu yapılan bir iş: fiil."}],
    "yardim": "Hangisinin anlamı tek başına yarım kalıyor?",
-   "dogru": "“Üzerinde” tek başına yarım kalır, kelimeleri bağlar: harf."}
- ],
- "son": {"sahne": {"cizim": "كَلِمَة", "anlam": "kelime"}, "soru": "Üç tür kelimeyi bitirdin.", "metin": "Aklında kalsın:",
+   "dogru": "“Üzerinde” tek başına yarım kalır, kelimeleri bağlar: harf."}],
+
+ "son": {"ayet": {"ref": "Fâtiha, 5", "goster": ["نَعْبُدُ", "نَسْتَعِينُ"]},
+   "soru": "Üç tür kelimeyi bitirdin.",
+   "metin": "Namazda okuduğun bu ayette işaretli iki kelime fiil: “kulluk ederiz”, “yardım dileriz”.",
    "satirlar": [
      {"yaz": "رَجُلٌ", "anlam": "bir adam", "ad": "İsim", "tanim": "kişi, yer, nesne, kavram"},
      {"yaz": "قَالَ", "anlam": "dedi", "ad": "Fiil", "tanim": "iş, oluş, hareket"},

@@ -87,9 +87,11 @@
      {"yaz": "رَبُّ", "neden": "Arapçada önce tamlanan gelir. Bu “Rabbi” demek."},
      {"yaz": "الْعَالَمِينَ", "dogru": true}],
    "yardim": "Türkçede başta olan, Arapçada sonra gelir.",
-   "dogru": "Tamlayan sonra gelir. Çevirirken ikinci kelimeden başla."}
- ],
- "son": {"sahne": {"cizim": "رَسُولُ [al:اللَّهِ]", "anlam": "<b class=\"al\">Allah'ın</b> elçisi"}, "soru": "İzafeti bitirdin.", "metin": "Aklında kalsın:",
+   "dogru": "Tamlayan sonra gelir. Çevirirken ikinci kelimeden başla."}],
+
+ "son": {"ayet": {"ref": "Felak, 1", "goster": ["بِرَبِّ", "الْفَلَقِ"]},
+   "soru": "İzafeti bitirdin.",
+   "metin": "Felak suresinde bir izafet: önce “Rabbi”, sonra “sabahın”.",
    "satirlar": [
      {"yaz": "رَسُولٌ", "anlam": "<b class=\"tn\">bir</b> elçi", "ad": "Belirsiz", "tanim": "tenvin var"},
      {"yaz": "رَسُولُ اللَّهِ", "anlam": "<b class=\"al\">Allah'ın</b> elçisi", "ad": "Belirli", "tanim": "belirli bir isme bağlı"}]}

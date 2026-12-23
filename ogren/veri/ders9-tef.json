@@ -87,10 +87,10 @@
      {"yaz": "yazıyor", "dogru": true, "sahne": {"cizim": "هِيَ [ek:تَ]كْتُبُ", "anlam": "o yazıyor"}},
      {"yaz": "yazıyorsun", "neden": "Öndeki zamir “o”."}],
    "yardim": "Öndeki zamir kimi söylüyor?",
-   "dogru": "Zamir “o (kadın)” olduğu için: yazıyor."}
- ],
- "son": {"sahne": {"cizim": "[ek:تَ]كْتُبُ", "anlam": "yazıyor, yazıyorsun"},
+   "dogru": "Zamir “o (kadın)” olduğu için: yazıyor."}],
+
+ "son": {"ayet": {"ref": "Mâide, 116", "goster": ["تَعْلَمُ"]},
    "soru": "O mu, sen mi: bitirdin.",
-   "metin": "Aklında kalsın: aynı fiil, bağlam ayırır.",
+   "metin": "Îsâ Allah’a sesleniyor, demek ki tâ burada “sen”.",
    "tablo": {"satir": [["Söz ediliyor", {"cizim": "هِيَ [ek:تَ]كْتُبُ", "anlam": "o (kadın) yazıyor"}], ["Sesleniliyor", {"cizim": "أَنْتَ [ek:تَ]كْتُبُ", "anlam": "sen yazıyorsun"}]]}}
 }

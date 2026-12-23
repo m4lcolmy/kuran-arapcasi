@@ -76,9 +76,11 @@
      {"yaz": "kitâbin", "dogru": true},
      {"yaz": "kitâben", "neden": "“-en” iki üstündür, harfin üstünde durur."}],
    "yardim": "Çift çizgi harfin altında.",
-   "dogru": "Altta çift çizgi iki esredir: “-in”."}
- ],
- "son": {"sahne": {"cizim": "رَجُل[tn:ٌ]", "anlam": "<b class=\"tn\">bir</b> adam", "alt": "belirsiz"}, "soru": "Tenvini bitirdin.", "metin": "Aklında kalsın: üçü de “<b class=\"tn\">bir</b> adam”.",
+   "dogru": "Altta çift çizgi iki esredir: “-in”."}],
+
+ "son": {"ayet": {"ref": "Kâria, 11", "goster": ["نَارٌ", "حَامِيَةٌ"]},
+   "soru": "Tenvini bitirdin.",
+   "metin": "Kâria suresi iki tenvinle biter: ikisi de iki ötre.",
    "satirlar": [
      {"yaz": "رَجُلٌ", "anlam": "racul<b class=\"tn\">un</b>", "ad": "İki ötre"},
      {"yaz": "رَجُلًا", "anlam": "racul<b class=\"tn\">en</b>", "ad": "İki üstün"},

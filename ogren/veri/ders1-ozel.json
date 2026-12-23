@@ -55,12 +55,15 @@
    "yardim": "Biri “Allah”. Öbürünü bu parçanın başında görmüştün: Tâlût, tı harfiyle başlar.",
    "dogru": "“Allah” ve “Tâlût”: ikisi de tek bir varlığın adı, ikisi de belirli."},
 
-  {"tur": "sec", "cikis": true, "gizli": true, "sahne": {"anlam": "belirli", "alt": "hangisi belli"},
+  {"tur": "sec",
+   "cikis": true,
+   "gizli": true,
+   "sahne": {"anlam": "belirli", "alt": "hangisi belli"},
    "soru": "Hangisi belirli?",
    "secenek": [
      {"yaz": "رَجُلٌ", "alt": "bir adam", "neden": "Özel isim değil, tenvini var: “<b class=\"tn\">bir</b> adam”."},
      {"yaz": "بَيْتٌ", "alt": "bir ev", "neden": "Özel isim değil, tenvini var: “<b class=\"tn\">bir</b> ev”."},
-     {"yaz": "نُوحٌ", "alt": "Nûh", "dogru": true}],
+     {"yaz": "نُوحٌ", "alt": "Nûh", "dogru": true, "sahne": {"cizim": "نُوح[tn:ٌ]", "anlam": "Nûh", "alt": "tenvinli ama belirli"}}],
    "yardim": "Üçünde de tenvin var. Hangisi özel isim?",
    "dogru": "Üçü de tenvinli ama yalnız Nûh özel isim."},
 
@@ -71,9 +74,11 @@
      {"yaz": "Tenvini olmadığı için", "neden": "Tenvinin olmaması ismi tek başına belirli yapmaz."},
      {"yaz": "Sonunda ötre olduğu için", "neden": "Sondaki hareke cümledeki görevi gösterir, belirliliği değil."}],
    "yardim": "Tenvini olan Nûh da belirliydi. Ortak yanları ne?",
-   "dogru": "Tek bir varlığın adı olduğu için belirli."}
- ],
- "son": {"sahne": {"cizim": "يُوسُف", "anlam": "Yûsuf", "alt": "belirli"}, "soru": "Özel ismi bitirdin.", "metin": "Aklında kalsın: ikisi de tenvinli.",
+   "dogru": "Tek bir varlığın adı olduğu için belirli."}],
+
+ "son": {"ayet": {"ref": "Âl-i İmrân, 31", "goster": ["وَاللَّهُ"]},
+   "soru": "Özel ismi bitirdin.",
+   "metin": "“Allah” özel isim, belirli. Ardından gelen iki kelime ise tenvinli.",
    "satirlar": [
      {"yaz": "مُحَمَّدٌ", "anlam": "Muhammed", "ad": "Belirli", "tanim": "özel isim"},
      {"yaz": "رَسُولٌ", "anlam": "<b class=\"tn\">bir</b> elçi", "ad": "Belirsiz", "tanim": "özel isim değil"}]}
