@@ -7,6 +7,12 @@ Kur'an'ı Arapçasından anlamaya yönelik, Türkçe dilbilgisi dersleri. Her de
 
 Sunumu açmak için bağlantıya tıklamanız yeterli. Boşluk tuşu ilerletir, ← geri alır, F tam ekran yapar.
 
+## Etkileşimli dersler
+
+**[Öğrenmeye başla](https://m4lcolmy.github.io/kuran-arapcasi/ogren/)**: dersleri telefonda, tek başınıza, deneyerek öğrenmek için. Önce kavram kısaca anlatılır, sonra sorularla denenir ve ayette bulunur. Biten konular aralıklı olarak yeniden sorulur.
+
+Üyelik yoktur; ilerlemeniz yalnız kendi tarayıcınızda durur. Şu an Ders 1 hazır, diğer dersler sırayla ekleniyor.
+
 ## Dersler
 
 | Ders | Konu | Sunum | PDF |

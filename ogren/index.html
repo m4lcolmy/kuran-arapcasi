@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#C5E3DF">
+<title>Kur'an Arapçası öğren</title>
+<meta name="description" content="Kur'an'ı Arapçasından anlamak için adım adım, deneyerek dilbilgisi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Alegreya+Sans:wght@400;500;700&family=Scheherazade+New:wght@400;700&display=swap">
+<link rel="stylesheet" href="ogren.css">
+</head>
+<body class="giris">
+<section class="kapak"></section>
+<main>
+  <div class="ic">
+    <a class="tekrar" href="ders.html?tekrar" hidden></a>
+    <div class="dersler"></div>
+    <p class="not">İlerlemen yalnız bu tarayıcıda durur; tarayıcı verisini silersen kaybolur.</p>
+  </div>
+</main>
+<noscript>Bu dersler için tarayıcınızda JavaScript açık olmalı.</noscript>
+<script src="kayit.js"></script>
+<script>
+(function(){
+'use strict';
+const $=s=>document.querySelector(s), ar=(t,c='ar')=>t.replace(/[\u0600-\u06FF]+(?:\s+[\u0600-\u06FF]+)*/g,m=>`<span class="${c}" lang="ar">${m}</span>`);
+fetch('veri/dizin.json').then(r=>r.json()).then(z=>{
+  const k=Kayit.oku().parca, hepsi=z.dersler.flatMap(d=>d.parcalar.map(p=>({...p,ders:d})));
+  const yarim=p=>k[p.id]&&k[p.id].adim>0, bitti=p=>k[p.id]&&k[p.id].bitti;
+  // sıradaki: yarım kalan parça, yoksa bitmemiş ilk parça
+  const s=hepsi.find(p=>yarim(p)&&!bitti(p))||hepsi.find(p=>!bitti(p)), g=s||hepsi[0];
+  $('.kapak').innerHTML=`<h1>Kur'an Arapçası</h1><p class="ar buyuk" lang="ar">${g.yaz}</p>`+(s
+    ?`<p class="ne">${ar(s.baslik)}</p><a class="devam" href="ders.html?p=${s.id}">${yarim(s)?'Kaldığın yerden devam et':'Başla'}</a>`
+    :`<p class="ne">Bütün parçaları bitirdin</p>`);
+  const t=Kayit.bugun().length;
+  if(t){ const e=$('.tekrar'); e.hidden=false; e.textContent=`Bugün tekrar: ${t} soru`; }
+  $('.dersler').innerHTML=z.dersler.map(d=>`<h2>${d.ad}: ${d.baslik}</h2><ol>${d.parcalar.map(p=>`<li><a href="ders.html?p=${p.id}"${p===(s&&d.parcalar.find(x=>x.id===s.id))?' class="simdi"':''}><span class="ad">${ar(p.baslik)}${bitti(p)?'<small class="bitti">Bitti</small>':yarim(p)?'<small>Yarım kaldı</small>':''}</span><span class="ar" lang="ar">${p.yaz}</span></a></li>`).join('')}</ol>`).join('')+'<p class="not">Ders 2–10 hazırlanıyor.</p>';
+}).catch(()=>{ $('.kapak').innerHTML='<h1>Sayfa açılamadı.</h1><p>Bağlantını kontrol edip sayfayı yenile.</p>'; });
+// geri tuşuyla dönünce ilerleme tazelensin
+addEventListener('pageshow',e=>{ if(e.persisted) location.reload(); });
+})();
+</script>
+</body>
+</html>

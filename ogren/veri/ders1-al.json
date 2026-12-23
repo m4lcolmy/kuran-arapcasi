@@ -1,0 +1,103 @@
+{
+ "id": "ders1-al", "konu": "al", "ders": "Ders 1", "baslik": "ال takısı",
+ "adimlar": [
+  {"tur": "sec", "ad": "belirli", "uzun": true,
+   "sahne": {"cumle": "Kapıya <b class=\"tn\">bir adam</b> geldi, <b class=\"al\">adam</b> selam verdi."},
+   "soru": "İkinci “<b class=\"al\">adam</b>” kim?",
+   "secenek": [
+     {"yaz": "Kapıya gelen adam", "dogru": true},
+     {"yaz": "Herhangi bir adam", "neden": "O adamdan az önce söz edildi."}],
+   "yardim": "Cümleyi baştan oku. Virgülden sonra yeni bir adam mı geliyor?",
+   "dogru": "Hangi <b class=\"al\">adam</b> olduğu belli: buna <b>belirli</b> denir. “<b class=\"tn\">Bir adam</b>” ise <b>belirsizdir</b>.",
+   "cevap": "Kapıya gelen adam. Hangisi olduğu belli olan isme <b>belirli</b>, “bir adam” gibisine <b>belirsiz</b> denir."},
+
+  {"tur": "anlat", "kelime": "kitab", "ad": "kitap", "bicim": "sade", "son": "un",
+   "soru": "Arapçada “<b class=\"tn\">bir</b>” kelimenin sonundadır.",
+   "metin": "Arapça sağdan sola okunur, kelimenin sonu soldadır. Oradaki çift harekeye <b class=\"tn\">tenvin</b> denir; “<b class=\"tn\">bir</b>” anlamını o verir."},
+
+  {"tur": "cevir", "kelime": "karye", "ad": "kasaba",
+   "soru": "Peki kasaba belirli olursa?",
+   "yonerge": "İki anlama da dokun, kelimede neyin değiştiğini izle."},
+
+  {"tur": "dokun", "kelime": "karye", "ad": "kasaba",
+   "soru": "Değişen iki yere dokun.",
+   "once": {"yaz": "قَرْيَةٌ", "anlam": "<b class=\"tn\">bir</b> kasaba", "etiket": "Önceki hâli"},
+   "govde": "Burası aynı kaldı. Kelimenin iki ucuna bak.",
+   "bas": "Başına ال geldi.",
+   "son": "Sondaki çift hareke teke indi.",
+   "yardim": "Aşağıdaki önceki hâliyle karşılaştır. Biri sağ uçta, biri sol uçta.",
+   "dogru": "Sağda, başa ال geldi. Solda, sondaki tenvin gitti.",
+   "cevap": "Sağda, başa ال geldi. Solda, sondaki çift hareke teke indi."},
+
+  {"tur": "anlat", "kelime": "karye", "ad": "kasaba", "bicim": "al", "son": "u", "once": {"bicim": "sade", "son": "un"}, "oynat": "Değişimi göster",
+   "soru": "<b class=\"al\">ال</b> gelir, <b class=\"tn\">tenvin</b> gider.",
+   "metin": "ال ismi <b>belirli</b> yapar: hangisi olduğu bellidir. ال ile tenvin aynı isimde bir arada bulunmaz."},
+
+  {"tur": "kur", "kelime": "kitab", "ad": "kitap", "harf": "ب",
+   "soru": "Bu kelimeyi belirli yap.",
+   "yonerge": "“<b class=\"tn\">Bir</b> kitap” değil, hangisi olduğu belli olan kitap.",
+   "tak": "Başına ال tak",
+   "sonsoru": "Şimdi sonunu seç.",
+   "yardim": "Belirli isimde başta ال olur, sonda tenvin olmaz.",
+   "ipucu": {"un": "Başta ال var. Sondaki çift harekeye bak: ikisi bir arada olur mu?",
+             "in": "Bu da tenvin, yalnız altta. ال gelince tenvinin hiçbir türü kalmaz."},
+   "dogru": "Başta ال, sonda tek hareke. Artık belirli.",
+   "cevap": "Başa ال gelir, sondaki çift hareke teke iner."},
+
+  {"tur": "sec", "sahne": {"kelime": "bakara", "bicim": "sade", "son": "un", "ad": "inek"},
+   "soru": "Bunun belirli hâli hangisi?",
+   "secenek": [
+     {"yaz": "الْبَقَرَةُ", "dogru": true, "sahne": {"kelime": "bakara", "bicim": "al", "son": "u", "ad": "inek"}},
+     {"yaz": "الْبَقَرَةٌ", "neden": "ال gelmiş ama tenvin duruyor. İkisi aynı isimde olmaz."},
+     {"yaz": "بَقَرَةٌ", "neden": "Bu hâlâ “<b class=\"tn\">bir</b> inek” demek. Başında ال yok."}],
+   "yardim": "Önce başa bak: ال var mı? Sonra sona bak: tenvin gitmiş mi?",
+   "dogru": "Başta ال, sonda tek hareke.",
+   "cevap": "Başta ال olan ve sonunda tek hareke kalan kelime."},
+
+  {"tur": "sec", "incele": true,
+   "soru": "Hangisi yanlış yazılmış?",
+   "yonerge": "Birine dokun, yukarıda büyüsün.",
+   "secenek": [
+     {"yaz": "بَيْتٌ", "neden": "Bu doğru yazılmış: ال yok, tenvin var. Belirsiz bir isim.", "sahne": {"kelime": "beyt", "bicim": "sade", "son": "un", "ad": "ev"}},
+     {"yaz": "الْمَلِكٌ", "dogru": true, "sahne": {"kelime": "melik", "bicim": "al", "son": "un"}, "sonra": {"kelime": "melik", "bicim": "al", "son": "u", "ad": "hükümdar"}},
+     {"yaz": "الْقَمَرُ", "neden": "Bu doğru yazılmış: ال var, tenvin yok. Belirli bir isim.", "sahne": {"kelime": "kamer", "bicim": "al", "son": "u", "ad": "ay"}}],
+   "yardim": "Her kelimenin iki ucuna bak. Başta ال, sonda tenvin aynı anda varsa yazım yanlıştır.",
+   "dogru": "Hem ال hem tenvin vardı. Yukarıda düzeldi.",
+   "cevap": "Bunda hem ال hem tenvin vardı. Yukarıda düzeldi."},
+
+  {"tur": "ayet",
+   "soru": "Ayette ال almış iki isim var. İkisine de dokun.",
+   "yonerge": "Aynı renkteki Arapça ve Türkçe birbirinin karşılığıdır.",
+   "ref": "A'râf, 163",
+   "hedef": ["الْقَرْيَةِ", "الْبَحْرِ"],
+   "bulundu": {"الْقَرْيَةِ": "Bu “kasaba”.", "الْبَحْرِ": "Bu “deniz”."},
+   "ipucu": {"الَّتِي": "Bu “ki” diye bağlayan bir kelime. Buradaki ال sonradan takılmadı, kelimenin kendi parçasıdır.", "*": "Bunun başında ال yok. Kelimelerin sağ ucuna bak."},
+   "yardim": "Mealdeki “kasaba” ve “deniz” kelimelerinin renklerini ayette ara.",
+   "dogru": "“Kasaba” ve “deniz”: başta ال, sonda tenvin yok. Sonları esre; nedeni Ders 5'te.",
+   "cevap": "“Kasaba” ve “deniz”: başta ال, sonda tenvin yok. Sonları esre; nedeni Ders 5'te."},
+
+  {"tur": "sec", "cikis": true, "sahne": {"kelime": "kalb", "bicim": "sade", "son": "un", "ad": "kalp"},
+   "soru": "Bunun belirli hâli hangisi?",
+   "secenek": [
+     {"yaz": "قَلْبُ", "neden": "Tenvin gitmiş ama ال gelmemiş. Tenvinin olmaması ismi tek başına belirli yapmaz."},
+     {"yaz": "الْقَلْبٌ", "neden": "ال gelmiş ama tenvin duruyor."},
+     {"yaz": "الْقَلْبُ", "dogru": true, "sahne": {"kelime": "kalb", "bicim": "al", "son": "u", "ad": "kalp"}}],
+   "yardim": "İki şey birden olmalı: biri başta, biri sonda.",
+   "dogru": "ال geldi, tenvin gitti.",
+   "cevap": "Başta ال olan ve sonunda tek hareke kalan kelime."},
+
+  {"tur": "sec", "cikis": true, "sahne": {"anlam": "<b class=\"tn\">bir</b> kul"},
+   "soru": "“<b class=\"tn\">Bir</b> kul” hangisi?",
+   "secenek": [
+     {"yaz": "عَبْدٌ", "dogru": true, "sahne": {"kelime": "abd", "bicim": "sade", "son": "un", "ad": "kul"}},
+     {"yaz": "الْعَبْدُ", "neden": "Bunda ال var: hangi kul olduğu belli."},
+     {"yaz": "الْعَبْدٌ", "neden": "Bu yazım yanlış: ال ile tenvin bir arada."}],
+   "yardim": "“<b class=\"tn\">Bir</b>” anlamını kelimenin neresi veriyordu?",
+   "dogru": "ال yok, tenvin var: belirsiz.",
+   "cevap": "“<b class=\"tn\">Bir</b>” anlamını sondaki tenvin verir, başta da ال bulunmaz."}
+ ],
+ "son": {"sahne": {"kelime": "karye", "bicim": "al", "son": "u", "ad": "kasaba"}, "soru": "ال takısını bitirdin.", "metin": "Aklında kalsın:",
+   "satirlar": [
+     {"yaz": "قَرْيَةٌ", "anlam": "<b class=\"tn\">bir</b> kasaba", "ad": "Belirsiz", "tanim": "tenvin var"},
+     {"yaz": "الْقَرْيَةُ", "anlam": "kasaba", "ad": "Belirli", "tanim": "ال var, tenvin yok"}]}
+}

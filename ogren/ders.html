@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#C5E3DF">
+<title>Kur'an Arapçası öğren</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Alegreya+Sans:wght@400;500;700&family=Scheherazade+New:wght@400;700&display=swap">
+<link rel="stylesheet" href="ogren.css">
+</head>
+<body>
+<div class="ders">
+  <header>
+    <button class="geri" type="button" aria-label="Önceki ekran">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <p class="yer"></p>
+    <div class="ilerleme" role="progressbar" aria-label="Bu parçada ilerleme" aria-valuemin="0"><i></i></div>
+  </header>
+  <section class="sahne" aria-label="Kelime"></section>
+  <main>
+    <div class="is"></div>
+    <div class="alt">
+      <div class="donut" role="status" aria-live="polite"></div>
+      <button class="devam" type="button" disabled>Devam</button>
+    </div>
+  </main>
+</div>
+<noscript>Bu ders için tarayıcınızda JavaScript açık olmalı.</noscript>
+<script src="kayit.js"></script>
+<script src="ogren.js"></script>
+</body>
+</html>

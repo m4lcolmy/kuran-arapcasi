@@ -1,0 +1,200 @@
+/* Etkileşimli dersler. Üstte çini alan: kelime orada durur ve öğrencinin yaptığına göre değişir. Altta çalışma alanı.
+   Renk bilgi taşır: mercan = ال ve belirlilik, kobalt = tenvin ve "bir". İkisi başka hiçbir şeyde kullanılmaz. */
+:root{
+  --cini:#C5E3DF; --cini-koyu:#9CCBC5; --is:#14203A; --sis:#50607A; --kagit:#FFFFFF; --derz:#D3DEE4;
+  --mercan:#B02C1A; --kobalt:#0A4CC0; --yesil:#0C6B50; --yesil-acik:#DDF1EA;
+  --baslik:'Alegreya','Iowan Old Style',Georgia,serif;
+  --govde:'Alegreya Sans','Segoe UI',system-ui,sans-serif;
+  --arap:'Scheherazade New','Scheherazade','Amiri','Noto Naskh Arabic','Geeza Pro',serif;
+  --kenar:max(1.25rem,env(safe-area-inset-left,0px));
+}
+*,*::before,*::after{box-sizing:border-box}
+html{font-size:17px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--kagit);color:var(--is);font:400 1rem/1.45 var(--govde)}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+p,h1{margin:0}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--is);outline-offset:3px}
+h1:focus{outline:none}
+.ar{font-family:var(--arap);direction:rtl;unicode-bidi:isolate;font-size:1.4em;line-height:1;white-space:nowrap}
+.tek{white-space:nowrap}
+.al{color:var(--mercan)} b.tn{color:var(--kobalt)}
+
+.ders{min-height:100vh;min-height:100dvh;display:grid;grid-template-rows:auto minmax(15.5rem,auto) 1fr}
+.sahne{min-height:min(42vh,24rem)}
+
+/* üst çizgi */
+header{position:relative;display:flex;align-items:center;min-height:3.1rem;padding:0 var(--kenar);background:var(--cini)}
+.geri{display:grid;place-items:center;width:2.75rem;height:2.75rem;margin-left:-.75rem;border:0;background:none}
+.yer{font-weight:500}
+.ilerleme{position:absolute;inset:auto 0 0;height:4px;background:var(--cini-koyu)}
+.ilerleme i{display:block;height:100%;width:0;background:var(--is);transition:width .35s ease}
+
+/* çini alan */
+.sahne{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1rem;padding:.5rem var(--kenar) 1rem;background:var(--cini);text-align:center;overflow:hidden}
+.kelime{position:relative;height:min(12.5rem,30vh);max-width:100%}
+.kelime svg{position:relative;z-index:1;pointer-events:none;display:block;height:100%;max-width:100%;overflow:visible}
+.kelime path{fill:var(--is)}
+.kelime .p-bas path{fill:var(--mercan)}
+.kelime .p-son.tenvin path{fill:var(--kobalt)}
+.kelime.sade-renk:not(.bulundu-bas) .p-bas path{fill:var(--is)}
+.vurgu{fill:var(--kagit)}
+.kelime .c-al{fill:var(--mercan)} .kelime .c-tn{fill:var(--kobalt)} .kelime .c-sessiz{fill:var(--is);opacity:.28}
+.kelime .kay{transition:transform .45s cubic-bezier(.3,.8,.3,1)}
+.kelime .p-bas{transition:transform .45s cubic-bezier(.3,.8,.3,1),opacity .25s}
+.kelime .p-son path{transition:opacity .25s}
+.kelime.agir .kay,.kelime.agir .p-bas{transition-duration:1.1s}
+.kelime.agir .p-son path{transition-duration:.6s}
+.kelime .yok{opacity:0}
+.kelime .p-bas.yok{transform:translateX(240px)}
+.anlam{min-height:1.4em;font:500 1.75rem/1.3 var(--baslik)}
+.anlam b{font-weight:700}
+.anlam small{display:block;font:500 1.15rem/1.3 var(--govde)}
+/* sahnede Arapça kelime yoksa yazının kendisi baş ögedir */
+.sahne .anlam:first-child{font-size:2.2rem;font-weight:700}
+.cumle{font:500 1.75rem/1.35 var(--baslik);max-width:21rem;text-wrap:balance}
+.cumle b{font-weight:700}
+.bos{font:500 1.25rem/1.35 var(--baslik);color:#2F4A57;max-width:16rem}
+.tur{position:absolute;right:var(--kenar);bottom:.5rem;font-size:.82rem;color:#2F4A57}
+
+/* kelimenin dokunulan yerleri */
+.bolge{position:absolute;top:0;bottom:0;border:0;padding:0;background:none;border-radius:.6rem}
+
+/* ayet: yazı hep koyu, renk fosforlu kalem gibi zeminde; ince Arapça harflerde yazı rengi zor ayırt ediliyordu */
+.sahne.kagit{background:var(--kagit);border-bottom:4px solid var(--cini)}
+.w1{--fosfor:#FFE34D} .w2{--fosfor:#D3BBFF} .w3{--fosfor:#FFBE7D} .w4{--fosfor:#A3E896} .w5{--fosfor:#FFA9D0}
+.w6{--fosfor:#93D5FF} .w7{--fosfor:#7FE3D2} .w8{--fosfor:#D5D98A} .w9{--fosfor:#DDBBA4}
+.ayet [class*=w],.meal [class*=w]{background:var(--fosfor)}
+.meal [class*=w]{padding:.02em .12em;border-radius:.28em}
+.ayet{font-size:2.15rem;line-height:2;max-width:23rem;white-space:normal;text-align:center;text-wrap:balance}
+.ayet button{border:0;padding:0 .16em .1em;margin:0;border-radius:.32em;font:inherit;line-height:1.66;min-width:2.75rem}
+.ayet button.dogru{outline:3px solid var(--is);outline-offset:-1px}
+.ayet button.degil{outline:2px dashed var(--is);outline-offset:-3px}
+.meal{font:500 1.08rem/1.35 var(--baslik);max-width:23rem;margin-top:.35rem}
+.ref{font-size:.9rem;color:#2F4A57}
+
+/* çalışma alanı */
+main{display:flex;flex-direction:column;padding:1.2rem var(--kenar) calc(1rem + env(safe-area-inset-bottom,0px));background:var(--kagit)}
+.is{flex:1;width:100%;max-width:27rem;margin:0 auto}
+h1{font:700 1.6rem/1.2 var(--baslik);text-wrap:balance}
+.yonerge{margin-top:.35rem;font-size:1.05rem}
+.kural-metin{margin-top:.6rem;font-size:1.15rem;max-width:30ch}
+
+/* seçenekler: aralarında yalnız derz olan çini panosu */
+.pano{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:3px;margin-top:1rem;padding:3px;background:var(--derz);border-radius:.5rem;overflow:hidden}
+.pano button{position:relative;min-width:0;min-height:5.4rem;padding:.2rem .3rem 1.6rem;border:0;background:var(--kagit);font-weight:500}
+.pano button:focus-visible{outline-offset:-4px}
+.pano .ar{display:block;font-size:2.05rem;line-height:1.75}
+.pano.soz button{min-height:3.6rem;padding:.4rem;font:500 1.25rem/1.2 var(--baslik)}
+.pano.uzun{grid-auto-flow:row}
+.pano.uzun button{display:flex;justify-content:space-between;align-items:center;min-height:3.5rem;padding:.4rem 1rem;font-size:1.15rem;text-align:left;gap:.8rem}
+.pano.uzun .durum{position:static}
+.pano.son button{padding-bottom:1.9rem}
+.pano.son .ar{font-size:2.5rem;line-height:1.55}
+.pano button[aria-pressed=true]{background:var(--is);color:#fff}
+.pano button[aria-pressed=true] b{color:inherit}
+.pano button.dogru{background:var(--yesil-acik)}
+.pano button.degil{color:var(--sis);background:repeating-linear-gradient(135deg,#fff 0 7px,#F1F5F7 7px 9px)}
+.pano .durum{position:absolute;inset:auto 0 .35rem;font-size:.86rem;font-weight:700}
+.pano .dogru .durum{color:var(--yesil)}
+.tak[aria-disabled=true]{color:var(--sis);cursor:default}
+.tak{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;min-height:4rem;margin-top:1rem;border:3px solid var(--derz);border-radius:.5rem;background:var(--kagit);font-weight:700;font-size:1.15rem}
+
+.pano small{display:block;margin:-.1rem 0 .35rem;font:400 .95rem/1.2 var(--govde)}
+.pano.dortlu{grid-auto-flow:row;grid-template-columns:1fr 1fr}
+.pano.dortlu button{min-height:4.4rem}
+.pano.dortlu .ar{font-size:1.85rem;line-height:1.6}
+.pano.soz .ar{display:inline;font-size:1.3em;line-height:1}
+.pano.soz.dortlu button{min-height:3.7rem}
+.pano.soz button{padding-bottom:1.2rem;padding-top:.8rem}
+.pano.uzun .ar{display:inline;font-size:1.9rem;line-height:1.5}
+.sayi{margin-top:.5rem;color:var(--sis);font-size:.95rem}
+.diz{display:flex;gap:.6rem;font-size:3.2rem;line-height:1.7}
+.bos-yuva{width:5.5rem;border:3px dashed var(--is);border-radius:.5rem}
+.harfler{display:grid;grid-template-columns:auto 1fr;gap:.5rem 1rem;align-items:center;margin:.8rem 0 0}
+.harfler dt{font:700 1.4rem/1.2 var(--baslik)}
+.harfler dd{margin:0;direction:rtl;display:flex;flex-wrap:wrap;gap:0 .55rem;font-family:var(--arap);font-size:1.75rem;line-height:1.55}
+
+/* geri bildirim ve devam */
+.alt{display:contents}
+.donut,.devam{align-self:center;max-width:27rem}
+.donut{width:100%;max-width:27rem;margin:1rem 0 .7rem}
+.donut{min-height:4.4rem;font-size:1.05rem;line-height:1.4}
+.donut strong{color:var(--yesil)}
+.donut .olmadi strong{color:var(--is)}
+.yardim{display:flex;justify-content:space-between;align-self:center;width:100%;max-width:27rem;margin-bottom:.3rem}
+.yardim button,.yardim a{display:inline-flex;align-items:center;color:inherit;min-height:2.75rem;padding:0 .2rem;border:0;background:none;text-decoration:underline;text-underline-offset:.2em;font-weight:500}
+
+/* Arapça kelime ve anlamı: her çift kendi satırında */
+.satirlar{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:.35rem 1.3rem;margin:.5rem 0 0}
+.satirlar dt{text-align:right}
+.satirlar dt .ar{font-size:2.3rem;line-height:1.6}
+.satirlar dd{margin:0;font:500 1.35rem/1.2 var(--baslik)}
+.terimler{margin:.5rem 0 0}
+.terimler div{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.3rem 0 .5rem}
+.terimler div+div{border-top:3px solid var(--derz)}
+.terimler dt{font:700 1.6rem/1.2 var(--baslik)}
+.terimler small{display:block;margin-top:.1rem;font:400 1.05rem/1.3 var(--govde)}
+.terimler dd{flex:none;margin:0;text-align:center}
+.terimler dd .ar{display:block;font-size:2.3rem;line-height:1.5}
+.terimler dd span:last-child{display:block;margin-top:.2rem;font:500 1.1rem/1.2 var(--govde)}
+.satirlar small{display:block;font:400 .95rem/1.3 var(--govde);color:var(--sis)}
+.devam{position:sticky;bottom:calc(1rem + env(safe-area-inset-bottom,0px));width:100%;min-height:3.3rem;border:0;border-radius:.5rem;background:var(--is);color:#fff;font-weight:700;font-size:1.1rem}
+.devam:disabled{background:#E6ECF0;color:var(--sis);cursor:default}
+
+/* geniş ekran: kelime solda, iş sağda */
+@media (min-width:820px){
+  html{font-size:19px}
+  .ders{grid-template:auto 1fr / 1.15fr 1fr}
+  header{grid-column:1/-1}
+  .kelime{height:min(17rem,42vh)}
+  main{justify-content:center;padding:2rem 2.5rem}
+  .is{flex:none;margin-bottom:1.4rem}
+}
+/* kısa telefon: çini alan küçülür ki düğme ekranda kalsın */
+@media (max-height:700px) and (max-width:819px){
+  .ders{grid-template-rows:auto minmax(13.2rem,auto) 1fr}
+  .sahne{min-height:0}
+  .ders.dar{grid-template-rows:auto 6.5rem 1fr}
+  .satirlar{gap:.3rem 1.3rem}
+  .satirlar dt .ar{line-height:1.5}
+  .harfler{margin-top:.5rem}
+  .kelime{height:8rem}
+  .ders.bitis{grid-template-rows:auto 8.6rem 1fr}
+  .bitis .kelime{height:5.2rem}
+  .bitis .sahne{padding:.2rem var(--kenar) .5rem}
+  .terimler dd .ar{font-size:2.1rem;line-height:1.45}
+  .anlam{font-size:1.4rem;line-height:1.15}
+  .anlam small{font-size:1.05rem}
+  .terimler div{padding:.1rem 0 .3rem}
+  .ayet{font-size:1.9rem;line-height:1.9}
+  main{padding-top:.7rem;padding-bottom:calc(.6rem + env(safe-area-inset-bottom,0px))}
+  .devam{bottom:calc(.6rem + env(safe-area-inset-bottom,0px))}
+  .pano{margin-top:.7rem}
+  .pano.uzun button{min-height:2.9rem}
+  .donut{min-height:3.2rem;margin-top:.7rem}
+}
+@media (max-width:350px){html{font-size:15px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* giriş sayfası */
+.kapak{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:58vh;padding:1.2rem var(--kenar) 1.6rem;background:var(--cini);text-align:center}
+.kapak h1{font-size:1.3rem}
+.kapak .buyuk{font-size:min(6.6rem,27vw);line-height:1.75}
+.kapak .ne{font:500 1.75rem/1.2 var(--baslik)}
+.kapak .devam{position:static;display:grid;place-items:center;max-width:20rem;margin-top:1.1rem;text-decoration:none}
+.giris main{display:block}
+.ic{width:100%;max-width:34rem;margin:0 auto}
+.tekrar{display:grid;place-items:center;min-height:3.3rem;margin-bottom:1.4rem;border:3px solid var(--is);border-radius:.5rem;color:inherit;font-weight:700;font-size:1.1rem;text-decoration:none}
+.dersler h2{margin:0 0 .3rem;font:700 1.35rem/1.25 var(--baslik)}
+.dersler ol{margin:0;padding:0;list-style:none}
+.dersler li+li{border-top:3px solid var(--derz)}
+.dersler li a{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:4rem;color:inherit;text-decoration:none}
+.dersler .ad{font-weight:500;font-size:1.15rem}
+.dersler .ad .ar{font-size:1.3em}
+.dersler .simdi .ad{font-weight:700}
+.dersler small{display:block;font:400 .92rem/1.3 var(--govde);color:var(--sis)}
+.dersler .bitti{color:var(--yesil);font-weight:700}
+.dersler a>.ar{font-size:2.1rem;line-height:1.7}
+.not{margin-top:1.3rem;color:var(--sis);font-size:.95rem}
+@media (min-width:820px){.kapak{min-height:50vh}}

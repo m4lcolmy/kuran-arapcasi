@@ -1,0 +1,86 @@
+{
+ "id": "ders1-tenvin", "konu": "tenvin", "ders": "Ders 1", "baslik": "Tenvin",
+ "adimlar": [
+  {"tur": "sec", "uzun": true, "sahne": {"cumle": "Kapıya <b class=\"tn\">bir adam</b> geldi."},
+   "soru": "Gelen adamın hangi adam olduğu belli mi?",
+   "secenek": [
+     {"yaz": "Evet, belli", "neden": "Cümle yalnız “bir adam” diyor. Kim olduğunu söylemiyor."},
+     {"yaz": "Hayır, herhangi biri olabilir", "dogru": true}],
+   "yardim": "Cümle adamın kim olduğunu söylüyor mu?",
+   "dogru": "Hangisi olduğu belli olmayan isme <b>belirsiz</b> denir. Türkçede bunu “<b class=\"tn\">bir</b>” gösterir."},
+
+  {"tur": "anlat", "sahne": {"cizim": "رَجُل[tn:ٌ]", "anlam": "<b class=\"tn\">bir</b> adam", "alt": "racul<b class=\"tn\">un</b>"},
+   "soru": "Arapçada “<b class=\"tn\">bir</b>” yerine <b class=\"tn\">tenvin</b> gelir.",
+   "metin": "Tenvin, ismin sonundaki çift harekedir; “n” sesiyle okunur. Arapça sağdan sola yazılır, yani kelimenin sonu soldadır."},
+
+  {"tur": "cevir",
+   "soru": "Üç tenvinin üçüne de dokun.",
+   "yonerge": "Yazılış ve okunuş değişiyor. Anlam değişiyor mu?",
+   "haller": [
+     {"dugme": "racul<b class=\"tn\">un</b>", "sahne": {"cizim": "رَجُل[tn:ٌ]", "anlam": "<b class=\"tn\">bir</b> adam", "alt": "iki ötre"}},
+     {"dugme": "racul<b class=\"tn\">en</b>", "sahne": {"cizim": "رَجُل[tn:ً]ا", "anlam": "<b class=\"tn\">bir</b> adam", "alt": "iki üstün"}},
+     {"dugme": "racul<b class=\"tn\">in</b>", "sahne": {"cizim": "رَجُل[tn:ٍ]", "anlam": "<b class=\"tn\">bir</b> adam", "alt": "iki esre"}}]},
+
+  {"tur": "anlat", "sahne": {"cizim": "رَجُل[tn:ً]ا", "anlam": "<b class=\"tn\">bir</b> adam", "alt": "racul<b class=\"tn\">en</b>"},
+   "soru": "Üçü de “<b class=\"tn\">bir</b> adam” demektir.",
+   "metin": "Hangisinin geleceğini kelimenin cümledeki görevi belirler; onu Ders 5'te göreceğiz. İki üstünde sona çoğu zaman bir elif eklenir, okunmaz."},
+
+  {"tur": "sec", "sahne": {"cizim": "رَسُول[tn:ً]ا", "anlam": "<b class=\"tn\">bir</b> elçi"},
+   "soru": "Nasıl okunur?", "soz": true,
+   "secenek": [
+     {"yaz": "resûlun", "neden": "“-un” iki ötredir, harfin üstünde kıvrık durur. Buradaki çift çizgi."},
+     {"yaz": "resûlin", "neden": "“-in” iki esredir, harfin altında durur. Buradaki üstte."},
+     {"yaz": "resûlen", "dogru": true}],
+   "yardim": "Çift çizgi harfin üstünde mi, altında mı?",
+   "dogru": "Üstte çift çizgi iki üstündür: “-en”. Sondaki elif okunmaz."},
+
+  {"tur": "sec", "sahne": {"anlam": "tenvin", "alt": "sondaki çift hareke"},
+   "soru": "Hangisinde tenvin var?",
+   "secenek": [
+     {"yaz": "رَجُلِ", "neden": "Burada tek esre var. Tenvin çifttir."},
+     {"yaz": "رَجُلٍ", "dogru": true},
+     {"yaz": "رَجُلُ", "neden": "Burada tek ötre var. Tenvin çifttir."}],
+   "yardim": "Kelimelerin sol ucuna bak: hareke tek mi, çift mi?",
+   "dogru": "Altta çift çizgi: iki esre, “raculin”."},
+
+  {"tur": "ayet", "ref": "Yûnus, 2",
+   "soru": "Ayette tenvinli iki isim var. İkisine de dokun.",
+   "yonerge": "Aynı renkteki Arapça ve Türkçe birbirinin karşılığıdır.",
+   "hedef": ["عَجَبًا", "رَجُلٍ"],
+   "bulundu": {"عَجَبًا": "Bu “şaşılacak bir şey”.", "رَجُلٍ": "Bu “bir adam”."},
+   "ipucu": {"*": "Bunun sonunda çift hareke yok. Kelimelerin sol ucuna bak."},
+   "yardim": "Mealde “bir” geçen iki yere bak, renklerini ayette ara.",
+   "dogru": "“Şaşılacak <b class=\"tn\">bir</b> şey” ve “<b class=\"tn\">bir</b> adam”: ikisi de belirsiz."},
+
+  {"tur": "ayet", "ref": "Furkân, 8",
+   "soru": "Burada da tenvinli iki kelime var.",
+   "hedef": ["رَجُلًا", "مَّسْحُورًا"],
+   "bulundu": {"رَجُلًا": "Bu “bir adam”.", "مَّسْحُورًا": "Bu “büyülenmiş”."},
+   "ipucu": {"*": "Bunun sonunda çift hareke yok. Kelimelerin sol ucuna bak."},
+   "yardim": "İkisi yan yana ve ikisi de iki üstünlü.",
+   "dogru": "Aynı “bir adam” burada iki üstünlü. Tenvinin türü değişti, anlamı değişmedi."},
+
+  {"tur": "sec", "cikis": true, "sahne": {"anlam": "<b class=\"tn\">bir</b> kasaba"},
+   "soru": "“<b class=\"tn\">Bir</b> kasaba” hangisi?",
+   "secenek": [
+     {"yaz": "قَرْيَةً", "dogru": true, "sahne": {"cizim": "قَرْيَة[tn:ً]", "anlam": "<b class=\"tn\">bir</b> kasaba", "alt": "karyeten"}},
+     {"yaz": "قَرْيَةُ", "neden": "Sonunda tek ötre var. Tenvin çifttir."},
+     {"yaz": "قَرْيَةِ", "neden": "Sonunda tek esre var. Tenvin çifttir."}],
+   "yardim": "“<b class=\"tn\">Bir</b>” anlamını sondaki çift hareke verir.",
+   "dogru": "İki üstün de tenvindir."},
+
+  {"tur": "sec", "cikis": true, "sahne": {"cizim": "كِتَاب[tn:ٍ]", "anlam": "<b class=\"tn\">bir</b> kitap"},
+   "soru": "Nasıl okunur?", "soz": true,
+   "secenek": [
+     {"yaz": "kitâbun", "neden": "“-un” iki ötredir, harfin üstünde kıvrık durur."},
+     {"yaz": "kitâbin", "dogru": true},
+     {"yaz": "kitâben", "neden": "“-en” iki üstündür, harfin üstünde durur."}],
+   "yardim": "Çift çizgi harfin altında.",
+   "dogru": "Altta çift çizgi iki esredir: “-in”."}
+ ],
+ "son": {"sahne": {"cizim": "رَجُل[tn:ٌ]", "anlam": "<b class=\"tn\">bir</b> adam", "alt": "belirsiz"}, "soru": "Tenvini bitirdin.", "metin": "Aklında kalsın: üçü de “<b class=\"tn\">bir</b> adam”.",
+   "satirlar": [
+     {"yaz": "رَجُلٌ", "anlam": "racul<b class=\"tn\">un</b>", "ad": "İki ötre"},
+     {"yaz": "رَجُلًا", "anlam": "racul<b class=\"tn\">en</b>", "ad": "İki üstün"},
+     {"yaz": "رَجُلٍ", "anlam": "racul<b class=\"tn\">in</b>", "ad": "İki esre"}]}
+}

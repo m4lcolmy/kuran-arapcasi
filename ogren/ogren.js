@@ -1,0 +1,347 @@
+/* Etkileşimli ders oynatıcısı. Bir parça = veri/<id>.json içindeki adımlar; her adımın türü aşağıdaki TUR tablosunda.
+   Büyük kelimeler veri/kelimeler.json'dan çizilir (araclar/ogren-kelime.py), ayetler veri/ayetler.json'dan gelir (araclar/ogren-ayet.py).
+   ders.html?p=<id> bir parçayı, ders.html?tekrar o günün tekrar sorularını açar. */
+(function(){
+'use strict';
+const $=s=>document.querySelector(s);
+const sahne=$('.sahne'), is=$('.is'), donut=$('.donut'), devam=$('.devam'), geri=$('.geri');
+const AR=/[\u0600-\u06FF]+(?:\s+[\u0600-\u06FF]+)*/g;
+// Arapçayı kendi yazı tipi ve yönüyle sarar; “el-şems” gibi tireli okunuşlar satır sonunda bölünmez
+const ar=t=>t.replace(AR,m=>`<span class="ar" lang="ar">${m}</span>`).replace(/“[^”<>\s]*-[^”<>\s]*”/g,m=>`<span class="tek">${m}</span>`);
+const el=(tag,cls,html)=>{const e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; if(tag==='button') e.type='button'; return e;};
+const ISARET={un:'ٌ',in:'ٍ',u:'ُ'}, ISARET_AD={un:'iki ötre',in:'iki esre',u:'tek ötre'};
+
+let K, D, A, B, Z;                      // kelimeler, ders, ayetler, tekrar bankası, dizin
+let no=0, tur=0;                        // adım numarası, ekran sayacı (eski zamanlayıcıları durdurur)
+let ilerle=null;                        // ekran kendi içinde ilerliyorsa "Devam" bunu çalıştırır
+let konular={}, ek=0;                   // bu oturumda sorulan konular (true = hepsi iyi), sona eklenen soru sayısı
+const tekrar=new URLSearchParams(location.search).has('tekrar');
+const karistir=l=>{ l=[...l]; for(let i=l.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [l[i],l[j]]=[l[j],l[i]]; } return l; };
+const soruAl=konu=>{ const q=B[konu][Kayit.siradaki(konu,B[konu].length)]; return {...q,tur:'sec',konu,cikis:true,secenek:karistir(q.secenek)}; };
+
+// ------------------------------------------------------------------ büyük kelime
+// ال Türkçede ayrı bir kelimeyle söylenmez ("o" ya da "bu" değildir); anlamın altında ne bildirdiği yazar
+function anlam(o){ return !o.ad?'':o.bicim==='al'?`${o.ad}<small class="al">hangisi belli</small>`:`<span><b class="tn">bir</b> ${o.ad}</span><small>hangisi belli değil</small>`; }
+function kelimeKur(o){
+  const v=K.kelimeler[o.kelime], W=v.al.w, H=K.alt-K.ust;
+  const kutu=el('div','kelime'), sozu=el('p','anlam');
+  const g=(b,c)=>`<g class="b-${b}"><path d="${v[b].govde}"/>${['un','in','u'].map(s=>`<g class="p-son ${s==='u'?'':'tenvin'}" data-s="${s}"><path d="${v[b].son[s]}"/></g>`).join('')}</g>`;
+  kutu.innerHTML=`<svg viewBox="0 ${K.ust} ${W} ${H}" role="img"><g class="kay">${g('sade')}${g('al')}<g class="p-bas"><path d="${v.al.bas}"/></g></g></svg>`;
+  const svg=kutu.firstChild, kay=svg.querySelector('.kay'), bas=svg.querySelector('.p-bas');
+  const api={kutu,sozu,v,W,
+    goster(n){
+      const al=n.bicim==='al';
+      // iki biçimin sol ucu ortak: ال gelirken gövde yerinde kalır, kelime bütün olarak ortalanır
+      kay.style.transform=`translateX(${al?0:(W-v.sade.w)/2}px)`;
+      bas.classList.toggle('yok',!al);
+      svg.querySelector('.b-al').style.display=al?'':'none';
+      svg.querySelector('.b-sade').style.display=al?'none':'';
+      svg.querySelectorAll('.p-son path').forEach(p=>p.classList.toggle('yok',p.parentNode.dataset.s!==n.son));
+      sozu.innerHTML=anlam(n);
+      svg.setAttribute('aria-label',(al?'ال takılı':'ال yok')+', sonunda '+(ISARET_AD[n.son]||'hareke yok')+(n.ad?': '+(al?'':'bir ')+n.ad:''));
+    }};
+  api.goster(o);
+  return api;
+}
+// hazır çizim: veri dosyasındaki "cizim" yazımı (araclar/ogren-kelime.py'de açıklı)
+function cizimKur(o){
+  const c=K.cizimler[o.cizim], kutu=el('div','kelime');
+  kutu.innerHTML=`<svg viewBox="0 ${K.ust} ${c.w} ${K.alt-K.ust}" role="img" aria-label="${c.metin}" lang="ar">${Object.entries(c.parca).map(([p,d])=>`<path class="c-${p}" d="${d}"/>`).join('')}</svg>`;
+  return kutu;
+}
+const anlamYaz=o=>el('p','anlam',(o.anlam?`<span>${ar(o.anlam)}</span>`:'')+(o.alt?`<small>${ar(o.alt)}</small>`:''));
+function sahneKur(o,etiket){
+  sahne.replaceChildren(); sahne.classList.remove('kagit');
+  let k=null;
+  if(o&&o.kelime){ k=kelimeKur(o); sahne.append(k.kutu,k.sozu); }
+  else if(o&&o.cizim) sahne.append(cizimKur(o),anlamYaz(o));
+  else if(o&&o.anlam){ sahne.append(anlamYaz(o)); return null; }
+  else if(o&&o.cumle){ sahne.append(el('p','cumle',o.cumle)); return null; }
+  if(etiket!==false) sahne.append(el('p','tur','Alıştırma örneği'));
+  return k;
+}
+
+// ------------------------------------------------------------------ geri bildirim
+// Arapça kelime ve anlamı, her çift kendi satırında
+function satirlar(l){
+  // satır bir terimi öğretiyorsa (ad) asıl bilgi odur: terim önde ve büyük, Arapça örnek karşısında
+  if(l[0].ad) return el('dl','terimler',l.map(x=>`<div><dt>${x.ad}${x.tanim?`<small>${ar(x.tanim)}</small>`:''}</dt><dd>${ar(x.yaz)}<span>${ar(x.anlam)}</span></dd></div>`).join(''));
+  const d=el('dl','satirlar');
+  for(const x of l) d.append(el('dt','',ar(x.yaz)),el('dd','',ar(x.anlam)+(x.etiket?`<small>${ar(x.etiket)}</small>`:'')));
+  return d;
+}
+function soruYaz(a){
+  is.replaceChildren(el('h1','',ar(a.soru)));
+  is.firstChild.tabIndex=-1;
+  if(a.yonerge) is.append(el('p','yonerge',ar(a.yonerge)));
+  if(a.ornekler) is.append(satirlar(a.ornekler));
+}
+function bildir(baslik,cls,metin){ donut.innerHTML=`<p class="${cls}"><strong>${baslik}</strong> ${ar(metin)}</p>`; gorunsun(); }
+// uzun ekranda geri bildirim sabit düğmenin arkasında kalmasın
+function gorunsun(){ requestAnimationFrame(()=>{ const f=donut.getBoundingClientRect().bottom-devam.getBoundingClientRect().top; if(f>0&&donut.firstChild) scrollBy({top:f+8,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}); }); }
+function hazir(yazi){ devam.innerHTML=ar(yazi||'Devam'); devam.disabled=false; }
+// bir sorunun gidişi: yanlışlar, ipucu, cevabı gösterme. coz() ekranı çözülmüş hâline getirir.
+function gidis(a,coz){
+  document.querySelectorAll('.yardim').forEach(y=>y.remove());
+  let yanlis=0, ipucu=false, bitti=false;
+  const y=el('div','yardim'), i=el('button','','İpucu'), c=el('button','','Cevabı göster');
+  const kapat=(ornek,gosterildi)=>{
+    bitti=true; y.remove(); hazir();
+    if(!ornek) return;
+    const konu=a.konu||D.konu, ilk=yanlis===0&&!gosterildi, iyi=ilk&&!ipucu;
+    Kayit.yaz(k=>{ k.cevap.push({parca:D.id,konu,ornek,ilk,ipucu,gosterildi:!!gosterildi,gun:Kayit.tarih()}); k.cevap=k.cevap.slice(-500); });
+    if(tekrar&&!a.ek&&(!(konu in konular)||!iyi)) Kayit.tekrarCevabi(konu,iyi);
+    if(!a.ek) konular[konu]=(konular[konu]!==false)&&iyi;
+    // yapılamayan konu, bitirmeden önce başka bir örnekle bir kez daha gelir
+    if(!iyi&&!a.ek&&ek<3){ ek++; D.adimlar.push({...soruAl(konu),ek:true}); }
+  };
+  const g={
+    get bitti(){return bitti;},
+    yanlis(metin){ yanlis++; bildir('Olmadı.','olmadi',metin); },
+    dogru(ornek){ bildir('Doğru.','',a.dogru); kapat(ornek); }};
+  i.onclick=()=>{ ipucu=true; bildir('İpucu.','olmadi',a.yardim); };
+  c.onclick=()=>{ const o=coz(); bildir('Cevap.','olmadi',a.cevap||a.dogru); kapat(a.cikis&&o,true); devam.focus({preventScroll:true}); };
+  y.append(i,c); donut.after(y);
+  return g;
+}
+const isaretle=(b,ok,yazi)=>{ b.classList.remove('degil'); b.classList.add(ok?'dogru':'degil'); let d=b.querySelector('.durum'); if(!d) b.append(d=el('span','durum')); d.textContent=yazi||(ok?'Doğru':'Olmadı'); };
+
+// ------------------------------------------------------------------ adım türleri
+const TUR={
+  // kavramı anlatır; "once" varsa öğrenci düğmeye basınca kelime o hâlden bu hâle iki adımda geçer:
+  // önce ال gelir (tenvin hâlâ durur), sonra tenvin gider. Kendiliğinden oynamaz: göz metindeyken kaçırılır.
+  anlat(a){
+    if(a.sahne){
+      sahneKur(a.sahne,!!a.sahne.cizim);
+      if(a.metin) is.append(el('p','kural-metin',ar(a.metin)));
+      if(a.satirlar) is.append(satirlar(a.satirlar));
+      if(a.harfler) is.append(el('dl','harfler',a.harfler.map(h=>`<dt>${h.ad}</dt><dd lang="ar">${h.harf.split(' ').map(x=>`<span>${x}</span>`).join(' ')}</dd>`).join('')));
+      hazir(); return;
+    }
+    const son={kelime:a.kelime,ad:a.ad,bicim:a.bicim,son:a.son}, k=sahneKur(a.once?{...son,...a.once}:son), bu=tur;
+    is.append(el('p','kural-metin',ar(a.metin)));
+    if(!a.once){ hazir(); return; }
+    k.kutu.classList.add('agir');
+    const b=el('button','tak',a.oynat); is.append(b);
+    b.onclick=()=>{
+      if(b.getAttribute('aria-disabled')==='true') return;
+      b.setAttribute('aria-disabled','true');
+      const sira=[[0,{...son,...a.once}],[b.dataset.izlendi?900:0,{...son,son:a.once.son,ad:''}],[1700,son]];
+      let t=0;
+      sira.forEach(([bekle,hal],i)=>setTimeout(()=>{
+        if(bu!==tur) return;
+        k.goster(hal);
+        if(i===2){ b.dataset.izlendi=1; b.textContent='Tekrar göster'; b.removeAttribute('aria-disabled'); hazir(); }
+      },t+=bekle));
+    };
+  },
+
+  // anlamı değiştir, kelimenin değişmesini izle
+  cevir(a){
+    if(a.haller){
+      const p=el('div','pano soz'), gor=new Set([0]); sahneKur(a.haller[0].sahne);
+      a.haller.forEach((h,i)=>{
+        const d=el('button','',ar(h.dugme)); d.setAttribute('aria-pressed',!i);
+        d.onclick=()=>{ sahneKur(h.sahne); gor.add(i); [...p.children].forEach(x=>x.setAttribute('aria-pressed',x===d)); if(gor.size===a.haller.length) hazir(); };
+        p.append(d);
+      });
+      is.append(p); return;
+    }
+    const n=b=>({kelime:a.kelime,ad:a.ad,bicim:b,son:b==='al'?'u':'un'}), k=sahneKur(n('sade'));
+    const p=el('div','pano soz'), gor=new Set(['sade']);
+    for(const b of ['sade','al']){
+      const d=el('button','',b==='al'?a.ad:'<b class="tn">bir</b> '+a.ad); d.setAttribute('aria-pressed',b==='sade');
+      d.onclick=()=>{ k.goster(n(b)); gor.add(b); [...p.children].forEach(x=>x.setAttribute('aria-pressed',x===d)); if(gor.size>1) hazir(); };
+      p.append(d);
+    }
+    is.append(p);
+  },
+
+  // kelimenin başına, gövdesine, sonuna dokun
+  dokun(a){
+    const k=sahneKur({kelime:a.kelime,ad:a.ad,bicim:'al',son:'u'}), bulunan=new Set();
+    k.kutu.classList.add('sade-renk');
+    is.append(satirlar([a.once]));
+    const bas=k.kutu.querySelector('.p-bas').getBBox(), son=k.kutu.querySelector('.b-al [data-s=u]').getBBox();
+    const sonSag=Math.max(son.x+son.width+25,k.W*.24), basSol=bas.x-5, yuzde=x=>x/k.W*100;
+    const yer={bas:[basSol,k.W+20],govde:[sonSag,basSol],son:[-20,sonSag]}, ad={bas:'Kelimenin başı',govde:'Kelimenin ortası',son:'Kelimenin sonu'};
+    // vurgu dokunma alanını değil, değişen parçanın kendisini sarar
+    const vurgula=y=>{
+      const b=y==='bas'?bas:son, p=26, r=document.createElementNS('http://www.w3.org/2000/svg','rect');
+      for(const [n,v] of Object.entries({x:b.x-p,y:b.y-p,width:b.width+2*p,height:b.height+2*p,rx:44,class:'vurgu'})) r.setAttribute(n,v);
+      k.kutu.querySelector('.kay').prepend(r); bulunan.add(y);
+      k.kutu.classList.add('bulundu-'+y);
+    };
+    const s=gidis(a,()=>{ for(const y of ['bas','son']) if(!bulunan.has(y)) vurgula(y); });
+    for(const y of ['bas','govde','son']){
+      const b=el('button','bolge'); b.setAttribute('aria-label',ad[y]);
+      b.style.left=yuzde(yer[y][0])+'%'; b.style.width=yuzde(yer[y][1]-yer[y][0])+'%';
+      b.onclick=()=>{
+        if(s.bitti||bulunan.has(y)) return;
+        if(y==='govde'){ s.yanlis(a.govde); return; }
+        vurgula(y);
+        if(bulunan.size===2) s.dogru(); else bildir('Doğru.','',a[y]+' Bir yer daha var.');
+      };
+      k.kutu.append(b);
+    }
+  },
+
+  // önce ال tak, sonra sonunu seç
+  kur(a){
+    const k=sahneKur({kelime:a.kelime,ad:a.ad,bicim:'sade',son:'un'}), dugme={};
+    const t=el('button','tak',ar(a.tak)), p=el('div','pano son');
+    // anlam yazısı, kelime tamamlanana kadar boş kalır
+    const goster=e=>k.goster({kelime:a.kelime,bicim:'al',son:e,ad:e==='u'?a.ad:''});
+    const tak=()=>{ t.remove(); is.querySelector('.yonerge').textContent=a.sonsoru; is.append(p); };
+    const s=gidis(a,()=>{ if(t.isConnected) tak(); goster('u'); isaretle(dugme.u,true,'Cevap'); });
+    for(const e of ['un','in','u']){
+      const b=dugme[e]=el('button','',`<span class="ar" lang="ar">${a.harf+ISARET[e]}</span>`); b.setAttribute('aria-label',ISARET_AD[e]);
+      b.onclick=()=>{
+        if(s.bitti) return;
+        goster(e); isaretle(b,e==='u'); b.setAttribute('aria-label',ISARET_AD[e]+', '+(e==='u'?'doğru':'olmadı'));
+        if(e==='u') s.dogru(); else s.yanlis(a.ipucu[e]);
+      };
+      p.append(b);
+    }
+    t.onclick=()=>{ goster('un'); tak(); donut.replaceChildren(); p.firstChild.focus({preventScroll:true}); };
+    is.append(t);
+  },
+
+  // doğru şıkkı seç; seçilen kelime sahnede görünür
+  sec(a){
+    let k=sahneKur(a.sahne); const bu=tur, dogru=a.secenek.find(c=>c.dogru);
+    if(!a.sahne) sahne.prepend(el('p','bos','Dokunduğun kelime burada büyür.'));
+    const p=el('div','pano'+['uzun','soz','dortlu'].map(c=>a[c]?' '+c:'').join(''));
+    const gor=c=>{
+      if(!c.sahne||!(c.dogru||a.incele)) return;
+      if(k&&c.sahne.kelime&&a.sahne&&a.sahne.kelime===c.sahne.kelime) k.goster(c.sahne); else k=sahneKur(c.sahne);
+      if(c.sonra) setTimeout(()=>{ if(bu===tur) k.goster(c.sonra); },1800);
+    };
+    const s=gidis(a,()=>{ gor(dogru); isaretle(p.children[a.secenek.indexOf(dogru)],true,'Cevap'); return dogru.yaz; });
+    for(const c of a.secenek){
+      const b=el('button','',(a.uzun?`<span>${ar(c.yaz)}</span>`:ar(c.yaz))+(c.alt?`<small>${c.alt}</small>`:''));
+      b.onclick=()=>{
+        if(s.bitti) return;
+        gor(c); isaretle(b,!!c.dogru);
+        if(c.dogru) s.dogru(a.cikis&&c.yaz); else s.yanlis(c.neden);
+      };
+      p.append(b);
+    }
+    is.append(p);
+  },
+
+  // ayette kelimelere dokun; Arapça ile mealdeki karşılığı aynı renk fosforluyla çizilidir (.w1-.w9)
+  ayet(a){
+    sahne.replaceChildren(); sahne.classList.add('kagit');
+    const v=A[a.ref], hedef=a.hedef.map(h=>v.ayet.findIndex(x=>x[0]===h));
+    const p=el('p','ar ayet'), bulunan=new Set(), dugme=[]; p.lang='ar';
+    const m=el('p','meal','“'+v.meal.map(([t,w])=>w?`<span class="w${w}">${t}</span>`:t).join('')+'”');
+    const bul=i=>{ bulunan.add(i); dugme[i].classList.add('dogru'); dugme[i].setAttribute('aria-pressed','true'); };
+    const s=gidis(a,()=>{ dugme.forEach(x=>x.classList.remove('degil')); hedef.forEach(bul); });
+    v.ayet.forEach(([t,w],i)=>{
+      const b=el('button',w?'w'+w:'',t); dugme.push(b);
+      b.onclick=()=>{
+        if(s.bitti||bulunan.has(i)) return;
+        dugme.forEach(x=>x.classList.remove('degil'));
+        if(!hedef.includes(i)){ b.classList.add('degil'); s.yanlis(a.ipucu[t]||a.ipucu['*']); return; }
+        bul(i);
+        if(bulunan.size===hedef.length) s.dogru(); else bildir('Doğru.','',a.bulundu[t]+' Bir tane daha var.');
+      };
+      p.append(b,' ');
+    });
+    sahne.append(p,m,el('p','ref',a.ref));
+  },
+
+  // kelimeleri tek tek grubuna ayır; gizli: anlam ancak cevaptan sonra görünür
+  ayir(a){
+    const goster=i=>{
+      const w=a.kelimeler[i], bas={cizim:w.cizim,anlam:a.gizli?'':w.anlam}, p=el('div','pano soz'+(a.gruplar.length>3?' dortlu':''));
+      sahneKur(bas); donut.replaceChildren(); devam.disabled=true; is.querySelector('.pano')?.remove();
+      const kalan=a.kelimeler.length-1-i; let sayi=is.querySelector('.sayi'); if(!sayi) is.append(sayi=el('p','sayi'));
+      sayi.textContent=`${i+1}. kelime, toplam ${a.kelimeler.length}`;
+      const bitir=()=>{ if(a.gizli) sahneKur({cizim:w.cizim,anlam:w.anlam}); ilerle=kalan?()=>goster(i+1):null; };
+      const s=gidis({yardim:a.yardim,dogru:w.dogru,cikis:a.cikis,konu:w.konu},()=>{ bitir(); isaretle(p.children[w.grup],true,'Cevap'); return w.cizim; });
+      a.gruplar.forEach((g,n)=>{
+        const b=el('button','',ar(g));
+        b.onclick=()=>{
+          if(s.bitti) return;
+          isaretle(b,n===w.grup);
+          if(n!==w.grup){ s.yanlis(w.neden); return; }
+          bitir(); s.dogru(a.cikis&&w.cizim); if(kalan) devam.textContent='Sıradaki kelime';
+        };
+        p.append(b);
+      });
+      sayi.before(p);
+    };
+    goster(0);
+  },
+
+  // kelimeleri sırayla dizip tamlama kur
+  diz(a){
+    const yuva=el('p','ar diz'), konan=[], p=el('div','pano dortlu'); yuva.lang='ar';
+    const ciz=()=>{ yuva.innerHTML=a.sira.map((_,i)=>i in konan?`<span>${a.taslar[konan[i]]}</span>`:'<span class="bos-yuva" aria-label="boş yer"></span>').join(' '); };
+    sahne.replaceChildren(yuva); ciz();
+    const bitir=()=>sahneKur(a.sahne);
+    const s=gidis(a,()=>{ a.sira.forEach(i=>isaretle(p.children[i],true,'Cevap')); bitir(); });
+    a.taslar.forEach((t,i)=>{
+      const b=el('button','',ar(t));
+      b.onclick=()=>{
+        const n=konan.length;
+        if(s.bitti||konan.includes(i)) return;
+        if(a.sira[n]!==i){ isaretle(b,false); s.yanlis(a.ipucu[n][i]||a.ipucu[n]['*']); return; }
+        konan.push(i); ciz(); isaretle(b,true,n?'İkinci':'Birinci');
+        if(konan.length===a.sira.length){ bitir(); s.dogru(); } else donut.innerHTML='<p><strong>Doğru.</strong> Şimdi arkasından gelen kelime.</p>';
+      };
+      p.append(b);
+    });
+    is.append(p);
+  },
+
+  son(a){
+    sahneKur(a.sahne,false);
+    if(a.metin) is.append(el('p','yonerge',ar(a.metin)));
+    if(a.satirlar) is.append(satirlar(a.satirlar));
+    const liste=Z.dersler.flatMap(d=>d.parcalar), s=tekrar?null:liste[liste.findIndex(x=>x.id===D.id)+1];
+    const y=el('div','yardim');
+    if(!tekrar){ const b=el('button','','Baştan çalış'); b.onclick=()=>location.reload(); y.append(b); }
+    if(s) y.append(el('a','','Bütün parçalar')), y.lastChild.href='./';
+    donut.after(y);
+    hazir(s?'Sıradaki: '+s.baslik:'Bütün parçalar');
+    ilerle=()=>{ location.href=s?'ders.html?p='+s.id:'./'; };
+  }
+};
+
+// ------------------------------------------------------------------ akış
+function ac(n,odak){
+  no=n; tur++; ilerle=null;
+  const bitti=n>=D.adimlar.length, a=bitti?{...D.son,tur:'son'}:D.adimlar[n];
+  devam.disabled=true; devam.textContent='Devam'; donut.replaceChildren();
+  donut.hidden=['anlat','cevir','son'].includes(a.tur);      // bu ekranlarda geri bildirim yok, yer kaplamasın
+  $('.ders').classList.toggle('dar',!!a.dar); $('.ders').classList.toggle('bitis',a.tur==='son'); document.querySelectorAll('.yardim').forEach(y=>y.remove());
+  geri.setAttribute('aria-label',n?'Önceki ekran':'Bütün parçalar');
+  if(bitti&&!tekrar) Kayit.parcaBitti(konular);
+  if(bitti&&tekrar&&asil) Kayit.tekrarBitti();
+  soruYaz(a); TUR[a.tur](a);
+  const i=$('.ilerleme'); i.setAttribute('aria-valuemax',D.adimlar.length); i.setAttribute('aria-valuenow',n); i.firstChild.style.width=n/D.adimlar.length*100+'%';
+  if(!tekrar) Kayit.yaz(k=>{ const p=k.parca[D.id]=k.parca[D.id]||{}; p.adim=bitti?0:Math.min(n,asil-1); if(bitti) p.bitti=p.bitti||Kayit.tarih(); });
+  scrollTo(0,0);
+  if(odak) is.firstChild.focus({preventScroll:true});
+}
+devam.onclick=()=>{ const f=ilerle; ilerle=null; f?f():ac(no+1,true); };
+geri.onclick=()=>{ no?ac(no-1,true):location.href='./'; };
+
+let asil=0;                             // eklenen sorular hariç adım sayısı
+const id=(new URLSearchParams(location.search).get('p')||'ders1-tur').replace(/[^\w-]/g,'');
+const al=f=>fetch('veri/'+f+'.json').then(r=>{ if(!r.ok) throw r.status; return r.json(); });
+Promise.all([al('kelimeler'),al('ayetler'),al('tekrar'),al('dizin'),tekrar?null:al(id)]).then(([k,a,b,z,d])=>{
+  K=k; A=a; B=b; Z=z;
+  if(tekrar){
+    const l=Kayit.bugun().filter(x=>B[x]);
+    D={id:'tekrar',adimlar:l.map(soruAl),son:{sahne:{anlam:'Bugünlük bu kadar'},soru:l.length?'Tekrarı bitirdin.':'Bugün tekrar yok.',metin:l.length?'Yapamadıkların yarın, yaptıkların birkaç gün sonra başka örneklerle gelir.':'Bir parça bitirdiğinde soruları ertesi gün buraya gelir.'}};
+  } else D=d;
+  asil=D.adimlar.length;
+  $('.yer').innerHTML=tekrar?'Bugünkü tekrar':`${d.ders}, ${ar(d.baslik)}`;
+  document.title=(tekrar?'Bugünkü tekrar':`${d.baslik} (${d.ders})`)+", Kur'an Arapçası";
+  const p=tekrar?null:Kayit.oku().parca[D.id]; ac(p&&p.adim<asil?p.adim:0,false);
+}).catch(e=>{ console.error(e); is.innerHTML='<h1>Ders açılamadı.</h1><p class="yonerge">Bağlantını kontrol edip sayfayı yenile.</p>'; });
+})();

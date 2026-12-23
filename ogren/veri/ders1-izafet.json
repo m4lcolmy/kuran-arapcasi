@@ -1,0 +1,79 @@
+{
+ "id": "ders1-izafet", "konu": "izafet", "ders": "Ders 1", "baslik": "İzafet",
+ "adimlar": [
+  {"tur": "sec", "uzun": true, "sahne": {"cumle": "<b class=\"al\">Allah'ın</b> elçisi geldi."},
+   "soru": "Hangi elçi olduğu belli mi?",
+   "secenek": [
+     {"yaz": "Evet, kimin elçisi olduğu söyleniyor", "dogru": true},
+     {"yaz": "Hayır, herhangi bir elçi", "neden": "“Bir elçi” demiyor. Kimin elçisi olduğunu söylüyor."}],
+   "yardim": "“Elçi”nin önündeki kelime neyi söylüyor?",
+   "dogru": "Belirli bir isme bağlanan isim de belirli olur. Bu bağlanmaya <b>izafet</b> (tamlama) denir."},
+
+  {"tur": "cevir",
+   "soru": "Elçiyi “Allah” ismine bağla.",
+   "yonerge": "İkisine de dokun. “Elçi” kelimesinin sonunda ne değişiyor?",
+   "haller": [
+     {"dugme": "<b class=\"tn\">bir</b> elçi", "sahne": {"cizim": "رَسُول[tn:ٌ]", "anlam": "<b class=\"tn\">bir</b> elçi", "alt": "hangisi belli değil"}},
+     {"dugme": "<b class=\"al\">Allah'ın</b> elçisi", "sahne": {"cizim": "رَسُولُ [al:اللَّهِ]", "anlam": "<b class=\"al\">Allah'ın</b> elçisi", "alt": "hangisi belli"}}]},
+
+  {"tur": "anlat", "sahne": {"cizim": "رَسُولُ [al:اللَّهِ]", "anlam": "<b class=\"al\">Allah'ın</b> elçisi"},
+   "soru": "Sıra Türkçenin tersidir.",
+   "metin": "Türkçede “Allah'ın” önce gelir, Arapçada sonra.",
+   "satirlar": [
+     {"yaz": "رَسُولُ", "anlam": "elçisi", "ad": "Muzâf", "tanim": "tamlanan, önce gelir"},
+     {"yaz": "اللَّهِ", "anlam": "<b class=\"al\">Allah'ın</b>", "ad": "Muzâfun ileyh", "tanim": "tamlayan, sonra gelir"}]},
+
+  {"tur": "anlat", "sahne": {"cizim": "رَسُولُ [al:اللَّهِ]", "anlam": "<b class=\"al\">Allah'ın</b> elçisi"},
+   "soru": "Muzâf ne ال alır ne tenvin.",
+   "metin": "Belirliliğini kendinden değil, <b class=\"al\">bağlandığı isimden</b> alır."},
+
+  {"tur": "diz", "sahne": {"cizim": "بَيْتُ [al:اللَّهِ]", "anlam": "<b class=\"al\">Allah'ın</b> evi"},
+   "soru": "“<b class=\"al\">Allah'ın</b> evi”ni kur.",
+   "yonerge": "Arapçada önce gelen kelimeden başla.",
+   "taslar": ["اللَّهِ", "الْبَيْتُ", "بَيْتُ", "بَيْتٌ"],
+   "sira": [2, 0],
+   "ipucu": [
+     {"0": "Bu tamlayan: “Allah'ın”. Arapçada sonra gelir, önce “ev” gelmeli.", "1": "Doğru kelime ama muzâf ال almaz.", "3": "Doğru kelime ama muzâf tenvin almaz."},
+     {"*": "“Ev” yerinde. Şimdi kimin evi olduğunu ekle."}],
+   "yardim": "Önce “ev”: ال'sız ve tenvinsiz olanı. Sonra “Allah'ın”.",
+   "dogru": "Önce ev, sonra Allah. Evin ne ال'ı ne tenvini var ama belirli."},
+
+  {"tur": "ayet", "ref": "Hucurât, 7",
+   "soru": "Ayetteki izafetin iki kelimesine de dokun.",
+   "yonerge": "Aynı renkteki Arapça ve Türkçe birbirinin karşılığıdır.",
+   "hedef": ["رَسُولَ", "اللَّهِ"],
+   "bulundu": {"رَسُولَ": "Bu muzâf: “elçisi”.", "اللَّهِ": "Bu muzâfun ileyh: “Allah'ın”."},
+   "ipucu": {"*": "“Kimin nesi?” sorusuna cevap veren iki kelimeyi ara."},
+   "yardim": "Mealde “Allah'ın Elçisi” yazıyor. İki rengini ayette ara.",
+   "dogru": "“Elçi” önce, “Allah” sonra. Elçinin sonu bu kez üstün; nedeni Ders 5'te."},
+
+  {"tur": "ayet", "ref": "Yûsuf, 94",
+   "soru": "“Yûsuf'un kokusu” hangi iki kelime?",
+   "hedef": ["رِيحَ", "يُوسُفَ"],
+   "bulundu": {"رِيحَ": "Bu “kokusu”.", "يُوسُفَ": "Bu “Yûsuf'un”."},
+   "ipucu": {"أَبُوهُمْ": "“Babaları” da bir tamlamadır ama tek kelime gibi yazılır; onu sonra göreceğiz.", "*": "Mealdeki “Yûsuf'un” ve “kokusunu” kelimelerinin rengini ara."},
+   "yardim": "İkisi yan yana, ayetin sonunda.",
+   "dogru": "Yûsuf özel isim olduğu için belirli. Koku da ona bağlandığı için belirli oldu."},
+
+  {"tur": "sec", "cikis": true, "uzun": true, "sahne": {"anlam": "<b class=\"al\">Allah'ın</b> kitabı"},
+   "soru": "Hangisi doğru yazılmış?",
+   "secenek": [
+     {"yaz": "الْكِتَابُ اللَّهِ", "neden": "Muzâf ال almaz."},
+     {"yaz": "كِتَابُ اللَّهِ", "dogru": true, "sahne": {"cizim": "كِتَابُ [al:اللَّهِ]", "anlam": "<b class=\"al\">Allah'ın</b> kitabı"}},
+     {"yaz": "كِتَابٌ اللَّهِ", "neden": "Muzâf tenvin almaz."}],
+   "yardim": "İlk kelimede ne ال olmalı ne tenvin.",
+   "dogru": "Muzâfta ne ال var ne tenvin."},
+
+  {"tur": "sec", "cikis": true, "uzun": true, "sahne": {"cizim": "رَبُّ الْعَالَمِينَ", "anlam": "âlemlerin Rabbi"},
+   "soru": "“Âlemlerin” hangi kelime?",
+   "secenek": [
+     {"yaz": "رَبُّ", "neden": "Arapçada önce tamlanan gelir. Bu “Rabbi” demek."},
+     {"yaz": "الْعَالَمِينَ", "dogru": true}],
+   "yardim": "Türkçede başta olan, Arapçada sonra gelir.",
+   "dogru": "Tamlayan sonra gelir. Çevirirken ikinci kelimeden başla."}
+ ],
+ "son": {"sahne": {"cizim": "رَسُولُ [al:اللَّهِ]", "anlam": "<b class=\"al\">Allah'ın</b> elçisi"}, "soru": "İzafeti bitirdin.", "metin": "Aklında kalsın:",
+   "satirlar": [
+     {"yaz": "رَسُولٌ", "anlam": "<b class=\"tn\">bir</b> elçi", "ad": "Belirsiz", "tanim": "tenvin var"},
+     {"yaz": "رَسُولُ اللَّهِ", "anlam": "<b class=\"al\">Allah'ın</b> elçisi", "ad": "Belirli", "tanim": "ne ال var ne tenvin"}]}
+}

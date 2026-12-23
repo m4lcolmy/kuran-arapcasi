@@ -1,0 +1,10 @@
+{"dersler": [
+ {"ad": "Ders 1", "baslik": "İsim ve belirlilik", "parcalar": [
+  {"id": "ders1-tur", "baslik": "Üç tür kelime", "yaz": "كَلِمَة"},
+  {"id": "ders1-tenvin", "baslik": "Tenvin", "yaz": "رَجُلٌ"},
+  {"id": "ders1-al", "baslik": "ال takısı", "yaz": "الْكِتَابُ"},
+  {"id": "ders1-ozel", "baslik": "Özel isim", "yaz": "يُوسُف"},
+  {"id": "ders1-semsi", "baslik": "Şemsi ve kameri", "yaz": "الشَّمْسُ"},
+  {"id": "ders1-izafet", "baslik": "İzafet", "yaz": "رَسُولُ اللَّهِ"},
+  {"id": "ders1-karisik", "baslik": "Karışık", "yaz": "؟"}]}
+]}

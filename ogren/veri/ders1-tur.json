@@ -1,0 +1,69 @@
+{
+ "id": "ders1-tur", "konu": "tur", "ders": "Ders 1", "baslik": "Üç tür kelime",
+ "adimlar": [
+  {"tur": "sec", "uzun": true, "sahne": {"cumle": "Adam kasabaya uğradı."},
+   "soru": "Hangi kelime yapılan işi söylüyor?",
+   "secenek": [
+     {"yaz": "Adam", "neden": "Bu, işi yapan kişinin adı."},
+     {"yaz": "Kasaba", "neden": "Bu bir yerin adı."},
+     {"yaz": "Uğradı", "dogru": true}],
+   "yardim": "Adam ne yaptı?",
+   "dogru": "İş, oluş, hareket bildiren kelimeye <b>fiil</b> denir. “Adam” ve “kasaba” ise <b>isimdir</b>."},
+
+  {"tur": "anlat", "sahne": {"cizim": "كَلِمَة", "anlam": "kelime"},
+   "soru": "Arapçada kelime üç türdür.",
+   "satirlar": [
+     {"yaz": "رَجُلٌ", "anlam": "bir adam", "ad": "İsim", "tanim": "kişi, yer, nesne, kavram"},
+     {"yaz": "قَالَ", "anlam": "dedi", "ad": "Fiil", "tanim": "iş, oluş, hareket"},
+     {"yaz": "فِي", "anlam": "içinde", "ad": "Harf", "tanim": "kelimeleri bağlar"}]},
+
+  {"tur": "anlat", "sahne": {"cizim": "مِنْ", "anlam": "-den"},
+   "soru": "Buradaki “harf” alfabe harfi değildir.",
+   "metin": "Tek başına tam anlamı olmayan, kelimeleri bağlayan küçük kelimelerdir.",
+   "satirlar": [
+     {"yaz": "مِنْ", "anlam": "-den"},
+     {"yaz": "إِلَىٰ", "anlam": "-e doğru"}]},
+
+  {"tur": "ayir", "soru": "Bu kelime hangi tür?", "gruplar": ["İsim", "Fiil", "Harf"],
+   "yardim": "Anlamına bak: bir varlığın adı mı, yapılan bir iş mi, yoksa bağlayan küçük bir kelime mi?",
+   "kelimeler": [
+     {"cizim": "قَرْيَة", "anlam": "kasaba", "grup": 0, "dogru": "Bir yerin adı: isim.", "neden": "Kasaba bir yer. Yerlerin adı hangi türdü?"},
+     {"cizim": "بَعَثَ", "anlam": "gönderdi", "grup": 1, "dogru": "Yapılan bir iş: fiil.", "neden": "Göndermek yapılan bir iştir."},
+     {"cizim": "إِلَىٰ", "anlam": "-e doğru", "grup": 2, "dogru": "Tek başına tam anlamı yok, bağlıyor: harf.", "neden": "“-e doğru” tek başına ne bir varlık ne bir iş. Yanındaki kelimeyi bağlıyor."},
+     {"cizim": "رَسُول", "anlam": "elçi", "grup": 0, "dogru": "Bir kişiyi gösteriyor: isim.", "neden": "Elçi bir kişidir."},
+     {"cizim": "مَرَّ", "anlam": "uğradı", "grup": 1, "dogru": "Yapılan bir iş: fiil.", "neden": "Uğramak yapılan bir iştir."}]},
+
+  {"tur": "ayet", "ref": "Bakara, 247",
+   "soru": "Bu ayette bir fiil var. Ona dokun.",
+   "yonerge": "Aynı renkteki Arapça ve Türkçe birbirinin karşılığıdır.",
+   "hedef": ["بَعَثَ"],
+   "ipucu": {"قَدْ": "Bu bir harf. Fiilin önüne gelir, işin olup bittiğini bildirir. Fiil hemen yanında.", "لَكُمْ": "Bu “size” demek. Yapılan işi arıyorsun.", "إِنَّ": "Bu bir harf. Yapılan işi arıyorsun.", "*": "Bu bir varlığı gösteriyor: isim. Yapılan işi arıyorsun."},
+   "yardim": "Mealde yapılan işi söyleyen kelimeyi bul, sonra rengini ayette ara.",
+   "dogru": "“Gönderdi”: yapılan bir iş, yani fiil."},
+
+  {"tur": "sec", "cikis": true,
+   "sahne": {"anlam": "fiil", "alt": "iş, oluş, hareket"},
+   "soru": "Hangisi fiil?",
+   "secenek": [
+     {"yaz": "كِتَابٌ", "alt": "bir kitap", "neden": "Kitap bir nesne: isim."},
+     {"yaz": "مِنْ", "alt": "-den", "neden": "Bu bağlayan bir kelime: harf."},
+     {"yaz": "خَلَقَ", "alt": "yarattı", "dogru": true}],
+   "yardim": "Hangisi yapılan bir işi söylüyor?",
+   "dogru": "“Yarattı” yapılan bir iş: fiil."},
+
+  {"tur": "sec", "cikis": true,
+   "sahne": {"anlam": "harf", "alt": "kelimeleri bağlar"},
+   "soru": "Hangisi harf?",
+   "secenek": [
+     {"yaz": "عَلَىٰ", "alt": "üzerinde", "dogru": true},
+     {"yaz": "أَرْضٌ", "alt": "bir yer", "neden": "Bu bir yerin adı: isim."},
+     {"yaz": "بَعَثَ", "alt": "gönderdi", "neden": "Bu yapılan bir iş: fiil."}],
+   "yardim": "Hangisinin anlamı tek başına yarım kalıyor?",
+   "dogru": "“Üzerinde” tek başına yarım kalır, kelimeleri bağlar: harf."}
+ ],
+ "son": {"sahne": {"cizim": "كَلِمَة", "anlam": "kelime"}, "soru": "Üç tür kelimeyi bitirdin.", "metin": "Aklında kalsın:",
+   "satirlar": [
+     {"yaz": "رَجُلٌ", "anlam": "bir adam", "ad": "İsim", "tanim": "kişi, yer, nesne, kavram"},
+     {"yaz": "قَالَ", "anlam": "dedi", "ad": "Fiil", "tanim": "iş, oluş, hareket"},
+     {"yaz": "فِي", "anlam": "içinde", "ad": "Harf", "tanim": "kelimeleri bağlar"}]}
+}
