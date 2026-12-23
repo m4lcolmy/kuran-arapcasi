@@ -1,5 +1,5 @@
 /* Öğrencinin ilerlemesi ve tekrar takvimi. Yalnız bu tarayıcıda durur (localStorage), hiçbir yere gönderilmez.
-   kgo-ogren = { parca:{id:{adim,bitti}}, cevap:[…son 500], tekrar:{konu:{ara,gun,sira}}, tekrarGun } */
+   kgo-ogren = { parca:{id:{adim,bitti}}, son:"en son açılan parça", cevap:[…son 500], tekrar:{konu:{ara,gun,sira}}, tekrarGun } */
 window.Kayit=(function(){
 'use strict';
 const ANAHTAR='kgo-ogren', ARA=[1,3,7,14,30], EN_COK=4;

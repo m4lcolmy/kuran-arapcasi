@@ -11,7 +11,7 @@ Sunumu açmak için bağlantıya tıklamanız yeterli. Boşluk tuşu ilerletir, 
 
 **[Öğrenmeye başla](https://m4lcolmy.github.io/kuran-arapcasi/ogren/)**: dersleri telefonda, tek başınıza, deneyerek öğrenmek için. Önce kavram kısaca anlatılır, sonra sorularla denenir ve ayette bulunur. Biten konular aralıklı olarak yeniden sorulur.
 
-Üyelik yoktur; ilerlemeniz yalnız kendi tarayıcınızda durur. Şu an Ders 1 hazır, diğer dersler sırayla ekleniyor.
+Üyelik yoktur; ilerlemeniz yalnız kendi tarayıcınızda durur. Şu an Ders 1 (belirlilik) ve Ders 9 (muzâri) hazır, diğer dersler sırayla ekleniyor.
 
 ## Dersler
 

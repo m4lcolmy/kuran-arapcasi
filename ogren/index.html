@@ -2,43 +2,59 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
+<!-- ?v=: ogren.css, ogren.js ya da kayit.js değişince iki sayfada da artırılır; yoksa tarayıcı eski dosyayı kullanabilir -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#C5E3DF">
+<meta name="theme-color" content="#FFFFFF">
 <title>Kur'an Arapçası öğren</title>
 <meta name="description" content="Kur'an'ı Arapçasından anlamak için adım adım, deneyerek dilbilgisi.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Alegreya+Sans:wght@400;500;700&family=Scheherazade+New:wght@400;700&display=swap">
-<link rel="stylesheet" href="ogren.css">
+<link rel="stylesheet" href="ogren.css?v=9">
 </head>
-<body class="giris">
-<section class="kapak"></section>
-<main>
-  <div class="ic">
-    <a class="tekrar" href="ders.html?tekrar" hidden></a>
-    <div class="dersler"></div>
-    <p class="not">İlerlemen yalnız bu tarayıcıda durur; tarayıcı verisini silersen kaybolur.</p>
-  </div>
-</main>
+<body>
 <noscript>Bu dersler için tarayıcınızda JavaScript açık olmalı.</noscript>
-<script src="kayit.js"></script>
+<script src="kayit.js?v=9"></script>
 <script>
-(function(){
+/* Ana sayfa: çini duvarı. Renkli karo = burada çalışılan ders, beyaz karo = şimdilik PDF notu.
+   ?ders=9 o dersin kendi sayfasını açar. Dersler veri/dizin.json'da; "id"si olmayan parça henüz yazılmamıştır. */
+(async()=>{
 'use strict';
-const $=s=>document.querySelector(s), ar=(t,c='ar')=>t.replace(/[\u0600-\u06FF]+(?:\s+[\u0600-\u06FF]+)*/g,m=>`<span class="${c}" lang="ar">${m}</span>`);
-fetch('veri/dizin.json').then(r=>r.json()).then(z=>{
-  const k=Kayit.oku().parca, hepsi=z.dersler.flatMap(d=>d.parcalar.map(p=>({...p,ders:d})));
-  const yarim=p=>k[p.id]&&k[p.id].adim>0, bitti=p=>k[p.id]&&k[p.id].bitti;
-  // sıradaki: yarım kalan parça, yoksa bitmemiş ilk parça
-  const s=hepsi.find(p=>yarim(p)&&!bitti(p))||hepsi.find(p=>!bitti(p)), g=s||hepsi[0];
-  $('.kapak').innerHTML=`<h1>Kur'an Arapçası</h1><p class="ar buyuk" lang="ar">${g.yaz}</p>`+(s
-    ?`<p class="ne">${ar(s.baslik)}</p><a class="devam" href="ders.html?p=${s.id}">${yarim(s)?'Kaldığın yerden devam et':'Başla'}</a>`
-    :`<p class="ne">Bütün parçaları bitirdin</p>`);
-  const t=Kayit.bugun().length;
-  if(t){ const e=$('.tekrar'); e.hidden=false; e.textContent=`Bugün tekrar: ${t} soru`; }
-  $('.dersler').innerHTML=z.dersler.map(d=>`<h2>${d.ad}: ${d.baslik}</h2><ol>${d.parcalar.map(p=>`<li><a href="ders.html?p=${p.id}"${p===(s&&d.parcalar.find(x=>x.id===s.id))?' class="simdi"':''}><span class="ad">${ar(p.baslik)}${bitti(p)?'<small class="bitti">Bitti</small>':yarim(p)?'<small>Yarım kaldı</small>':''}</span><span class="ar" lang="ar">${p.yaz}</span></a></li>`).join('')}</ol>`).join('')+'<p class="not">Ders 2–10 hazırlanıyor.</p>';
-}).catch(()=>{ $('.kapak').innerHTML='<h1>Sayfa açılamadı.</h1><p>Bağlantını kontrol edip sayfayı yenile.</p>'; });
+const sayfa=(cls,html)=>{ document.body.className=cls; document.body.insertAdjacentHTML('beforeend',html); };
+let Z,C; const al=f=>fetch('veri/'+f+'.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw r.status; return r.json(); });
+try{ [Z,C]=await Promise.all([al('dizin'),al('karolar')]); }
+catch(e){ sayfa('ana','<main><div class="duvar"><h1>Sayfa açılamadı.</h1><p class="tanit">Bağlantını kontrol edip sayfayı yenile.</p></div></main>'); return; }
+const kayit=Kayit.oku(), k=kayit.parca, dersler=Z.bolumler.flatMap(b=>b.dersler), hazir=d=>(d.parcalar||[]).filter(p=>p.id);
+const ar=t=>t.replace(/[\u0600-\u06FF]+(?:\s+[\u0600-\u06FF]+)*/g,m=>`<span class="ar" lang="ar">${m}</span>`);
+const bitti=p=>!!(k[p.id]&&k[p.id].bitti), yarim=p=>!!(k[p.id]&&k[p.id].adim>0)&&!bitti(p);
+const sirada=d=>hazir(d).find(yarim)||hazir(d).find(p=>!bitti(p)), basladi=d=>hazir(d).some(p=>bitti(p)||yarim(p));
+const git=p=>'ders.html?p='+p.id;
+// karolarda harfler hep aynı boyda durur: en az W birim genişlik, ortak yükseklik
+const yaz=(d,W=0)=>{ const c=C.cizimler[d.cizim], w=Math.max(W,c.w); return `<svg viewBox="${(c.w-w)/2} ${C.ust} ${w} ${C.alt-C.ust}" role="img" lang="ar" aria-label="${c.metin}">${c.boya?`<path class="boya" d="${c.boya}"/>`:''}${Object.values(c.parca).map(p=>`<path d="${p}"/>`).join('')}</svg>`; };
+
+const D=dersler.find(d=>d.no===+new URLSearchParams(location.search).get('ders')&&hazir(d).length);
+if(D){
+  const s=sirada(D), o=D.once&&dersler.find(d=>d.no===D.once);
+  document.title=`Ders ${D.no}: ${D.ad}, Kur'an Arapçası`; document.querySelector('meta[name=theme-color]').content='#C5E3DF';
+  sayfa('ders-sayfasi',`<nav class="ust"><a href="./"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Bütün dersler</a></nav>
+  <section class="kapak">${yaz(D)}<h1>${D.no}. ${D.ad}</h1><p class="ne">${D.anlam}</p>${s?`<a class="devam" href="${git(s)}">${basladi(D)?'Devam et':'Başla'}</a>`:''}</section>
+  <main><div class="ic">${o?`<p class="once">Önce bilmen iyi olur: <a href="${hazir(o).length?'?ders='+o.no:'../'+o.pdf}">Ders ${o.no}, ${o.ad}</a></p>`:''}
+  <ol class="parcalar">${D.parcalar.map(p=>{ const ic=`<span class="ad">${ar(p.ad)}${!p.id?'<small>Hazırlanıyor</small>':bitti(p)?'<small class="bitti">Bitti</small>':yarim(p)?'<small>Yarım kaldı</small>':''}</span><span class="ar" lang="ar">${p.yaz}</span>`; return `<li>${p.id?`<a href="${git(p)}">${ic}</a>`:`<div>${ic}</div>`}</li>`; }).join('')}</ol>
+  <p class="not"><a href="../${D.pdf}">Bu dersin PDF notu</a></p></div></main>`);
+} else {
+  // en son çalışılan ders; o bittiyse yarım kalan ilk ders
+  const d=dersler.find(x=>hazir(x).some(p=>p.id===kayit.son)&&sirada(x))||dersler.find(x=>basladi(x)&&sirada(x)), s=d&&sirada(d), t=Kayit.bugun().length;
+  const karo=x=>{
+    const n=hazir(x).length, b=hazir(x).filter(bitti).length, ust=`${yaz(x,1800)}<strong>${x.no}. ${x.ad}</strong><span class="anlami">${x.anlam}</span>`;
+    if(!n) return `<li><a class="karo sirsiz" href="../${x.pdf}">${ust}<span class="durumu">PDF notu</span></a></li>`;
+    return `<li><a class="karo" href="?ders=${x.no}">${ust}<span class="durumu">${b===n&&n===x.parcalar.length?'Bitti':b?`${n} parçadan ${b} bitti`:x.parcalar.length>n?`${n} parça hazır, ${x.parcalar.length-n} yolda`:`${n} parça`}<span class="cizgi"><i style="width:${b/n*100}%"></i></span></span></a></li>`; };
+  sayfa('ana',`<main><div class="duvar"><h1>Kur'an Arapçası</h1>
+  <p class="tanit">İstediğin dersten başla. Beyaz karoların şimdilik yalnız PDF notu var. Kelimede işaretli yer, o derste öğreneceğin kısımdır.</p>
+  ${s||t?`<div class="simdi">${s?`<a class="dolu" href="${git(s)}"><b>Devam et</b><span>${ar(s.ad)}</span></a>`:''}${t?`<a href="ders.html?tekrar"><b>Bugün tekrar</b><span>${t} soru</span></a>`:''}</div>`:''}
+  <div class="bolumler">${Z.bolumler.map(b=>`<section><h2>${b.ad}</h2><ol class="karolar">${b.dersler.map(karo).join('')}</ol></section>`).join('')}</div>
+  <p class="not">İlerlemen yalnız bu tarayıcıda durur; tarayıcı verisini silersen kaybolur.</p></div></main>`);
+}
 // geri tuşuyla dönünce ilerleme tazelensin
 addEventListener('pageshow',e=>{ if(e.persisted) location.reload(); });
 })();

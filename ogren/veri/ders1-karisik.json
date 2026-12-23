@@ -30,7 +30,6 @@
 
   {"tur": "ayet", "ref": "Şuarâ, 116",
    "soru": "Belirli iki isme dokun: biri özel isim, biri ال'lı.",
-   "yonerge": "Aynı renkteki Arapça ve Türkçe birbirinin karşılığıdır.",
    "hedef": ["نُوحُ", "الْمَرْجُومِينَ"],
    "bulundu": {"نُوحُ": "Özel isim: Nûh.", "الْمَرْجُومِينَ": "ال ile belirli: “taşlananlar”."},
    "ipucu": {"*": "Bu, aradığın iki isimden biri değil."},
