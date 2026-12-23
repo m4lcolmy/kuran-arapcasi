@@ -16,13 +16,13 @@
  {"ad": "Fiil", "dersler": [
   {"no": 7, "ad": "Mâzî", "cizim": "كَتَبْ[ek:تُ]", "anlam": "yazdım", "pdf": "ders7-fiil-mazi.pdf"},
   {"no": 8, "ad": "Mâzî, çoğul", "cizim": "كَتَب[ek:ُوا]", "anlam": "yazdılar", "pdf": "ders8-mazi-cogul.pdf"},
-  {"no": 9, "ad": "Muzâri", "cizim": "[ek:يَ]كْتُبُ", "anlam": "yazar, yazıyor", "pdf": "ders9-muzari.pdf", "once": 7, "parcalar": [
+  {"no": 9, "ad": "Muzâri", "cizim": "[ek:يَ]كْتُبُ", "anlam": "yazıyor", "pdf": "ders9-muzari.pdf", "once": 7, "parcalar": [
    {"ad": "Baştaki harf", "yaz": "أَكْتُبُ", "id": "ders9-bas"},
-   {"id": "ders9-kur", "ad": "Yazdı, yazar", "yaz": "يَكْتُبُ"},
+   {"id": "ders9-kur", "ad": "Yazdı, yazıyor", "yaz": "يَكْتُبُ"},
    {"id": "ders9-bes", "ad": "Beş tekil çekim", "yaz": "تَكْتُبِينَ"},
    {"id": "ders9-tef", "ad": "O mu, sen mi?", "yaz": "تَكْتُبُ"},
    {"id": "ders9-sin", "ad": "Yazacak", "yaz": "سَيَكْتُبُ"},
    {"id": "ders9-orta", "ad": "Orta hareke", "yaz": "يَدْخُلُ"},
    {"id": "ders9-karisik", "ad": "Karışık", "yaz": "؟"}]},
-  {"no": 10, "ad": "Muzâri, çoğul", "cizim": "[ek:يَ]كْتُب[ek:ُونَ]", "anlam": "yazarlar, yazıyorlar", "pdf": "ders10-muzari-cogul.pdf"}]}
+  {"no": 10, "ad": "Muzâri, çoğul", "cizim": "[ek:يَ]كْتُب[ek:ُونَ]", "anlam": "yazıyorlar", "pdf": "ders10-muzari-cogul.pdf"}]}
 ]}

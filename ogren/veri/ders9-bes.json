@@ -3,7 +3,7 @@
  "adimlar": [
   {"tur": "sec",
    "uzun": true,
-   "sahne": {"cumle": "O yazar."},
+   "sahne": {"cumle": "O yazıyor."},
    "soru": "Yazan erkek mi, kadın mı?",
    "secenek": [
      {"yaz": "Erkek", "neden": "Cümlede bunu söyleyen bir şey yok."},
@@ -21,10 +21,10 @@
    "dar": true,
    "sahne": {"anlam": "yazmak"},
    "soru": "Her zamirin kendi eki var.",
-   "tablo": {"baslik": ["", "Zamir", "Muzâri"], "satir": [["o (erkek)", {"cizim": "هُوَ"}, {"cizim": "[ek:يَ]كْتُب[ek:ُ]", "anlam": "yazar"}], ["o (kadın)", {"cizim": "هِيَ"}, {"cizim": "[ek:تَ]كْتُب[ek:ُ]", "anlam": "yazar"}], ["sen (erkek)", {"cizim": "أَنْتَ"}, {"cizim": "[ek:تَ]كْتُب[ek:ُ]", "anlam": "yazarsın"}], ["sen (kadın)", {"cizim": "أَنْتِ"}, {"cizim": "[ek:تَ]كْتُب[ek:ِينَ]", "anlam": "yazarsın"}], ["ben", {"cizim": "أَنَا"}, {"cizim": "[ek:أَ]كْتُب[ek:ُ]", "anlam": "yazarım"}]]}},
+   "tablo": {"baslik": ["", "Zamir", "Muzâri"], "satir": [["o (erkek)", {"cizim": "هُوَ"}, {"cizim": "[ek:يَ]كْتُب[ek:ُ]", "anlam": "yazıyor"}], ["o (kadın)", {"cizim": "هِيَ"}, {"cizim": "[ek:تَ]كْتُب[ek:ُ]", "anlam": "yazıyor"}], ["sen (erkek)", {"cizim": "أَنْتَ"}, {"cizim": "[ek:تَ]كْتُب[ek:ُ]", "anlam": "yazıyorsun"}], ["sen (kadın)", {"cizim": "أَنْتِ"}, {"cizim": "[ek:تَ]كْتُب[ek:ِينَ]", "anlam": "yazıyorsun"}], ["ben", {"cizim": "أَنَا"}, {"cizim": "[ek:أَ]كْتُب[ek:ُ]", "anlam": "yazıyorum"}]]}},
 
   {"tur": "anlat",
-   "sahne": {"cizim": "[ek:تَ]كْتُب[ek:ِينَ]", "anlam": "yazarsın", "alt": "<mark>te</mark>ktub<mark>îne</mark>"},
+   "sahne": {"cizim": "[ek:تَ]كْتُب[ek:ِينَ]", "anlam": "yazıyorsun", "alt": "<mark>te</mark>ktub<mark>îne</mark>"},
    "soru": "“Sen (kadın)” iki yerden belli olur.",
    "metin": "Başta tâ var, sona da “-îne” gelir. Öteki dört çekimde son harf damme alır."},
 
@@ -48,7 +48,7 @@
    "dar": true,
    "sahne": {"anlam": "girmek"},
    "soru": "Ekler her fiilde aynıdır.",
-   "tablo": {"baslik": ["", "Zamir", "Muzâri"], "satir": [["o (erkek)", {"cizim": "هُوَ"}, {"cizim": "[ek:يَ]دْخُل[ek:ُ]", "anlam": "girer"}], ["o (kadın)", {"cizim": "هِيَ"}, {"cizim": "[ek:تَ]دْخُل[ek:ُ]", "anlam": "girer"}], ["sen (erkek)", {"cizim": "أَنْتَ"}, {"cizim": "[ek:تَ]دْخُل[ek:ُ]", "anlam": "girersin"}], ["sen (kadın)", {"cizim": "أَنْتِ"}, {"cizim": "[ek:تَ]دْخُل[ek:ِينَ]", "anlam": "girersin"}], ["ben", {"cizim": "أَنَا"}, {"cizim": "[ek:أَ]دْخُل[ek:ُ]", "anlam": "girerim"}]]}},
+   "tablo": {"baslik": ["", "Zamir", "Muzâri"], "satir": [["o (erkek)", {"cizim": "هُوَ"}, {"cizim": "[ek:يَ]دْخُل[ek:ُ]", "anlam": "giriyor"}], ["o (kadın)", {"cizim": "هِيَ"}, {"cizim": "[ek:تَ]دْخُل[ek:ُ]", "anlam": "giriyor"}], ["sen (erkek)", {"cizim": "أَنْتَ"}, {"cizim": "[ek:تَ]دْخُل[ek:ُ]", "anlam": "giriyorsun"}], ["sen (kadın)", {"cizim": "أَنْتِ"}, {"cizim": "[ek:تَ]دْخُل[ek:ِينَ]", "anlam": "giriyorsun"}], ["ben", {"cizim": "أَنَا"}, {"cizim": "[ek:أَ]دْخُل[ek:ُ]", "anlam": "giriyorum"}]]}},
 
   {"tur": "doldur",
    "dar": true,
@@ -73,10 +73,10 @@
    "gizli": true,
    "yardim": "Yâ “o”, hemze “ben” demektir. Sonda “-îne” varsa “sen (kadın)”.",
    "kelimeler": [
-     {"cizim": "أَدْخُلُ", "anlam": "girerim", "grup": 2, "dogru": "Başta hemze: ben girerim.", "neden": "Başındaki harf hemze."},
-     {"cizim": "تَكْتُبِينَ", "anlam": "yazarsın", "grup": 1, "dogru": "Başta tâ, sonda “-îne”: sen (kadın) yazarsın.", "neden": "Sonundaki eke de bak: “-îne”."},
-     {"cizim": "يَدْخُلُ", "anlam": "girer", "grup": 0, "dogru": "Başta yâ: o girer.", "neden": "Başındaki harf yâ."},
-     {"cizim": "تَدْخُلِينَ", "anlam": "girersin", "grup": 1, "dogru": "Başta tâ, sonda “-îne”: sen (kadın) girersin.", "neden": "Sonundaki eke de bak: “-îne”."}]},
+     {"cizim": "أَدْخُلُ", "anlam": "giriyorum", "grup": 2, "dogru": "Başta hemze: ben giriyorum.", "neden": "Başındaki harf hemze."},
+     {"cizim": "تَكْتُبِينَ", "anlam": "yazıyorsun", "grup": 1, "dogru": "Başta tâ, sonda “-îne”: sen (kadın) yazıyorsun.", "neden": "Sonundaki eke de bak: “-îne”."},
+     {"cizim": "يَدْخُلُ", "anlam": "giriyor", "grup": 0, "dogru": "Başta yâ: o giriyor.", "neden": "Başındaki harf yâ."},
+     {"cizim": "تَدْخُلِينَ", "anlam": "giriyorsun", "grup": 1, "dogru": "Başta tâ, sonda “-îne”: sen (kadın) giriyorsun.", "neden": "Sonundaki eke de bak: “-îne”."}]},
 
   {"tur": "ayet",
    "ref": "Yûsuf, 94",
@@ -88,11 +88,11 @@
 
   {"tur": "sec",
    "cikis": true,
-   "sahne": {"anlam": "girersin", "alt": "sen (kadın)"},
-   "soru": "“Sen (kadın) girersin” hangisi?",
+   "sahne": {"anlam": "giriyorsun", "alt": "sen (kadın)"},
+   "soru": "“Sen (kadın) giriyorsun” hangisi?",
    "secenek": [
      {"yaz": "تَدْخُلُ", "neden": "Sonda “-îne” yok. Bu erkeğe söylenir."},
-     {"yaz": "تَدْخُلِينَ", "dogru": true, "sahne": {"cizim": "[ek:تَ]دْخُل[ek:ِينَ]", "anlam": "girersin"}},
+     {"yaz": "تَدْخُلِينَ", "dogru": true, "sahne": {"cizim": "[ek:تَ]دْخُل[ek:ِينَ]", "anlam": "giriyorsun"}},
      {"yaz": "أَدْخُلُ", "neden": "Baştaki hemze “ben” demektir."}],
    "yardim": "İki yerden belli olurdu: başı ve sonu.",
    "dogru": "Başta tâ, sonda “-îne”."},
@@ -107,7 +107,7 @@
      {"yaz": "Sen", "neden": "“Sen” için başta tâ olurdu."},
      {"yaz": "O", "dogru": true}],
    "yardim": "Kelimenin başındaki harfe bak.",
-   "dogru": "Başta yâ var: o yazar."}
+   "dogru": "Başta yâ var: o yazıyor."}
  ],
  "son": {"sahne": {"anlam": "yazmak"},
    "soru": "Beş tekil çekimi bitirdin.",

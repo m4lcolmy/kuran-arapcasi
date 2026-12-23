@@ -1,23 +1,23 @@
 {
- "id": "ders9-kur", "konu": "muzari", "ders": "Ders 9", "baslik": "Yazdı, yazar",
+ "id": "ders9-kur", "konu": "muzari", "ders": "Ders 9", "baslik": "Yazdı, yazıyor",
  "adimlar": [
   {"tur": "cevir",
    "soru": "İki kelimeye de dokun.",
-   "yonerge": "“Yazdı” “yazar” olurken neler değişiyor?",
+   "yonerge": "“Yazdı” “yazıyor” olurken neler değişiyor?",
    "haller": [
      {"dugme": "yazdı", "sahne": {"cizim": "كَتَبَ", "anlam": "yazdı", "alt": "ketebe"}},
-     {"dugme": "yazar", "sahne": {"cizim": "يَكْتُبُ", "anlam": "yazar", "alt": "yektubu"}}]},
+     {"dugme": "yazıyor", "sahne": {"cizim": "يَكْتُبُ", "anlam": "yazıyor", "alt": "yektubu"}}]},
 
   {"tur": "anlat",
    "dar": true,
    "sahne": {"anlam": "k, t, b"},
    "soru": "Kök: hiç değişmeyen üç harf",
    "metin": "Anlamı yazmak olan kelimelerin hepsinde aynı üç harf var. Bu üç harfe <b>kök</b> denir.",
-   "tablo": {"satir": [["yazdı", {"cizim": "[ek:كَتَبَ]"}], ["yazar", {"cizim": "يَ[ek:كْتُبُ]"}], ["kâtip", {"cizim": "[ek:كَ]ا[ek:تِب]"}]]}},
+   "tablo": {"satir": [["yazdı", {"cizim": "[ek:كَتَبَ]"}], ["yazıyor", {"cizim": "يَ[ek:كْتُبُ]"}], ["kâtip", {"cizim": "[ek:كَ]ا[ek:تِب]"}]]}},
 
   {"tur": "anlat",
    "dar": true,
-   "sahne": {"anlam": "yazdı, yazar"},
+   "sahne": {"anlam": "yazdı, yazıyor"},
    "soru": "Muzâri üç adımda kurulur.",
    "satirlar": [
      {"cizim": "[ek:يَ]كْتُبُ", "anlam": "<mark>ye</mark>ktubu", "ad": "Ön ek", "tanim": "başa gelir"},
@@ -25,43 +25,43 @@
      {"cizim": "يَكْتُب[ek:ُ]", "anlam": "yektub<mark>u</mark>", "ad": "Damme", "tanim": "yani ötre, son harfe gelir"}]},
 
   {"tur": "sec",
-   "sahne": {"cizim": "يَكْتُبُ", "anlam": "yazar"},
-   "soru": "“Yazar” kurulurken hangi harf sükûn aldı?",
+   "sahne": {"cizim": "يَكْتُبُ", "anlam": "yazıyor"},
+   "soru": "“Yazıyor” kurulurken hangi harf sükûn aldı?",
    "secenek": [
      {"yaz": "ت", "neden": "Bunun üstünde ötre var."},
-     {"yaz": "ك", "dogru": true, "sahne": {"cizim": "يَ[ek:كْ]تُبُ", "anlam": "yazar"}},
+     {"yaz": "ك", "dogru": true, "sahne": {"cizim": "يَ[ek:كْ]تُبُ", "anlam": "yazıyor"}},
      {"yaz": "ب", "neden": "Bu son harf, damme aldı."}],
    "yardim": "Sükûn küçük bir yuvarlaktır. Hangi harfin üstünde?",
    "dogru": "Kef, kökün ilk harfi. Ön ek gelince sükûn alır."},
 
   {"tur": "anlat",
    "dar": true,
-   "sahne": {"anlam": "girdi, girer"},
+   "sahne": {"anlam": "girdi, giriyor"},
    "soru": "Başka fiilde de aynı üç adım",
    "metin": "Ön ek geldi, ilk kök harf sükûn aldı, son harf damme aldı.",
-   "tablo": {"baslik": ["", "Mâzî", "Muzâri"], "satir": [["yazmak", {"cizim": "كَتَبَ", "anlam": "yazdı"}, {"cizim": "[ek:يَ]كْتُب[ek:ُ]", "anlam": "yazar"}], ["girmek", {"cizim": "دَخَلَ", "anlam": "girdi"}, {"cizim": "[ek:يَ]دْخُل[ek:ُ]", "anlam": "girer"}]]}},
+   "tablo": {"baslik": ["", "Mâzî", "Muzâri"], "satir": [["yazmak", {"cizim": "كَتَبَ", "anlam": "yazdı"}, {"cizim": "[ek:يَ]كْتُب[ek:ُ]", "anlam": "yazıyor"}], ["girmek", {"cizim": "دَخَلَ", "anlam": "girdi"}, {"cizim": "[ek:يَ]دْخُل[ek:ُ]", "anlam": "giriyor"}]]}},
 
   {"tur": "sec",
-   "sahne": {"anlam": "girer"},
-   "soru": "“Girer” hangisi?",
+   "sahne": {"anlam": "giriyor"},
+   "soru": "“Giriyor” hangisi?",
    "secenek": [
      {"yaz": "يَدَخُلُ", "neden": "İlk kök harf sükûn almalıydı, burada üstün var."},
-     {"yaz": "يَدْخُلُ", "dogru": true, "sahne": {"cizim": "[ek:يَ]دْخُل[ek:ُ]", "anlam": "girer"}},
+     {"yaz": "يَدْخُلُ", "dogru": true, "sahne": {"cizim": "[ek:يَ]دْخُل[ek:ُ]", "anlam": "giriyor"}},
      {"yaz": "دَخَلَ", "neden": "Başta ön ek yok. Bu mâzî: girdi."}],
    "yardim": "Üç adımı sırayla ara: ön ek, sükûn, damme.",
    "dogru": "Ön ek, sükûn, damme: üçü de yerinde."},
 
   {"tur": "anlat",
-   "sahne": {"cizim": "يَكْتُب[ek:ُ]", "anlam": "yazar"},
+   "sahne": {"cizim": "يَكْتُب[ek:ُ]", "anlam": "yazıyor"},
    "soru": "Merfû: sonu damme olan muzâri",
    "metin": "Muzârinin olağan hâli budur. Önüne özel bir kelime gelirse son hareke değişir; onu Ders 12’de göreceğiz."},
 
   {"tur": "sec",
-   "sahne": {"cizim": "يَدْخُل", "anlam": "girer"},
+   "sahne": {"cizim": "يَدْخُل", "anlam": "giriyor"},
    "soru": "Sondaki hareke hangisi olmalı?",
    "secenek": [
      {"yaz": "لَ", "neden": "Bu üstün. Olağan hâlde damme gelir."},
-     {"yaz": "لُ", "dogru": true, "sahne": {"cizim": "يَدْخُل[ek:ُ]", "anlam": "girer"}},
+     {"yaz": "لُ", "dogru": true, "sahne": {"cizim": "يَدْخُل[ek:ُ]", "anlam": "giriyor"}},
      {"yaz": "لْ", "neden": "Bu sükûn. Olağan hâlde damme gelir."}],
    "yardim": "Önünde başka kelime yok, yani olağan hâlinde.",
    "dogru": "Damme: fiil merfû."},
@@ -77,19 +77,19 @@
 
   {"tur": "sec",
    "cikis": true,
-   "sahne": {"anlam": "yazar"},
-   "soru": "Hangisi “yazar” demek?",
+   "sahne": {"anlam": "yazıyor"},
+   "soru": "Hangisi “yazıyor” demek?",
    "secenek": [
      {"yaz": "كَتَبَ", "neden": "Başta ön ek yok. Bu mâzî: yazdı."},
      {"yaz": "يَكْتُبْ", "neden": "Son harf sükûn almış. Olağan hâlde damme gelir."},
-     {"yaz": "يَكْتُبُ", "dogru": true, "sahne": {"cizim": "[ek:يَ]كْتُب[ek:ُ]", "anlam": "yazar"}}],
+     {"yaz": "يَكْتُبُ", "dogru": true, "sahne": {"cizim": "[ek:يَ]كْتُب[ek:ُ]", "anlam": "yazıyor"}}],
    "yardim": "Başta ön ek, sonda damme olmalı.",
    "dogru": "Başta yâ, sonda damme."},
 
   {"tur": "sec",
    "cikis": true,
    "uzun": true,
-   "sahne": {"cizim": "يَدْخُلُ", "anlam": "girer"},
+   "sahne": {"cizim": "يَدْخُلُ", "anlam": "giriyor"},
    "soru": "Kök harfler hangileri?",
    "secenek": [
      {"yaz": "ي د خ", "neden": "Baştaki yâ ön ektir, kökten değil."},
@@ -98,7 +98,7 @@
    "dogru": "Ön ek çıkınca kök kalır: girmek."}
  ],
  "son": {"dar": true,
-   "sahne": {"anlam": "yazar"},
+   "sahne": {"anlam": "yazıyor"},
    "soru": "Muzâriyi kurmayı bitirdin.",
    "satirlar": [
      {"cizim": "[ek:يَ]كْتُبُ", "anlam": "yektubu", "ad": "Ön ek", "tanim": "başa"},

@@ -153,7 +153,7 @@ h1{font:700 1.6rem/1.2 var(--baslik);text-wrap:balance}
 .tablo td span:not(.ar):not(.tek),.tablo th span:not(.ar):not(.tek){display:block}
 .tablo td.sira,.tablo td.dolu,.tablo td:last-child:not(.dolu){min-width:7.5rem}
 .tablo .sira{outline:3px dashed var(--is);outline-offset:-5px;background:var(--cini);font:700 1.3rem/1.2 var(--baslik)}
-.tablo td:last-child:not(.dolu){font-weight:700}
+.sahnesiz .tablo td:last-child:not(.dolu){font-weight:700}
 .tablo .dolu{background:var(--yesil-acik)}
 .pano.tas{grid-template-columns:repeat(4,1fr)}
 .pano.tas[hidden]{display:none}

@@ -16,7 +16,7 @@
    "kelimeler": [
      {"cizim": "سَمِعْتُ", "anlam": "işittim", "grup": 0, "konu": "onek", "dogru": "Baştaki sîn kökten. Kişi sonda: işittim.", "neden": "Buradaki sîn kökün ilk harfi, arkasından ön ek gelmiyor. Sona bak."},
      {"cizim": "سَأَجْلِسُ", "anlam": "oturacağım", "grup": 2, "konu": "gelecek", "dogru": "Sîn ve hemze: ben oturacağım.", "neden": "Baştaki sînden sonra ön ek var."},
-     {"cizim": "يَرْكَبُ", "anlam": "biner", "grup": 1, "konu": "onek", "dogru": "Başta yâ: o biner.", "neden": "Başında yalnız ön ek var."},
+     {"cizim": "يَرْكَبُ", "anlam": "biniyor", "grup": 1, "konu": "onek", "dogru": "Başta yâ: o biniyor.", "neden": "Başında yalnız ön ek var."},
      {"cizim": "دَفَعَ", "anlam": "itti", "grup": 0, "konu": "onek", "dogru": "Ne sîn var ne ön ek: itti.", "neden": "Başta ön ek yok, dâl kökten."}]},
 
   {"tur": "ayir",
@@ -27,10 +27,10 @@
    "cikis": true,
    "yardim": "Mâzîde sondaki eke, muzâride baştaki harfe bak.",
    "kelimeler": [
-     {"cizim": "أَسْمَعُ", "anlam": "işitirim", "grup": 0, "konu": "cekim", "dogru": "Muzâri, başta hemze: ben işitirim.", "neden": "Muzâri. Başındaki harf hemze."},
+     {"cizim": "أَسْمَعُ", "anlam": "işitiyorum", "grup": 0, "konu": "cekim", "dogru": "Muzâri, başta hemze: ben işitiyorum.", "neden": "Muzâri. Başındaki harf hemze."},
      {"cizim": "دَخَلْتَ", "anlam": "girdin", "grup": 1, "konu": "onek", "dogru": "Mâzî, sonda “-te”: sen girdin.", "neden": "Mâzî. Sondaki ek “-te”."},
-     {"cizim": "تَجْلِسِينَ", "anlam": "oturursun", "grup": 1, "konu": "cekim", "dogru": "Başta tâ, sonda “-îne”: sen (kadın) oturursun.", "neden": "Başta tâ, sonda “-îne” var."},
-     {"cizim": "يَدْفَعُ", "anlam": "iter", "grup": 2, "konu": "cekim", "dogru": "Muzâri, başta yâ: o iter.", "neden": "Muzâri. Başındaki harf yâ."}]},
+     {"cizim": "تَجْلِسِينَ", "anlam": "oturuyorsun", "grup": 1, "konu": "cekim", "dogru": "Başta tâ, sonda “-îne”: sen (kadın) oturuyorsun.", "neden": "Başta tâ, sonda “-îne” var."},
+     {"cizim": "يَدْفَعُ", "anlam": "itiyor", "grup": 2, "konu": "cekim", "dogru": "Muzâri, başta yâ: o itiyor.", "neden": "Muzâri. Başındaki harf yâ."}]},
 
   {"tur": "ayet",
    "ref": "Tâhâ, 96",
@@ -41,7 +41,7 @@
    "dogru": "Mâzî, kişi sonda: “gördüm”."},
 
   {"tur": "anlat",
-   "sahne": {"cizim": "نَفْسٌ [ek:تَ]كْسِبُ", "anlam": "bir kişi kazanır"},
+   "sahne": {"cizim": "نَفْسٌ [ek:تَ]كْسِبُ", "anlam": "bir kişi kazanıyor"},
    "soru": "“Nefs”, yani kişi, Arapçada dişildir.",
    "metin": "Bu yüzden fiili de “o (kadın)” gibi çekilir: başta tâ."},
 
@@ -74,7 +74,7 @@
    "sahne": {"cizim": "سَأَرْكَبُ"},
    "soru": "Ne demek?",
    "secenek": [
-     {"yaz": "binerim", "neden": "Başta sîn var: gelecek zaman."},
+     {"yaz": "biniyorum", "neden": "Başta sîn var: gelecek zaman."},
      {"yaz": "binecek", "neden": "Sînden sonra hemze var: ben."},
      {"yaz": "bineceğim", "dogru": true, "sahne": {"cizim": "[ek:سَ]أَرْكَبُ", "anlam": "bineceğim"}}],
    "yardim": "Önce sîni, sonra ondan sonraki harfi oku.",
@@ -84,9 +84,9 @@
    "cikis": true,
    "konu": "orta",
    "sahne": {"cizim": "جَلَسَ", "anlam": "oturdu"},
-   "soru": "“Oturur” hangisi?",
+   "soru": "“Oturuyor” hangisi?",
    "secenek": [
-     {"yaz": "يَجْلِسُ", "dogru": true, "sahne": {"cizim": "[ek:يَ]جْلِسُ", "anlam": "oturur"}},
+     {"yaz": "يَجْلِسُ", "dogru": true, "sahne": {"cizim": "[ek:يَ]جْلِسُ", "anlam": "oturuyor"}},
      {"yaz": "يَجْلَسُ", "neden": "Orta harfte üstün var. Bu fiilde esre olur."},
      {"yaz": "يَجْلِسْ", "neden": "Son harf sükûn almış. Olağan hâlde damme gelir."}],
    "yardim": "Önce orta harfe, sonra son harfe bak.",
@@ -95,5 +95,5 @@
  "son": {"dar": true,
    "sahne": {"anlam": "muzâri"},
    "soru": "Ders 9’u bitirdin.",
-   "tablo": {"satir": [["Ben", {"cizim": "[ek:أَ]كْتُبُ", "anlam": "yazarım"}], ["Sen (kadın)", {"cizim": "[ek:تَ]كْتُب[ek:ِينَ]", "anlam": "yazarsın"}], ["Sen, o (kadın)", {"cizim": "[ek:تَ]كْتُبُ", "anlam": "yazarsın, yazar"}], ["O", {"cizim": "[ek:يَ]كْتُبُ", "anlam": "yazar"}], ["Gelecek", {"cizim": "[ek:سَ]يَكْتُبُ", "anlam": "yazacak"}]]}}
+   "tablo": {"satir": [["Ben", {"cizim": "[ek:أَ]كْتُبُ", "anlam": "yazıyorum"}], ["Sen (kadın)", {"cizim": "[ek:تَ]كْتُب[ek:ِينَ]", "anlam": "yazıyorsun"}], ["Sen, o (kadın)", {"cizim": "[ek:تَ]كْتُبُ", "anlam": "yazıyorsun, yazıyor"}], ["O", {"cizim": "[ek:يَ]كْتُبُ", "anlam": "yazıyor"}], ["Gelecek", {"cizim": "[ek:سَ]يَكْتُبُ", "anlam": "yazacak"}]]}}
 }

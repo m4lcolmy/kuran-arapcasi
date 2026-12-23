@@ -6,7 +6,7 @@
    "sahne": {"anlam": "yazmak"},
    "soru": "İki çekim harfi harfine aynı.",
    "metin": "Kelimeye bakarak ayıramazsın.",
-   "tablo": {"baslik": ["", "Zamir", "Muzâri"], "satir": [["o (kadın)", {"cizim": "هِيَ"}, {"cizim": "[ek:تَ]كْتُبُ", "anlam": "yazar"}], ["sen (erkek)", {"cizim": "أَنْتَ"}, {"cizim": "[ek:تَ]كْتُبُ", "anlam": "yazarsın"}]]}},
+   "tablo": {"baslik": ["", "Zamir", "Muzâri"], "satir": [["o (kadın)", {"cizim": "هِيَ"}, {"cizim": "[ek:تَ]كْتُبُ", "anlam": "yazıyor"}], ["sen (erkek)", {"cizim": "أَنْتَ"}, {"cizim": "[ek:تَ]كْتُبُ", "anlam": "yazıyorsun"}]]}},
 
   {"tur": "sec",
    "uzun": true,
@@ -24,27 +24,27 @@
    "sahne": {"anlam": "o mu, sen mi?"},
    "soru": "Bağlam söyler.",
    "metin": "Birinden söz ediliyorsa “o”, birine sesleniliyorsa “sen”.",
-   "tablo": {"satir": [["Söz ediliyor", {"cizim": "مَرْيَمُ [ek:تَ]كْتُبُ", "anlam": "Meryem yazar."}], ["Sesleniliyor", {"cizim": "يَا يُوسُفُ [ek:تَ]كْتُبُ", "anlam": "Ey Yûsuf, yazarsın."}]]}},
+   "tablo": {"satir": [["Söz ediliyor", {"cizim": "مَرْيَمُ [ek:تَ]كْتُبُ", "anlam": "Meryem yazıyor."}], ["Sesleniliyor", {"cizim": "يَا يُوسُفُ [ek:تَ]كْتُبُ", "anlam": "Ey Yûsuf, yazıyorsun."}]]}},
 
   {"tur": "sec",
    "soz": true,
    "sahne": {"cizim": "مَرْيَمُ تَدْخُلُ", "anlam": "Meryem …"},
    "soru": "Buradaki fiil ne demek?",
    "secenek": [
-     {"yaz": "girer", "dogru": true, "sahne": {"cizim": "مَرْيَمُ [ek:تَ]دْخُلُ", "anlam": "Meryem girer."}},
-     {"yaz": "girersin", "neden": "Meryem’e seslenilmiyor, ondan söz ediliyor."}],
+     {"yaz": "giriyor", "dogru": true, "sahne": {"cizim": "مَرْيَمُ [ek:تَ]دْخُلُ", "anlam": "Meryem giriyor."}},
+     {"yaz": "giriyorsun", "neden": "Meryem’e seslenilmiyor, ondan söz ediliyor."}],
    "yardim": "Meryem’e mi sesleniliyor, ondan mı söz ediliyor?",
-   "dogru": "Meryem’den söz ediliyor: o girer."},
+   "dogru": "Meryem’den söz ediliyor: o giriyor."},
 
   {"tur": "sec",
    "soz": true,
    "sahne": {"cizim": "يَا يُوسُفُ تَدْخُلُ", "anlam": "Ey Yûsuf, …"},
    "soru": "Peki burada?",
    "secenek": [
-     {"yaz": "girer", "neden": "“Ey Yûsuf” diye ona sesleniliyor."},
-     {"yaz": "girersin", "dogru": true, "sahne": {"cizim": "يَا يُوسُفُ [ek:تَ]دْخُلُ", "anlam": "Ey Yûsuf, girersin."}}],
+     {"yaz": "giriyor", "neden": "“Ey Yûsuf” diye ona sesleniliyor."},
+     {"yaz": "giriyorsun", "dogru": true, "sahne": {"cizim": "يَا يُوسُفُ [ek:تَ]دْخُلُ", "anlam": "Ey Yûsuf, giriyorsun."}}],
    "yardim": "“Ey” kelimesi ne yapıyor?",
-   "dogru": "Yûsuf’a sesleniliyor: sen girersin."},
+   "dogru": "Yûsuf’a sesleniliyor: sen giriyorsun."},
 
   {"tur": "ayet",
    "ref": "Mâide, 116",
@@ -55,7 +55,7 @@
    "dogru": "Sesleniyor, demek ki “Sen bilirsin”."},
 
   {"tur": "anlat",
-   "sahne": {"cizim": "[ek:تَ]شْهَدُ", "anlam": "şahitlik eder"},
+   "sahne": {"cizim": "[ek:تَ]شْهَدُ", "anlam": "şahitlik ediyor"},
    "soru": "İnsan olmayan çoğul, “o (kadın)” gibi çekilir.",
    "metin": "Diller, eller, ayaklar çoğuldur ama insan değildir. Arapçada fiilleri dişil tekil olur: başta tâ."},
 
@@ -73,10 +73,10 @@
    "sahne": {"cizim": "أَنْتَ تَدْخُلُ", "anlam": "sen …"},
    "soru": "Fiil ne demek?",
    "secenek": [
-     {"yaz": "girer", "neden": "Baştaki zamir “sen”."},
-     {"yaz": "girersin", "dogru": true, "sahne": {"cizim": "أَنْتَ [ek:تَ]دْخُلُ", "anlam": "sen girersin"}}],
+     {"yaz": "giriyor", "neden": "Baştaki zamir “sen”."},
+     {"yaz": "giriyorsun", "dogru": true, "sahne": {"cizim": "أَنْتَ [ek:تَ]دْخُلُ", "anlam": "sen giriyorsun"}}],
    "yardim": "Öndeki zamir kimi söylüyor?",
-   "dogru": "Zamir “sen” olduğu için: girersin."},
+   "dogru": "Zamir “sen” olduğu için: giriyorsun."},
 
   {"tur": "sec",
    "cikis": true,
@@ -84,13 +84,13 @@
    "sahne": {"cizim": "هِيَ تَكْتُبُ", "anlam": "o (kadın) …"},
    "soru": "Fiil ne demek?",
    "secenek": [
-     {"yaz": "yazar", "dogru": true, "sahne": {"cizim": "هِيَ [ek:تَ]كْتُبُ", "anlam": "o yazar"}},
-     {"yaz": "yazarsın", "neden": "Öndeki zamir “o”."}],
+     {"yaz": "yazıyor", "dogru": true, "sahne": {"cizim": "هِيَ [ek:تَ]كْتُبُ", "anlam": "o yazıyor"}},
+     {"yaz": "yazıyorsun", "neden": "Öndeki zamir “o”."}],
    "yardim": "Öndeki zamir kimi söylüyor?",
-   "dogru": "Zamir “o (kadın)” olduğu için: yazar."}
+   "dogru": "Zamir “o (kadın)” olduğu için: yazıyor."}
  ],
- "son": {"sahne": {"cizim": "[ek:تَ]كْتُبُ", "anlam": "yazar, yazarsın"},
+ "son": {"sahne": {"cizim": "[ek:تَ]كْتُبُ", "anlam": "yazıyor, yazıyorsun"},
    "soru": "O mu, sen mi: bitirdin.",
    "metin": "Aklında kalsın: aynı fiil, bağlam ayırır.",
-   "tablo": {"satir": [["Söz ediliyor", {"cizim": "هِيَ [ek:تَ]كْتُبُ", "anlam": "o (kadın) yazar"}], ["Sesleniliyor", {"cizim": "أَنْتَ [ek:تَ]كْتُبُ", "anlam": "sen yazarsın"}]]}}
+   "tablo": {"satir": [["Söz ediliyor", {"cizim": "هِيَ [ek:تَ]كْتُبُ", "anlam": "o (kadın) yazıyor"}], ["Sesleniliyor", {"cizim": "أَنْتَ [ek:تَ]كْتُبُ", "anlam": "sen yazıyorsun"}]]}}
 }

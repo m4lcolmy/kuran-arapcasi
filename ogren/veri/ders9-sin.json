@@ -20,9 +20,9 @@
 
   {"tur": "anlat",
    "dar": true,
-   "sahne": {"anlam": "yazar, yazacak"},
+   "sahne": {"anlam": "yazıyor, yazacak"},
    "soru": "Her kişide aynı sîn",
-   "tablo": {"baslik": ["", "Muzâri", "Gelecek"], "satir": [["ben", {"cizim": "أَكْتُبُ", "anlam": "yazarım"}, {"cizim": "[ek:سَ]أَكْتُبُ", "anlam": "yazacağım"}], ["sen", {"cizim": "تَكْتُبُ", "anlam": "yazarsın"}, {"cizim": "[ek:سَ]تَكْتُبُ", "anlam": "yazacaksın"}], ["o", {"cizim": "يَكْتُبُ", "anlam": "yazar"}, {"cizim": "[ek:سَ]يَكْتُبُ", "anlam": "yazacak"}]]}},
+   "tablo": {"baslik": ["", "Muzâri", "Gelecek"], "satir": [["ben", {"cizim": "أَكْتُبُ", "anlam": "yazıyorum"}, {"cizim": "[ek:سَ]أَكْتُبُ", "anlam": "yazacağım"}], ["sen", {"cizim": "تَكْتُبُ", "anlam": "yazıyorsun"}, {"cizim": "[ek:سَ]تَكْتُبُ", "anlam": "yazacaksın"}], ["o", {"cizim": "يَكْتُبُ", "anlam": "yazıyor"}, {"cizim": "[ek:سَ]يَكْتُبُ", "anlam": "yazacak"}]]}},
 
   {"tur": "sec",
    "sahne": {"anlam": "girecek"},
@@ -30,7 +30,7 @@
    "secenek": [
      {"yaz": "دَخَلَ", "neden": "Bu mâzî: girdi."},
      {"yaz": "سَيَدْخُلُ", "dogru": true, "sahne": {"cizim": "[ek:سَ]يَدْخُلُ", "anlam": "girecek"}},
-     {"yaz": "يَدْخُلُ", "neden": "Başta sîn yok: girer."}],
+     {"yaz": "يَدْخُلُ", "neden": "Başta sîn yok: giriyor."}],
    "yardim": "Gelecek zamanı hangi harf yapıyordu?",
    "dogru": "Başta sîn, ardından ön ek."},
 
@@ -43,7 +43,7 @@
    "kelimeler": [
      {"cizim": "سَأَكْتُبُ", "anlam": "yazacağım", "grup": 2, "dogru": "Başta sîn, sonra hemze: ben yazacağım.", "neden": "Ön ekten önce bir harf daha var: sîn."},
      {"cizim": "كَتَبْتُ", "anlam": "yazdım", "grup": 0, "dogru": "Başta ön ek yok, kişi sonda: yazdım.", "neden": "Başta ne sîn var ne ön ek."},
-     {"cizim": "تَدْخُلُ", "anlam": "girersin ya da girer", "grup": 1, "dogru": "Başta yalnız ön ek var.", "neden": "Başında yalnız tâ var."},
+     {"cizim": "تَدْخُلُ", "anlam": "giriyorsun ya da giriyor", "grup": 1, "dogru": "Başta yalnız ön ek var.", "neden": "Başında yalnız tâ var."},
      {"cizim": "سَتَدْخُلُ", "anlam": "gireceksin ya da girecek", "grup": 2, "dogru": "Başta sîn, sonra tâ.", "neden": "Ön ekten önce bir harf daha var: sîn."}]},
 
   {"tur": "ayet",
@@ -60,7 +60,7 @@
    "sahne": {"cizim": "سَأَدْخُلُ"},
    "soru": "Ne demek?",
    "secenek": [
-     {"yaz": "girerim", "neden": "Başta sîn var: gelecek zaman."},
+     {"yaz": "giriyorum", "neden": "Başta sîn var: gelecek zaman."},
      {"yaz": "gireceğim", "dogru": true, "sahne": {"cizim": "[ek:سَ]أَدْخُلُ", "anlam": "gireceğim"}},
      {"yaz": "girecek", "neden": "Sînden sonra hemze var: ben."}],
    "yardim": "Önce sîni, sonra ondan sonraki harfi oku.",
@@ -73,7 +73,7 @@
    "secenek": [
      {"yaz": "سَيَكْتُبُ", "dogru": true, "sahne": {"cizim": "[ek:سَ]يَكْتُبُ", "anlam": "yazacak"}},
      {"yaz": "سَأَكْتُبُ", "neden": "Sînden sonra hemze var: yazacağım."},
-     {"yaz": "يَكْتُبُ", "neden": "Başta sîn yok: yazar."}],
+     {"yaz": "يَكْتُبُ", "neden": "Başta sîn yok: yazıyor."}],
    "yardim": "Sîn olmalı, ardından “o” diyen yâ.",
    "dogru": "Sîn gelecek zaman, yâ “o”."}
  ],
