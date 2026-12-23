@@ -411,3 +411,5 @@ mark{display:inline-block;padding:.06em .09em .1em;margin:0 0 0 .07em;border-rad
 .meal [class*=w]:not(.bosluk){margin:0 -.1em}
 /* dört şıklı panoda "Cevap" yazısı alttaki kesraya değmesin: köşede durur */
 .pano.dortlu:not(.soz):not(.uzun) .durum{inset:auto .4rem .15rem auto;font-size:.85rem}
+.zamir{padding-top:.4rem} .zamir small{margin-top:.2rem}
+.pano.soz:not(.uzun) button:has(.ar) .durum{inset:auto .4rem .15rem auto;font-size:.85rem}

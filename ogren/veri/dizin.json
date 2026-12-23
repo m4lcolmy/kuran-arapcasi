@@ -50,8 +50,23 @@
    {"id": "ders6-ince", "konu": "d6-ince", "ad": "İnce noktalar", "yaz": "زَوْجُكَ"},
    {"id": "ders6-karisik", "ad": "Karışık", "yaz": "؟"}]}]},
  {"ad": "Fiil", "dersler": [
-  {"no": 7, "ad": "Mâzî", "cizim": "كَتَبْ[ek:تُ]", "anlam": "yazdım", "karsi": "yazdı", "pdf": "ders7-fiil-mazi.pdf"},
-  {"no": 8, "ad": "Mâzî, çoğul", "cizim": "كَتَب[ek:ُوا]", "anlam": "yazdılar", "karsi": "yazmadılar", "pdf": "ders8-mazi-cogul.pdf"},
+  {"no": 7, "ad": "Mâzî", "cizim": "كَتَبْ[ek:تُ]", "anlam": "yazdım", "karsi": "yazdı", "pdf": "ders7-fiil-mazi.pdf", "parcalar": [
+   {"id": "ders7-zamir", "konu": "d7-zamir", "ad": "Zamirler", "yaz": "هُوَ"},
+   {"id": "ders7-kok", "konu": "d7-kok", "ad": "Kök", "yaz": "ك ت ب"},
+   {"id": "ders7-vezin", "konu": "d7-vezin", "ad": "Vezin", "yaz": "مَفْعُول"},
+   {"id": "ders7-cekim", "konu": "d7-cekim", "ad": "Tekil çekim", "yaz": "كَتَبْتَ"},
+   {"id": "ders7-orta", "konu": "d7-orta", "ad": "Orta hareke", "yaz": "عَلِمَ"},
+   {"id": "ders7-ayet", "konu": "d7-ayet", "ad": "Ayette kişi", "yaz": "خَلَقْتُ"},
+   {"id": "ders7-karisik", "ad": "Karışık", "yaz": "؟"}]},
+  {"no": 8, "ad": "Mâzî, çoğul", "cizim": "كَتَب[ek:ُوا]", "anlam": "yazdılar", "karsi": "yazmadılar", "pdf": "ders8-mazi-cogul.pdf", "once": 7, "parcalar": [
+   {"id": "ders8-ular", "konu": "d8-ular", "ad": "Yaptılar", "yaz": "كَتَبُوا"},
+   {"id": "ders8-niz", "konu": "d8-niz", "ad": "Yaptınız, yaptık", "yaz": "كَتَبْنَا"},
+   {"id": "ders8-kadin", "konu": "d8-kadin", "ad": "Kadınlar", "yaz": "كَتَبْنَ"},
+   {"id": "ders8-tablo", "konu": "d8-tablo", "ad": "Bütün tablo", "yaz": "فَعَلُوا"},
+   {"id": "ders8-ma", "konu": "d8-ma", "ad": "Olumsuz mâ", "yaz": "مَا كَتَبَ"},
+   {"id": "ders8-na", "konu": "d8-na", "ad": "İki ayrı nâ", "yaz": "ظَلَمُونَا"},
+   {"id": "ders8-leyse", "konu": "d8-leyse", "ad": "Leyse", "yaz": "لَيْسَ"},
+   {"id": "ders8-karisik", "ad": "Karışık", "yaz": "؟"}]},
   {"no": 9, "ad": "Muzâri", "cizim": "[ek:يَ]كْتُبُ", "anlam": "yazıyor", "karsi": "yazıyorum", "pdf": "ders9-muzari.pdf", "once": 7, "parcalar": [
    {"ad": "Baştaki harf", "yaz": "أَكْتُبُ", "id": "ders9-bas", "konu": "onek"},
    {"id": "ders9-kur", "konu": "muzari", "ad": "Yazdı, yazıyor", "yaz": "يَكْتُبُ"},
