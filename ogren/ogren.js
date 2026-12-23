@@ -378,7 +378,7 @@ const TUR={
       const w=a.kelimeler[i], bas={cizim:w.cizim,anlam:a.gizli?'':w.anlam}, p=el('div',a.gruplar[0].alt?'pano':'pano soz'+(a.gruplar.length>3?' dortlu':''));
       sahneKur(bas); donut.replaceChildren(); devam.disabled=true; is.querySelector('.pano')?.remove();
       const kalan=a.kelimeler.length-1-i; let sayi=is.querySelector('.sayi'); if(!sayi) is.append(sayi=el('p','sayi'));
-      sayi.textContent=`${i+1}. kelime, toplam ${a.kelimeler.length}`;
+      sayi.textContent=`${i+1} / ${a.kelimeler.length}`;
       const bitir=()=>{ if(a.gizli||w.isaret) sahneKur({cizim:w.isaret||w.cizim,anlam:w.anlam});   // isaret: aynı kelime, cevabı söyleyen yeri lekeli ya da renkli
         ilerle=kalan?()=>goster(i+1):null; };
       const s=gidis({yardim:a.yardim,dogru:w.dogru,cikis:a.cikis,konu:w.konu||a.konu},()=>{ bitir(); isaretle(p.children[w.grup],true,'Cevap'); return w.cizim; });

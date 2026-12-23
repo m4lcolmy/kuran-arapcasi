@@ -399,3 +399,15 @@ mark{display:inline-block;padding:.06em .09em .1em;margin:0 0 0 .07em;border-rad
 .tablo.ortali th{text-align:center} .tablo.ortali tbody th svg{margin-left:auto} .tablo.ortali tbody th{font-weight:inherit}
 /* 360 piksellik telefonda üç şıkta en uzun kelime (يَسْمَعُونَ) kutusundan taşmasın */
 @media (max-width:374px){.pano .ar{font-size:1.8rem;line-height:2}}
+
+/* üst hareke ve hemze kutunun üstünden kesilmesin: Arapça yazı yerini değiştirmeden biraz aşağı çizilir (ogren-dene ölçer) */
+.pano .ar{position:relative;top:.18em} .pano button{padding-top:.3rem} .pano.dortlu .ar{top:.26em} .pano.uzun .ar{top:.27em} .pano.tas .ar{top:.4em} .pano.soz .ar{top:0}
+.sahne .terim .ar{line-height:1;padding-top:.47em}
+.serit .ar{position:relative;top:.13em}
+.ayet{padding-top:.13em;margin-bottom:-.13em}
+.sozcuk{line-height:1.45;padding-top:.25em}
+.tablo svg{position:relative;top:.14rem}
+/* renk payı kelimenin içinde boşluk gibi görünmesin: "şehir|den" bitişik okunur */
+.meal [class*=w]:not(.bosluk){margin:0 -.1em}
+/* dört şıklı panoda "Cevap" yazısı alttaki kesraya değmesin: köşede durur */
+.pano.dortlu:not(.soz):not(.uzun) .durum{inset:auto .4rem .15rem auto;font-size:.85rem}
